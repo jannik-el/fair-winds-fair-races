@@ -2,9 +2,13 @@
 repo for project work
 
 ## todo
-- [ ] parse pdf data (joao)
-- [ ] read wikipedia data (martin)
-- [ ] create data schemas (jannik) 
+- [ ] parse pdf data (joao & jannik)
+    - [ ] 2025 - 2015 (joao)
+    - [ ] 2015 - 2004 (jannik)
+- [ ] read wikipedia data (martin & cosmo)
+- [ ] download ship images (adam)
+
+- [ ] create data schemas 
 
 
 # Tasks
