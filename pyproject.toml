@@ -10,7 +10,12 @@ authors = [
     { name = "Martin Andreassen", email = "230845681+andreassendev@users.noreply.github.com" },
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.1",
+    "pandas>=3.0.5",
+    "pdfplumber>=0.11.10",
+]
 
 [tool.uv]
 package = false
