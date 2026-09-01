@@ -1,4 +1,12 @@
 # seal-team
+repo for project work
+
+## todo
+- [ ] parse pdf data (joao)
+- [ ] read wikipedia data (martin)
+- [ ] create data schemas (jannik) 
+
+
 # Tasks
 1. Repo
 2. Data Sources
@@ -21,3 +29,12 @@
  - Reverse Engineer? Variable importance
 
 3. Order of ships in a race?
+
+## data-sources
+
+- past race results and prizes: https://www.sailonboard.com/trophies-awards-prize-winners/ 
+    - individual 2026 results: https://sailtraininginternational.org/yb-tracking-2026/ 
+- list of tallships on wikipedia: https://en.wikipedia.org/wiki/Tall_ship
+    - note on different vessel classes: https://sailtraininginternational.org/vessels/choose-right-vessel/ 
+    - examples of indivual ships: https://en.wikipedia.org/wiki/Alexander_von_Humboldt_II , https://en.wikipedia.org/wiki/Fryderyk_Chopin_(ship)
+
