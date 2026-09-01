@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Install dependencies: python3 -m pip install -r 01_scraping/requirements.txt
-# Run from the repository root: python3 01_scraping/download_prize_pdfs.py
+# Run from the repository root: cd 01_scraping && uv run download_prize_pdfs.py
+# uv creates the project environment and installs the locked dependencies.
 
 import re
 import time
