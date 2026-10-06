@@ -4,10 +4,8 @@
 -- Everything else either describes that row (vessel, race, event, port) or
 -- hangs off it (penalty, award) or says where it came from (source_document).
 --
--- Build (sqlite3 CLI is not installed in this venv, so go through python):
---     uv run python -c "import sqlite3, pathlib as P; \
---         sqlite3.connect('__data_store/__database/tallships.db').executescript(
---         P.Path('__data_store/__database/schema.sql').read_text())"
+-- Build (creates the schema and loads every parsed source):
+--     uv run python 02_parsing/build_database.py
 --
 -- tallships.db is a build artifact -- rebuild it, do not commit it.
 
@@ -21,7 +19,7 @@ PRAGMA foreign_keys = ON;
 -- no way to ask "does the result change if I drop the OCR'd years".
 CREATE TABLE source_document (
     source_id     INTEGER PRIMARY KEY,
-    path          TEXT NOT NULL UNIQUE,      -- relative to __race_result_pdfs/
+    path          TEXT NOT NULL UNIQUE,      -- relative to __data_store/
     source_url    TEXT,
     year          INTEGER NOT NULL,
     doc_type      TEXT NOT NULL CHECK (doc_type IN ('results', 'prizes')),
@@ -96,6 +94,10 @@ CREATE TABLE race (
     race_id        INTEGER PRIMARY KEY,
     event_id       INTEGER NOT NULL REFERENCES event(event_id),
     race_number    INTEGER,                  -- 1, 2, 3... NULL for a non-numbered leg
+    -- 'series' = the overall race-series report (2018, 2022-2025 publish only
+    -- that): one row per ship with summed times over all legs. Not a leg, so
+    -- never mix it into per-leg statistics.
+    kind           TEXT NOT NULL DEFAULT 'leg' CHECK (kind IN ('leg', 'series')),
     name           TEXT,                     -- "Race 1 - Antwerp to Aalborg"
     start_port_id  INTEGER REFERENCES port(port_id),
     finish_port_id INTEGER REFERENCES port(port_id),
@@ -170,8 +172,11 @@ CREATE TABLE race_entry (
     review_note     TEXT,
 
     UNIQUE (race_id, vessel_id),
-    -- A finisher has times; a retirement does not claim a position.
-    CHECK (status != 'finished' OR (elapsed_s IS NOT NULL AND corrected_s IS NOT NULL)),
+    -- A finisher has a corrected time; a retirement does not claim a position.
+    -- Elapsed may be missing (the 2025 series report prints corrected only), and
+    -- an OCR'd time that could not be read stays NULL with needs_review = 1
+    -- rather than being guessed.
+    CHECK (status != 'finished' OR corrected_s IS NOT NULL OR needs_review = 1),
     CHECK (status = 'finished' OR pos_in_class IS NULL)
 );
 CREATE INDEX race_entry_vessel ON race_entry (vessel_id);
@@ -269,4 +274,45 @@ FROM race_entry e
 JOIN race   r  ON r.race_id   = e.race_id
 JOIN event  ev ON ev.event_id = r.event_id
 JOIN vessel v  ON v.vessel_id = e.vessel_id
-WHERE e.status = 'finished';
+WHERE e.status = 'finished'
+  AND r.kind = 'leg'
+  AND e.elapsed_s IS NOT NULL
+  AND e.corrected_s IS NOT NULL;
+
+-- Every entry, every status, flattened for EDA. Filter on race_kind,
+-- extraction and needs_review to choose how much of the OCR'd data to trust.
+CREATE VIEW v_entries AS
+SELECT
+    e.entry_id,
+    ev.year,
+    ev.slug        AS event_slug,
+    ev.name        AS event_name,
+    r.race_id,
+    r.race_number,
+    r.kind         AS race_kind,
+    r.name         AS race_name,
+    v.vessel_id,
+    v.name         AS vessel,
+    e.class,
+    e.division,
+    e.status,
+    e.pos_in_class,
+    e.pos_overall,
+    e.is_tied,
+    e.finish_utc,
+    e.elapsed_s,
+    e.corrected_s,
+    e.elapsed_s / 3600.0                       AS elapsed_h,
+    e.corrected_s / 3600.0                     AS corrected_h,
+    CAST(e.corrected_s AS REAL) / e.elapsed_s  AS correction_factor,
+    e.finished_at_time_limit,
+    e.extraction,
+    e.needs_review,
+    e.review_note,
+    sd.path        AS source_path,
+    e.source_page
+FROM race_entry e
+JOIN race   r  ON r.race_id   = e.race_id
+JOIN event  ev ON ev.event_id = r.event_id
+JOIN vessel v  ON v.vessel_id = e.vessel_id
+JOIN source_document sd ON sd.source_id = e.source_id;
