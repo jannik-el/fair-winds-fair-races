@@ -1,0 +1,12 @@
+=== page 1
+SCF FAR EAST TALL SHIPS REGATTA RACE
+RESULTS
+POS
+NAME CLASS RATING ELAPSED TIME CORRECTED
+CLASS
+Nadezhda 1 Class A 0.725 2d 3h 30m 11s
+Bima Suci 2 Class A 0.741 3d 4h 30m 54s
+Koreana 1 Class B/D 0.556 2d 15h 34m 39s
+Ami 2 Class B/D 0.528 2d 16h 17m 50s
+Komandor Bering 3 Class B/D 0.907 2d 20h 27m 50s
+Pulsar 4 Class B/D 0.908 3d 0h 8m 30s

@@ -1,0 +1,23 @@
+[project]
+name = "seal-team"
+version = "0.1.0"
+description = "Tall Ships Races race-results data pipeline: scraping, PDF parsing, and EDA"
+readme = "README.md"
+authors = [
+    { name = "Jannik Elsäßer", email = "jannik.elsaesser@gmx.net" },
+    { name = "Adam Rosenørn", email = "127025267+adam-rosenorn@users.noreply.github.com" },
+    { name = "Cosmin Spânu", email = "132995041+CosminS03@users.noreply.github.com" },
+    { name = "Martin Andreassen", email = "230845681+andreassendev@users.noreply.github.com" },
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.1",
+    "onnxruntime>=1.30.0",
+    "pandas>=3.0.5",
+    "pdfplumber>=0.11.10",
+    "rapidocr>=3.9.2",
+]
+
+[tool.uv]
+package = false

@@ -25,6 +25,7 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+uv.lock
 
 # PyInstaller
 #   Usually these files are written by a python script from a template
@@ -216,3 +217,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Built by 02_parsing/build_database.py -- rebuild, do not commit
+__data_store/__database/*.db
