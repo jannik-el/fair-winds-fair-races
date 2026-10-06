@@ -7,7 +7,8 @@
 -- Build (creates the schema and loads every parsed source):
 --     uv run python 02_parsing/build_database.py
 --
--- tallships.db is a build artifact -- rebuild it, do not commit it.
+-- tallships.db is committed so the notebooks run without a rebuild. After
+-- changing the parser, rebuild it and commit the new file alongside the change.
 
 PRAGMA foreign_keys = ON;
 
