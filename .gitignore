@@ -218,5 +218,3 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Built by 02_parsing/build_database.py -- rebuild, do not commit
-__data_store/__database/*.db
