@@ -1,0 +1,117 @@
+vessel_id,name,class,races,loa_m,loa_m_source,gt,gt_source,sail_area_m2,sail_area_m2_source,sti_url
+345,Rupel,B,31,17.55,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/rupel/
+338,Rona II,D,28,20.57,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/rona-ii/
+380,Spaniel,C,28,17.06,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/spaniel/
+62,Black Diamond Of Durham,C,27,,,,,,,
+274,Mir,A,26,94.8,wikipedia,,,2771.0,large_vessels_list,
+318,Pogoria,A,26,40.9,wikipedia,,,945.0,wikipedia,https://sailtraininginternational.org/vessel/pogoria/
+433,Urania,D,26,,,,,,,
+84,Christian Radich,A,23,62.5,wikipedia,663.0,wikipedia,1360.0,wikipedia,https://sailtraininginternational.org/vessel/christian-radich/
+149,Fryderyk Chopin,A,23,44.35,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/fryderyk-chopin/
+7,Akela,D,22,,,,,,,
+117,Eendracht,A,22,55.3,wikipedia,606.0,large_vessels_list,1300.0,wikipedia,https://sailtraininginternational.org/vessel/eendracht/
+100,Dar Mlodziezy,A,21,94.8,wikipedia,2384.85,wikipedia,3015.0,wikipedia,https://sailtraininginternational.org/vessel/dar-mlodziezy/
+122,Esprit,C,21,19.92,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/esprit/
+209,Jolie Brise,B,21,17.1,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/jolie-brise/
+248,Lord Nelson,A,20,40.2,wikipedia,,,,,
+213,Juan De Langara,C,19,18.25,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/juan-de-langara/
+278,Morgenster,A,19,38.0,wikipedia,,,,,https://sailtraininginternational.org/vessel/morgenster/
+291,Ocean Scout,C,19,14.94,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/ocean-scout/
+379,Sorlandet,A,19,56.7,wikipedia,499.0,large_vessels_list,1166.0,large_vessels_list,https://sailtraininginternational.org/vessel/sorlandet/
+387,St IV,C,19,12.0,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/st-iv/
+27,Antwerp Flyer,C,18,,,,,,,
+102,Dar Szczecina,C,18,18.0,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/dar-szczecina/
+104,De Gallant,B,18,,,,,,,
+423,Tomidi,D,17,,,,,,,
+129,Europa,A,16,44.5,wikipedia,303.0,wikipedia,1250.0,wikipedia,https://sailtraininginternational.org/vessel/europa/
+242,Lietuva,D,16,16.37,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/lietuva/
+279,Morning Star Of Revelation,B,16,,,,,,,
+392,Statsraad Lehmkuhl,A,16,84.6,wikipedia,1516.0,large_vessels_list,2026.0,wikipedia,https://sailtraininginternational.org/vessel/statsraad-lehmkuhl/
+56,Belle Poule,B,15,30.400751953791,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/belle-poule/
+262,Maybe,B,15,22.000463966559,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/maybe/
+14,Alexander Von Humboldt,A,14,62.55,wikipedia,829.0,large_vessels_list,1036.0,wikipedia,
+227,Kruzenshtern,A,14,95.0,wikipedia,3064.0,wikipedia,3400.0,large_vessels_list,
+277,Moosk,B,14,,,,,,,
+292,Ocean Spirit Of Moray,C,14,24.23,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/ocean-spirit-of-moray/
+407,Tecla,B,14,,,,,,,
+215,Kaliakra,A,13,43.2,wikipedia,,,,,https://sailtraininginternational.org/vessel/kaliakra/
+6,Aglaia,B,12,12.0,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/aglaia/
+15,Alexander Von Humboldt II,A,12,60.0,wikipedia,763.0,wikipedia,1360.0,wikipedia,https://sailtraininginternational.org/vessel/alexander-von-humboldt-ii/
+204,Jens Krogh,B,12,18.57,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/jens-krogh/
+206,Johann Smidt,B,12,32.63,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/johann-smidt/
+208,John Laing,C,12,,,,,,,
+311,Pelican Of London,A,12,35.0001839468,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/pelican-of-london/
+351,Santa Maria Manuela,A,12,62.4,wikipedia,607.0,wikidata,1130.0,large_vessels_list,
+152,Gedania,C,11,23.3,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/gedania/
+217,Kapitan Glowacki,A,11,24.29,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/kapitan-glowacki/
+337,Roald Amundsen,A,11,40.8,wikipedia,280.0,wikipedia,850.0,wikipedia,https://sailtraininginternational.org/vessel/roald-amundsen/
+36,Asgard II,A,10,,,,,,,
+47,Atyla,B,10,31.0,large_vessels_list,,,500.0,large_vessels_list,https://sailtraininginternational.org/vessel/atyla/
+60,Bies,D,10,15.48,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/bies/
+98,Cuauhtemoc,A,10,67.2,wikipedia,,,2368.0,wikipedia,
+365,Shtandart,A,10,,,,,,,
+414,Thermopylae Clipper,C,10,,,,,,,
+25,Anne Margaretha,D,9,,,,,,,
+73,Capitan Miranda,A,9,64.0,large_vessels_list,852.0,large_vessels_list,853.35,large_vessels_list,https://sailtraininginternational.org/vessel/capitan-miranda/
+88,Cisne Branco,A,9,60.5,wikipedia,723.0,large_vessels_list,2200.0,large_vessels_list,https://sailtraininginternational.org/vessel/cisne-branco/
+137,Farurej,C,9,13.64,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/farurej/
+154,Georg Stage,A,9,42.0,wikipedia,,,,,https://sailtraininginternational.org/vessel/georg-stage/
+168,Gulden Leeuw,A,9,54.54,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/gulden-leeuw/
+177,Hebe III,D,9,,,,,,,
+179,Helena,B,9,31.8,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/helena/
+425,Tornado,D,9,,,,,,,
+476,Zryw,D,9,10.57,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/zryw/
+78,Challenge Wales,C,8,,,,,,,
+185,Hosanna,C,8,14.43,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/hosanna/
+246,Loa,A,8,30.5,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/loa/
+356,Sedov,A,8,108.7,wikipedia,3500.0,wikipedia,4195.0,wikipedia,
+372,Skonnerten Jylland,B,8,31.11,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/skonnerten-jylland/
+386,St Barbara V,D,8,,,,,,,
+404,Tara,D,8,18.0,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/tara/
+459,Williwaw,C,8,12.8,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/williwaw/
+469,Xsaar,D,8,,,,,,,
+155,Gigi,D,7,,,,,,,
+216,Kapitan Borchardt,B,7,33.91,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/kapitan-borchardt/
+237,Leader,B,7,,,,,,,
+275,Mircea,A,7,73.7,wikipedia,1312.0,wikipedia,1850.0,wikipedia,https://sailtraininginternational.org/vessel/mircea/
+297,Oosterschelde,A,7,40.12,wikipedia,,,890.9,wikipedia,https://sailtraininginternational.org/vessel/oosterschelde/
+321,Politechnika,D,7,,,,,,,
+341,Royalist,A,7,32.0,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/royalist/
+361,Shabab Oman,A,7,43.9,wikipedia,,,1020.0,wikipedia,
+434,Urtica,D,7,11.14,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/urtica/
+464,Wylde Swan,A,7,43.71,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/wylde-swan/
+475,Zenobe Gramme,C,7,,,,,,,
+97,Creoula,A,6,62.2,wikipedia,,,,,https://sailtraininginternational.org/vessel/creoula/
+116,Ebb Tide,C,6,,,,,,,
+124,Etoile,B,6,32.500823950599,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/etoile/
+135,Far Barcelona,B,6,,,,,,,
+139,Feelings,D,6,,,,,,,
+172,Hansa,D,6,,,,,,,
+196,Iskra Orp,A,6,42.71,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/iskra-orp/
+294,Offshore Scout,C,6,,,,,,,
+327,Prolific,C,6,26.0,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/prolific/
+350,Sagres,A,6,97.0,wikipedia,1980.0,wikipedia,2600.0,wikipedia,
+363,Shabab Oman II,A,6,,,,,,,
+401,Swan,B,6,20.4,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/swan/
+409,Tenacious,A,6,65.0,large_vessels_list,,,1220.0,large_vessels_list,
+411,Thalassa,A,6,37.2,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/thalassa/
+474,Zawisza Czarny,B,6,,,,,,,
+55,Belfer,C,5,12.99,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/belfer/
+106,Den Store Bjoern,B,5,37.25,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/den-store-bjorn/
+110,Discovery,C,5,,,,,,,
+140,Felicity,D,5,,,,,,,
+150,Gaudeamus,C,5,,,,,,,
+161,Golden Vanity,B,5,,,,,,,
+163,Gratitude,B,5,23.05,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/gratitude/
+165,Grossherzogin Elisabeth,A,5,64.0,large_vessels_list,463.0,large_vessels_list,1010.0,large_vessels_list,https://sailtraininginternational.org/vessel/grossherzogin-elisabeth/
+167,Guayas,A,5,56.1,wikipedia,934.0,wikipedia,1410.0,wikipedia,https://sailtraininginternational.org/vessel/guayas/
+191,Ingo,B,5,,,,,,,
+201,James Cook,C,5,20.95,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/james-cook/
+316,Peter Von Danzig,D,5,,,,,,,
+322,Polonez,C,5,,,,,,,
+367,Silesia.pl,C,5,,,,,,,
+374,Smialy,C,5,,,,,,,
+388,Stad Amsterdam,A,5,62.4,wikipedia,723.0,large_vessels_list,2200.0,large_vessels_list,
+439,Valborg,B,5,29.79,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/valborg/
+441,Vega Gamleby,B,5,,,,,,,
+465,Wyvern,B,5,18.2,sti_hull_length,,,,,https://sailtraininginternational.org/vessel/wyvern/

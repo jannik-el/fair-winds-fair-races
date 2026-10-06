@@ -10,7 +10,7 @@ LIST_URL = f"{BASE}/wiki/Tall_ship"
 WIKI_API = f"{BASE}/w/api.php"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "__data_store" / "__wikipedia"
-HEADERS = {"User-Agent": "seal-team-ITU-student-project (contact: your@email)"}
+HEADERS = {"User-Agent": "seal-team-ITU-student-project (contact: https://github.com/jannik-el/seal-team)"}
 
 # Links on the Tall ship page that point to disambiguation pages, mapped to the right ship
 URL_OVERRIDES = {
