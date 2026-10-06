@@ -1,4 +1,5 @@
 import time
+from pathlib import Path
 from urllib.parse import urljoin
 import requests
 import pandas as pd
@@ -6,6 +7,7 @@ from bs4 import BeautifulSoup
 
 BASE = "https://en.wikipedia.org"
 LIST_URL = f"{BASE}/wiki/Tall_ship"
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "__data_store" / "__wikipedia"
 HEADERS = {"User-Agent": "seal-team-ITU-student-project (contact: your@email)"}
 
 
@@ -58,7 +60,8 @@ def main():
         except requests.RequestException as error:
             print(f"FAIL {name}: {error}")
         time.sleep(1)  
-    pd.DataFrame(rows).to_csv("tallships_characteristics.csv", index=False)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(OUTPUT_DIR / "tallships_characteristics.csv", index=False)
 
 
 if __name__ == "__main__":
