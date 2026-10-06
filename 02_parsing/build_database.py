@@ -12,6 +12,12 @@ Recreates __data_store/__database/tallships.db from schema.sql, then loads:
 The database is a build artifact (gitignored). Everyone builds their own copy;
 the OCR text is cached in __data_store/__ocr_text/, so no OCR runs here.
 
+The built database is locked against modification: every table gets triggers
+that abort INSERT, UPDATE and DELETE, and the file is made read-only. Any edit
+made in the .db would be lost on the next rebuild, so changes go through the
+sources and scripts in 02_parsing/ instead, where they are reviewable in git.
+Querying, and temporary tables/views for analysis, still work as normal.
+
 Vessel matching: spellings that agree on their letters ("RONAII" = "RONA II")
 are merged outright. A spelling seen only in a single OCR'd document is fuzzy-
 matched to a known name (difflib, ratio >= 0.85) and left unconfirmed in
@@ -28,8 +34,10 @@ import argparse
 import csv
 import difflib
 import hashlib
+import os
 import re
 import sqlite3
+import stat
 from collections import Counter
 from pathlib import Path
 
@@ -259,6 +267,27 @@ def load_awards(con, awards, event_ids, alias_to_vessel, doc_ids):
                         (a["country"], vid))
 
 
+# --------------------------------------------------------------------- lock
+LOCKED = "tallships.db is read-only: change the sources or 02_parsing/ and rebuild with build_database.py"
+
+
+def lock_database(con) -> int:
+    """Abort every INSERT/UPDATE/DELETE on every table. Returns the number of tables locked."""
+    tables = [t for (t,) in con.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")]
+    for t in tables:
+        for op in ("INSERT", "UPDATE", "DELETE"):
+            con.execute(f"CREATE TRIGGER lock_{t}_{op.lower()} BEFORE {op} ON {t} "
+                        f"BEGIN SELECT RAISE(ABORT, '{LOCKED}'); END")
+    return len(tables)
+
+
+def set_read_only(path: Path, read_only: bool) -> None:
+    mode = path.stat().st_mode
+    write = stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH
+    os.chmod(path, mode & ~write if read_only else mode | stat.S_IWUSR)
+
+
 # --------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
@@ -269,7 +298,9 @@ def main() -> None:
     entries = load_results()
     awards = read_awards_2023()
 
-    args.db.unlink(missing_ok=True)
+    if args.db.exists():
+        set_read_only(args.db, False)  # needed to replace it on Windows
+        args.db.unlink()
     con = sqlite3.connect(args.db)
     con.executescript(SCHEMA.read_text(encoding="utf-8"))
     with con:
@@ -278,14 +309,17 @@ def main() -> None:
         event_ids, race_ids = load_races(con, entries)
         load_entries(con, entries, race_ids, alias_to_vessel, fuzzy, doc_ids)
         load_awards(con, awards, event_ids, alias_to_vessel, doc_ids)
+        n_locked = lock_database(con)
 
-    print(f"\n{args.db.relative_to(DATA.parent)}")
+    print(f"\n{args.db}")
     for table in ["source_document", "event", "race", "vessel", "vessel_alias",
                   "race_entry", "race_time_limit", "award"]:
         print(f"  {table:<16} {con.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]:>5}")
     n, rev = con.execute("SELECT COUNT(*), SUM(needs_review) FROM race_entry").fetchone()
     print(f"\n  {rev} of {n} entries need review (see race_entry.review_note)")
     con.close()
+    set_read_only(args.db, True)
+    print(f"  locked: {n_locked} tables reject INSERT/UPDATE/DELETE, file is read-only")
 
 
 if __name__ == "__main__":
