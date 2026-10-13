@@ -109,12 +109,15 @@ SOURCES: list[Source] = [
            note="finish time column printed as a broken spreadsheet date (January 1, 1970)"),
     # STI's text PDF, one race per page. It replaces the scanned race-one file in
     # __race_result_pdfs (same values, and it reads the two positions OCR could not).
+    # Page 1 prints "Pos OA, Pos in Class"; pages 2-3 print "Pos In Class, Pos OA".
     *[Source(path=f"{STI}/2010-historical-seas-tall-ships-regatta-results.pdf",
              event_slug="2010-historical-seas-tall-ships-regatta", event_name="Historical Seas Tall Ships Regatta 2010",
              layout="vessel_first", race_number=n, race_name=route, skip_pages=skip,
-             columns=Layout(positions=("pos_overall", "pos_in_class"), dated=False))
-      for n, route, skip in [(1, "Volos to Varna", (2, 3)), (2, "Varna to Istanbul", (1, 3)),
-                             (3, "Istanbul to Lavrion", (1, 2))]],
+             columns=Layout(positions=positions, dated=False))
+      for n, route, skip, positions in [
+          (1, "Volos to Varna", (2, 3), ("pos_overall", "pos_in_class")),
+          (2, "Varna to Istanbul", (1, 3), ("pos_in_class", "pos_overall")),
+          (3, "Istanbul to Lavrion", (1, 2), ("pos_in_class", "pos_overall"))]],
     # 2010 TSR: text layer. sailonboard.com labels this file "prizes", but its six
     # pages are the results of both races: pages 1-3 Antwerp to Aalborg, 4-6
     # Kristiansand to Hartlepool.
