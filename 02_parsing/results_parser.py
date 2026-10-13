@@ -2,7 +2,7 @@
 
 Two kinds of input feed the same line parsers:
 
-    text  - PDFs with a real text layer (2004-2009, 2022-2025), read with pdfplumber
+    text  - PDFs with a real text layer (2004-2009, 2010 TSR, 2022-2025), read with pdfplumber
     ocr   - scanned PDFs, read from the cache written by ocr_pdfs.py
 
 Each source is listed in SOURCES with its event, race number and column layout,
@@ -62,6 +62,7 @@ class Source:
     columns: Layout = field(default_factory=Layout)
     skip_pages: tuple[int, ...] = ()
     finish_date: str | None = None  # when the date column is unreadable but known
+    race_name: str | None = None    # route, when the page header prints it ("Antwerp to Aalborg")
     note: str | None = None
 
     @property
@@ -102,6 +103,12 @@ SOURCES: list[Source] = [
            event_slug="2010-historical-seas-tall-ships-regatta", event_name="Historical Seas Tall Ships Regatta 2010",
            layout="vessel_first", race_number=1,
            columns=Layout(positions=("pos_overall", "pos_in_class"), dated=False)),
+    # 2010 TSR: text layer. sailonboard.com labels this file "prizes", but its six
+    # pages are the results of both races: pages 1-3 Antwerp to Aalborg, 4-6
+    # Kristiansand to Hartlepool.
+    *[_tsr(2010, n, path=f"{RACE_PDFS}/2010/2010-the-tall-ships-races-prizes.pdf", layout="vessel_first",
+           skip_pages=skip, race_name=route)
+      for n, skip, route in [(1, (4, 5, 6), "Antwerp to Aalborg"), (2, (1, 2, 3), "Kristiansand to Hartlepool")]],
     _tsr(2011, path=f"{RACE_PDFS}/2011/2011-the-tall-ships-races-results.pdf", layout="vessel_first",
          columns=SERIES, note="race not named in the PDF; no finish date/time columns"),
     *[_tsr(2012, n, path=f"{RACE_PDFS}/2012/2012-the-tall-ships-races-race-{w}-results.pdf", layout="vessel_first")
@@ -473,6 +480,8 @@ def parse_source(src: Source) -> pd.DataFrame:
     df = pd.DataFrame(PARSERS[src.layout](src))
     df = df.assign(source_path=src.path, extraction=src.extraction, year=src.year,
                    event_slug=src.event_slug, event_name=src.event_name, race_kind=src.race_kind)
+    if src.race_name:
+        df["race_name"] = src.race_name
     return df.reindex(columns=COLUMNS)
 
 
@@ -519,9 +528,14 @@ def finalize(df: pd.DataFrame) -> pd.DataFrame:
           ((df["_start"] - df["_class_start"]).abs() > pd.Timedelta(minutes=1))
     _add_note(df, bad, "finish time - elapsed disagrees with class start")
 
-    # corrected must rise with overall position
+    # corrected must rise with overall position. Rows that share a position are
+    # sorted by corrected time, highest first, with a stable sort. Highest first
+    # keeps an OCR-misread position from flagging the correct ship next to the
+    # tie; those tied rows already carry "duplicate overall position". The stable
+    # sort keeps the flags of one race independent of the other sources.
     fin = df[(df["status"] == "finished") & df["pos_overall"].notna() & df["corrected_s"].notna()]
-    for _, g in fin.sort_values("pos_overall").groupby("race_key"):
+    for _, g in fin.sort_values(["pos_overall", "corrected_s"], ascending=[True, False],
+                                kind="stable").groupby("race_key"):
         c = g["corrected_s"].to_numpy()
         prev_ok = pd.Series(c).diff().fillna(0).to_numpy() >= 0
         next_ok = (-pd.Series(c).diff(-1)).fillna(0).to_numpy() >= 0
