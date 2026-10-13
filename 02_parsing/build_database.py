@@ -2,7 +2,8 @@
 
 Recreates __data_store/__database/tallships.db from schema.sql, then loads:
 
-    source_document   every PDF/CSV in __race_result_pdfs/ and __sailonboard_prize_pdfs/
+    source_document   every PDF/CSV in __race_result_pdfs/ and __sailonboard_prize_pdfs/,
+                      plus the parsed files in __sti_results/ (with their source URL)
     event, race       from the results parser (results_parser.SOURCES)
     vessel(+_alias)   one vessel per ship, with every raw spelling mapped to it
     race_entry        one row per vessel per race, flagged rows kept (needs_review)
@@ -21,7 +22,9 @@ Querying, and temporary tables/views for analysis, still work as normal.
 Vessel matching: spellings that agree on their letters ("RONAII" = "RONA II")
 are merged outright. A spelling seen only in a single OCR'd document is fuzzy-
 matched to a known name (difflib, ratio >= 0.85) and left unconfirmed in
-vessel_alias, so the guess stays visible and can be overruled.
+vessel_alias, so the guess stays visible and can be overruled. Spellings that
+the letters cannot join ("HNLMS URANIA", "MIR (SHIP)") are joined by hand in
+__manifests/vessel_alias_overrides.csv, one reviewed row per spelling.
 
 Usage:
     uv run python 02_parsing/build_database.py
@@ -38,25 +41,38 @@ import os
 import re
 import sqlite3
 import stat
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
 import pandas as pd
 import pdfplumber
 
-from results_parser import DATA, RACE_PDFS, SAILONBOARD, SOURCES, ocr_cache, load_results
+from results_parser import DATA, RACE_PDFS, SAILONBOARD, SOURCES, STI, SUPERSEDED, ocr_cache, load_results
 
 SCHEMA = DATA / "__database" / "schema.sql"
 DB = DATA / "__database" / "tallships.db"
 TRIAGE = DATA / "__manifests" / "pdf_triage.csv"
+OVERRIDES = DATA / "__manifests" / "vessel_alias_overrides.csv"
+STI_SOURCES = DATA / STI / "sources.csv"
 AWARDS_2023 = DATA / SAILONBOARD / "2023-TSR-results.csv"
 FUZZY_CUTOFF = 0.85
 ROMAN = re.compile(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X)$")
+# letters that do not decompose to ASCII with NFKD (same table as 01_scraping/vessel_metrics.py)
+SPECIAL_LETTERS = str.maketrans({"Ø": "O", "Æ": "AE", "Ł": "L", "Đ": "D", "ß": "SS"})
 
 
 def normalise(name: str) -> str:
     name = re.sub(r"^\d+(?=[A-Za-z])", "", name.strip(" *"))  # footnote digits glued on: "13BIES"
-    return re.sub(r"\s+", " ", name.upper().replace("-", " ")).strip()
+    name = unicodedata.normalize("NFKD", name.upper().translate(SPECIAL_LETTERS))
+    name = "".join(c for c in name if not unicodedata.combining(c))  # "UNIÓN" -> "UNION"
+    return re.sub(r"\s+", " ", name.replace("-", " ")).strip()
+
+
+def read_overrides() -> dict[str, str]:
+    """alias -> the alias of the ship it is, from the hand-reviewed overrides file."""
+    with OVERRIDES.open(encoding="utf-8", newline="") as fh:
+        return {normalise(r["alias"]): normalise(r["same_as"]) for r in csv.DictReader(fh)}
 
 
 def letters(alias: str) -> str:
@@ -76,8 +92,10 @@ def display_name(alias: str) -> str:
 def load_documents(con) -> dict[str, int]:
     triage = pd.read_csv(TRIAGE).set_index("file")
     results_paths = {s.path for s in SOURCES}
+    sti = pd.read_csv(STI_SOURCES).set_index("file")
     ids = {}
-    files = sorted((DATA / RACE_PDFS).rglob("*.pdf")) + sorted((DATA / SAILONBOARD).glob("*"))
+    files = (sorted((DATA / RACE_PDFS).rglob("*.pdf")) + sorted((DATA / SAILONBOARD).glob("*"))
+             + sorted(f for f in (DATA / STI).glob("*") if str(f.relative_to(DATA)) in results_paths))
     for f in files:
         rel = str(f.relative_to(DATA))
         if f.suffix == ".pdf":
@@ -89,11 +107,13 @@ def load_documents(con) -> dict[str, int]:
         else:
             n_pages, verdict = None, None
         year = int(re.search(r"(20\d{2})", f.name).group(1))
+        url, retrieved = (sti.loc[f.name, "source_url"], sti.loc[f.name, "retrieved_on"]) \
+            if rel.startswith(STI) else (None, None)
         cur = con.execute(
-            "INSERT INTO source_document (path, year, doc_type, triage_verdict, n_pages, sha256) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
-            (rel, year, "results" if rel in results_paths else "prizes", verdict, n_pages,
-             hashlib.sha256(f.read_bytes()).hexdigest()))
+            "INSERT INTO source_document (path, source_url, year, doc_type, triage_verdict, n_pages, sha256, "
+            "retrieved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (rel, url, year, "results" if rel in results_paths or rel in SUPERSEDED else "prizes", verdict,
+             n_pages, hashlib.sha256(f.read_bytes()).hexdigest(), retrieved))
         ids[rel] = cur.lastrowid
     return ids
 
@@ -112,7 +132,17 @@ def resolve_vessels(entries: pd.DataFrame, extra_names: list[str]) -> dict[str, 
     for a in all_aliases:
         group_of[a] = by_letters.setdefault(letters(a), len(by_letters))
 
-    # 2. fuzzy: a spelling from a single OCR'd document -> closest trusted spelling
+    # 2. hand-reviewed overrides: spellings the letters cannot join ("HNLMS URANIA")
+    for alias, same_as in read_overrides().items():
+        if alias not in group_of or same_as not in group_of:
+            print(f"  override skipped, spelling not in the data: {alias!r} -> {same_as!r}")
+            continue
+        old, new = group_of[alias], group_of[same_as]
+        for b, g in group_of.items():
+            if g == old:
+                group_of[b] = new
+
+    # 3. fuzzy: a spelling from a single OCR'd document -> closest trusted spelling
     trusted = {letters(a): a for a in all_aliases
                if a in text_aliases or sources_per_alias.get(a, 0) >= 2}
     races_of_group: dict[int, set] = {}
@@ -205,9 +235,9 @@ def load_entries(con, entries, race_ids, alias_to_vessel, fuzzy, doc_ids):
         finished = r.status == "finished"
         con.execute(
             """INSERT INTO race_entry (race_id, vessel_id, class, division, status, pos_in_class, pos_overall,
-                   is_tied, finish_utc, elapsed_s, corrected_s, elapsed_raw, corrected_raw,
+                   is_tied, finish_utc, elapsed_s, corrected_s, elapsed_raw, corrected_raw, rating,
                    finished_at_time_limit, source_id, source_page, extraction, needs_review, review_note)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (rid, vid, r.cls if isinstance(r.cls, str) else None,
              r.division if isinstance(r.division, str) else None, r.status,
              int(r.pos_in_class) if finished and pd.notna(r.pos_in_class) else None,
@@ -217,6 +247,7 @@ def load_entries(con, entries, race_ids, alias_to_vessel, fuzzy, doc_ids):
              int(r.corrected_s) if pd.notna(r.corrected_s) else None,
              r.elapsed_raw if isinstance(r.elapsed_raw, str) else None,
              r.corrected_raw if isinstance(r.corrected_raw, str) else None,
+             float(r.rating) if pd.notna(r.rating) else None,
              int(r.finished_at_time_limit), doc_ids[r.source_path],
              int(r.source_page) if pd.notna(r.source_page) else None,
              r.extraction, review, note))

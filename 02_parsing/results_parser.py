@@ -1,9 +1,12 @@
 """Parse every race-results document into one row per vessel per race.
 
-Two kinds of input feed the same line parsers:
+Three kinds of input:
 
-    text  - PDFs with a real text layer (2004-2009, 2010 TSR, 2022-2025), read with pdfplumber
+    text  - PDFs with a real text layer (2004-2009, the 2010 TSR and Historical Seas,
+            2014 Black Sea, and 2018-2025), read with pdfplumber
     ocr   - scanned PDFs, read from the cache written by ocr_pdfs.py
+    csv   - results tables that STI published only in a news post (2022, 2024 R2),
+            saved as CSV next to the HTML page in __sti_results/
 
 Each source is listed in SOURCES with its event, race number and column layout,
 because the layouts differ by year and guessing them per file is how silent
@@ -22,6 +25,8 @@ Usage (from the repo root):
 
 from __future__ import annotations
 
+import csv
+import difflib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -35,6 +40,7 @@ OCR_DIR = DATA / "__ocr_text"
 
 RACE_PDFS = "__race_result_pdfs"
 SAILONBOARD = "__sailonboard_prize_pdfs"
+STI = "__sti_results"  # sailtraininginternational.org files; URLs in __sti_results/sources.csv
 
 
 # ------------------------------------------------------------------ sources
@@ -63,6 +69,8 @@ class Source:
     skip_pages: tuple[int, ...] = ()
     finish_date: str | None = None  # when the date column is unreadable but known
     race_name: str | None = None    # route, when the page header prints it ("Antwerp to Aalborg")
+    stop_at: str | None = None      # stop at the first line matching this: a second copy of the table follows
+    bare_status: str | None = None  # status of "NAME CLASS" rows that sit under one merged status cell
     note: str | None = None
 
     @property
@@ -99,10 +107,14 @@ SOURCES: list[Source] = [
            event_slug="2010-garibaldi-tall-ships-regatta", event_name="Garibaldi Tall Ships Regatta 2010",
            layout="vessel_first", columns=Layout(dated=False), finish_date="2010-04-14",
            note="finish time column printed as a broken spreadsheet date (January 1, 1970)"),
-    Source(path=f"{RACE_PDFS}/2010/2010-historical-seas-tall-ships-regatta-race-one-results.pdf",
-           event_slug="2010-historical-seas-tall-ships-regatta", event_name="Historical Seas Tall Ships Regatta 2010",
-           layout="vessel_first", race_number=1,
-           columns=Layout(positions=("pos_overall", "pos_in_class"), dated=False)),
+    # STI's text PDF, one race per page. It replaces the scanned race-one file in
+    # __race_result_pdfs (same values, and it reads the two positions OCR could not).
+    *[Source(path=f"{STI}/2010-historical-seas-tall-ships-regatta-results.pdf",
+             event_slug="2010-historical-seas-tall-ships-regatta", event_name="Historical Seas Tall Ships Regatta 2010",
+             layout="vessel_first", race_number=n, race_name=route, skip_pages=skip,
+             columns=Layout(positions=("pos_overall", "pos_in_class"), dated=False))
+      for n, route, skip in [(1, "Volos to Varna", (2, 3)), (2, "Varna to Istanbul", (1, 3)),
+                             (3, "Istanbul to Lavrion", (1, 2))]],
     # 2010 TSR: text layer. sailonboard.com labels this file "prizes", but its six
     # pages are the results of both races: pages 1-3 Antwerp to Aalborg, 4-6
     # Kristiansand to Hartlepool.
@@ -115,6 +127,11 @@ SOURCES: list[Source] = [
       for n, w in [(1, "one"), (2, "two"), (3, "three")]],
     *[_tsr(2014, n, path=f"{RACE_PDFS}/2014/2014-the-tall-ships-races-race-{w}-results.pdf", layout="vessel_first")
       for n, w in [(1, "one"), (2, "two")]],
+    # Wayback copy; the "In Class" copy below it swaps the two position columns
+    Source(path=f"{STI}/2014-scf-black-sea-tall-ships-regatta-race-one-results.pdf",
+           event_slug="2014-scf-black-sea-tall-ships-regatta", event_name="SCF Black Sea Tall Ships Regatta 2014",
+           layout="vessel_first", race_number=1, race_name="Varna to Novorossiysk",
+           columns=Layout(positions=("pos_overall", "pos_in_class")), stop_at=r"^Final Results - In Class"),
     # 2015-2025: sailonboard.com downloads
     _tsr(2015, 1, path=f"{SAILONBOARD}/2015-TSR-15-Race-1-Results-.pdf", layout="vessel_first"),
     _tsr(2015, 2, path=f"{SAILONBOARD}/2015-TSR-15-Race-2-Results-1.pdf", layout="vessel_first"),
@@ -129,19 +146,61 @@ SOURCES: list[Source] = [
     Source(path=f"{SAILONBOARD}/2018-SCF-Far-East-Tall-Ships-Regatta-2018-Race-Results.pdf",
            event_slug="2018-scf-far-east-tall-ships-regatta", event_name="SCF Far East Tall Ships Regatta 2018",
            layout="far_east"),
-    _tsr(2018, path=f"{SAILONBOARD}/2018-tsr2018-final-race-series-2.pdf", layout="vessel_first",
+    # STI's text copy of the series report replaces the scanned sailonboard copy
+    # (same values; OCR lost four classes and misread two names)
+    _tsr(2018, path=f"{STI}/2018-the-tall-ships-races-series-results.pdf", layout="vessel_first",
          race_kind="series", columns=SERIES),
+    # 2018-2025 legs from sailtraininginternational.org; sailonboard.com has only the series reports
+    _tsr(2018, 1, path=f"{STI}/2018-the-tall-ships-races-race-one-results.pdf", layout="vessel_first",
+         race_name="Sunderland to Esbjerg", bare_status="retired"),
+    _tsr(2018, 2, path=f"{STI}/2018-the-tall-ships-races-race-two-results.pdf", layout="vessel_first",
+         race_name="Stavanger to Harlingen"),
     _tsr(2019, 1, path=f"{SAILONBOARD}/2019-TSR-2019-Race-One.pdf", layout="vessel_first"),
     _tsr(2019, 2, path=f"{SAILONBOARD}/2019-2019-Tall-Ships-Races-Race-Two-Results.pdf", layout="vessel_first"),
     _tsr(2022, path=f"{SAILONBOARD}/2022-TSR22-Race-results.pdf", layout="vessel_first",
          race_kind="series", columns=SERIES),
+    _tsr(2022, 1, path=f"{STI}/2022-the-tall-ships-races-race-one-results.csv", layout="csv_table",
+         race_name="Esbjerg to Harlingen", note="finish time column printed as a broken date (January 1, 1970)"),
+    _tsr(2022, 2, path=f"{STI}/2022-the-tall-ships-races-race-two-results.csv", layout="csv_table",
+         race_name="Antwerp to Aalborg"),
+    # Race 1 of 2023 exists only as the unofficial YB tracker leaderboard
+    _tsr(2023, 2, path=f"{STI}/2023-the-tall-ships-races-race-two-results.pdf", layout="vessel_first",
+         race_name="Hartlepool to Fredrikstad"),
+    # Race 3 has two rankings. Endurance: pages 1-2 (the same table twice). Sprint:
+    # page 3, a shorter contest of other ships; stored as its own unnumbered race.
+    _tsr(2023, 3, path=f"{STI}/2023-the-tall-ships-races-race-three-results.pdf", layout="vessel_first",
+         race_name="Lerwick to Arendal (Endurance)", skip_pages=(3,)),
+    _tsr(2023, path=f"{STI}/2023-the-tall-ships-races-race-three-results.pdf", layout="vessel_first",
+         race_name="Lerwick to Arendal (Sprint)", skip_pages=(1, 2),
+         note="Sprint ranking of Race 3, scored apart from the Endurance ranking"),
+    _tsr(2023, path=f"{STI}/2023-the-tall-ships-races-series-corrected-time.pdf", layout="vessel_first",
+         race_kind="series", columns=Layout(positions=("pos_overall", "pos_in_class"), durations=("corrected",),
+                                            dated=False),
+         note="series report gives corrected time only"),
     _tsr(2024, path=f"{SAILONBOARD}/2024-TSR24-Race-results.pdf", layout="vessel_first",
          race_kind="series", columns=SERIES),
+    _tsr(2024, 1, path=f"{STI}/2024-the-tall-ships-races-race-one-results.pdf", layout="vessel_first",
+         race_name="Klaipeda to Helsinki", note="report time printed as Local: finish times may not be UTC"),
+    _tsr(2024, 2, path=f"{STI}/2024-the-tall-ships-races-race-two-results.csv", layout="csv_table",
+         race_name="Tallinn to Turku"),
+    _tsr(2024, 3, path=f"{STI}/2024-the-tall-ships-races-race-three-results.pdf", layout="vessel_first",
+         race_name="Mariehamn to Szczecin"),
+    *[_tsr(2025, n, path=f"{STI}/2025-the-tall-ships-races-race-{w}-results.pdf", layout="sti_2025", race_name=route)
+      for n, w, route in [(1, "one", "Le Havre to Dunkirk"), (2, "two", "Dunkirk to Aberdeen"),
+                          (3, "three", None), (4, "four", None)]],
     # page 2 of the 2025 PDF is a stray copy of the 2022 report
     _tsr(2025, path=f"{SAILONBOARD}/2025-TSR25-Race-results.pdf", layout="vessel_first", race_kind="series",
          columns=Layout(positions=("pos_overall", "pos_in_class"), durations=("corrected",), dated=False,
                         unpadded=True),
          skip_pages=(2,), note="series report gives corrected time only"),
+]
+
+
+# Results files that a better copy in SOURCES replaces. Kept in the repo, and still
+# a results document (not a prize list) in source_document.
+SUPERSEDED = [
+    f"{RACE_PDFS}/2010/2010-historical-seas-tall-ships-regatta-race-one-results.pdf",
+    f"{SAILONBOARD}/2018-tsr2018-final-race-series-2.pdf",
 ]
 
 
@@ -151,6 +210,13 @@ def ocr_cache(path: str) -> Path:
 
 def iter_lines(src: Source):
     """(page_number, line) from the OCR cache if there is one, else the text layer."""
+    for page, line in _raw_lines(src):
+        if src.stop_at and re.search(src.stop_at, line):
+            return
+        yield page, line
+
+
+def _raw_lines(src: Source):
     cache = ocr_cache(src.path)
     if cache.exists():
         page = 1
@@ -176,12 +242,12 @@ CLASS_GLYPHS = {"A": "A", "B": "B", "C": "C", "D": "D", "c": "C", "了": "C", "�
 DIGIT_GLYPHS = str.maketrans({"O": "0", "o": "0", "Q": "0", "S": "5", "s": "5", "Z": "2", "z": "2",
                               "l": "1", "I": "1", "i": "1", "|": "1", "ε": "3", "E": "3", "m": "3",
                               "G": "6", "B": "8"})
-STATUS_CODES = {"retired": "retired", "dnf": "dnf", "dns": "dns", "did not start": "dns",
+STATUS_CODES = {"retired": "retired", "dnf": "dnf", "dns": "dns", "did not start": "dns", "didnotstart": "dns",
                 "disqualified": "disqualified", "accompanying": "not_classified"}
 STATUS_RE = re.compile(
-    r"^(?P<head>.+?)\s+(?P<status>retired(?:\s+race\s+\d+)?|did not start|dns|dnf|disqualified|accompanying)$",
-    re.I)
-NOT_A_ROW = re.compile(r"^(vessel|pos\b|report|page\b|class\b|notes?:|final|the tall|tall ships)", re.I)
+    r"^(?P<head>.+?)\s+(?P<status>retired(?:\s+race\s+\d+)?|did not start|didnotstart|dns|dnf|disqualified"
+    r"|accompanying)$", re.I)
+NOT_A_ROW = re.compile(r"^(vessel|pos\b|report|page\b|class\b|notes?:|final|the tall|tall ships|race\b|leg\b)", re.I)
 
 
 def as_pos(tok: str) -> int | None:
@@ -331,7 +397,9 @@ def parse_vessel_first_line(line: str, src: Source) -> dict | None:
         return None
 
     if m := STATUS_RE.match(line):
-        name, cls = split_class(m["head"].split())
+        # 2023 R3 prints the time limit before the status: "RUPEL B 01/08/2023 02:00:00 Retired"
+        head = re.sub(r"(\s+\d{2}/\d{2}/\d{4})?(\s+\d{1,2}:\d{2}(:\d{2})?)?$", "", m["head"])
+        name, cls = split_class(head.split())
         status = m["status"].lower()
         note = status if " race " in status else None  # "Retired Race 2" in series reports
         return dict(vessel_raw=" ".join(name), cls=cls,
@@ -434,6 +502,11 @@ def parse_vessel_first(src: Source) -> list[dict]:
             line = f"{lines[i - 1][1]} {lines[i + 1][1]} {line}"
         elif i >= 2 and not re.search(r"\d", line) and re.match(r"^[A-D] \d", lines[i - 1][1]):
             continue
+        # 2018 R1: one merged "Retired" cell spans three rows, so two print as bare "NAME CLASS"
+        if src.bare_status and re.fullmatch(r"[A-Z][A-Z .'-]+ [A-D]", line):
+            name, cls = line.rsplit(" ", 1)
+            rows.append(dict(vessel_raw=name, cls=cls, status=src.bare_status, source_page=page))
+            continue
         # series reports end with "NAME CLASS" rows: entered, not ranked
         if src.race_kind == "series" and re.fullmatch(r"[A-Z][A-Z .'-]+ [A-D]", line):
             name, cls = line.rsplit(" ", 1)
@@ -460,20 +533,127 @@ def parse_far_east(src: Source) -> list[dict]:
             rows.append(dict(vessel_raw=m["vessel"].upper(), cls=single,
                              division=None if single else m["cls"], pos_in_class=int(m["pos"]),
                              status="finished", corrected_raw=m["t"], source_page=page,
-                             race_number=None, needs_review=1,
+                             race_number=None, rating=float(m["rating"]), needs_review=1,
                              review_note=f"single time column headed 'ELAPSED TIME CORRECTED' (unclear which); "
                                          f"rating {m['rating']}"))
     return rows
 
 
+# ------------------------------------------------------------------- 2025
+# STI's 2025 results software. Races 1-2: "Kapitan Glowacki Class A 0,537 1 1 07 Jul 12:07:46
+# 08 Jul 04:46:03 0d 16h 38m 17s 0d 8h 55m 35s" (the rating is the time correction factor).
+# Race 3 drops the rating and puts the positions first. Race 4 has no start or finish
+# columns ("CHRISTIAN RADICH A 1 1 1D 6H 57M 53S 0D 20H 1M 21S") and ends with a Notes block.
+DHMS = r"\d+[dD] \d+[hH] \d+[mM] \d+[sS]"
+STAMP = r"\d\d [A-Z][a-z]{2} \d\d:\d\d:\d\d"
+ROW_2025 = re.compile(
+    rf"^(?P<vessel>.+?)\s+(?:Class (?P<cls>[A-D])\s+(?:(?P<rating>\d,\d+)\s+)?(?P<pc>\d+)\s+(?P<po>\d+)"
+    rf"|(?P<pc2>\d+)\s+(?P<po2>\d+)\s+Class (?P<cls2>[A-D]))\s+(?P<start>{STAMP})\s+(?P<finish>{STAMP})\s+"
+    rf"(?P<elapsed>{DHMS})\s+(?P<corrected>{DHMS})$")
+ROW_2025_NO_STAMPS = re.compile(
+    rf"^(?P<vessel>.+?)\s+(?P<cls>[A-D])\s+(?:(?P<pc>\d+)\s+(?P<po>\d+)|(?P<dsq>DSQ))\s+"
+    rf"(?P<elapsed>{DHMS})\s+(?P<corrected>{DHMS})$")
+ROW_2025_NO_TIME = re.compile(rf"^(?P<vessel>.+?)\s+(?P<pc>\d+)\s+(?P<po>\d+)\s+Class (?P<cls>[A-D])\s+{STAMP}$")
+# races 1-2 rank retired ships last: "Belem Class A 0,567 17 38 07 Jul 12:39:00 Retired"
+ROW_2025_OUT = re.compile(rf"^(?P<vessel>.+?)\s+Class (?P<cls>[A-D])\s+(?P<rating>\d,\d+)\s+(?P<pc>\d+)\s+(?P<po>\d+)\s+"
+                          rf"{STAMP}\s+(?P<status>Retired|DNF|DNS|Did Not Start|Disqualified)$", re.I)
+NOTE_2025 = re.compile(r"^(?P<vessel>.+?)\s+[A-D]\s+(?P<note>(?:Disqualified|Penalty|Redress)\b.*)$")
+NOTE_2025_R3 = re.compile(r"^Note:\s+(?P<vessel>.+?)\s+awarded\s+(?P<note>.+)$")
+MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+
+
+def dhms_seconds(text: str) -> int | None:
+    return to_seconds(*map(int, re.findall(r"\d+", text)))
+
+
+def parse_sti_2025(src: Source) -> list[dict]:
+    rows, notes = [], {}
+    for page, line in iter_lines(src):
+        if m := ROW_2025.match(line) or ROW_2025_NO_STAMPS.match(line):
+            d = m.groupdict()
+            row = dict(vessel_raw=d["vessel"].upper(), cls=d["cls"] or d.get("cls2"), source_page=page,
+                       elapsed_raw=d["elapsed"], corrected_raw=d["corrected"],
+                       elapsed_s=dhms_seconds(d["elapsed"]), corrected_s=dhms_seconds(d["corrected"]),
+                       status="disqualified" if d.get("dsq") else "finished")
+            if not d.get("dsq"):
+                row.update(pos_in_class=int(d["pc"] or d["pc2"]), pos_overall=int(d["po"] or d["po2"]))
+            if d.get("rating"):
+                row["rating"] = float(d["rating"].replace(",", "."))
+            if d.get("finish"):
+                day, mon, clock = d["finish"].split()
+                row.update(finish_date=f"{src.year}-{MONTHS[mon]:02d}-{int(day):02d}", finish_time=clock)
+            rows.append(row)
+        elif m := ROW_2025_OUT.match(line):
+            rows.append(dict(vessel_raw=m["vessel"].upper(), cls=m["cls"], source_page=page,
+                             status=STATUS_CODES[m["status"].lower()], rating=float(m["rating"].replace(",", ".")),
+                             review_note=f"ranked {m['pc']} in class and {m['po']} overall"))
+        elif m := ROW_2025_NO_TIME.match(line):                # 2025 R3: MILPAT ranked last, no times
+            rows.append(dict(vessel_raw=m["vessel"].upper(), cls=m["cls"], source_page=page, status="unknown",
+                             needs_review=1, review_note=f"ranked {m['pc']} in class and {m['po']} overall, "
+                                                         f"but no finish or elapsed time is printed"))
+        elif m := NOTE_2025.match(line) or NOTE_2025_R3.match(line):
+            notes[re.sub(r"[^A-Z]", "", m["vessel"].upper())] = m["note"]
+        elif m := STATUS_RE.match(line):
+            name, cls = split_class(m["head"].split())
+            rows.append(dict(vessel_raw=" ".join(name).upper(), cls=cls, source_page=page,
+                             status=STATUS_CODES[m["status"].lower()]))
+    # notes name the ship loosely ("Wilde Swan" for WYLDE SWAN): match on the closest name
+    keys = {re.sub(r"[^A-Z]", "", r["vessel_raw"]): r for r in rows}
+    for name, note in notes.items():
+        hit = difflib.get_close_matches(name, list(keys), n=1, cutoff=0.85)
+        if hit:
+            keys[hit[0]]["review_note"] = f"results note: {note}"
+    for r in rows:
+        r["race_number"] = src.race_number
+    return rows
+
+
+# -------------------------------------------------------------- csv table
+# Results published only as an HTML table in an STI news post, saved as CSV with
+# the columns: vessel, class, pos in class, pos overall, finish date, finish time,
+# elapsed "dd hh mm ss", corrected "dd hh mm ss".
+def parse_csv_table(src: Source) -> list[dict]:
+    with (DATA / src.path).open(encoding="utf-8", newline="") as fh:
+        table = list(csv.reader(fh))[1:]
+    rows = []
+    for cells in table:
+        vessel, cls, p_in, p_oa, date, clock, elapsed, corrected = (cells + [""] * 8)[:8]
+        row = dict(vessel_raw=vessel.strip(), source_page=1)
+        if "/" in cls:
+            row["division"] = cls                              # "C/D" started together
+        else:
+            row["cls"] = cls
+        status = next((STATUS_CODES[v.strip().lower()] for v in (p_in, date) if v.strip().lower() in STATUS_CODES),
+                      None)
+        if status:
+            rows.append(dict(row, status=status))
+            continue
+        row["finish_date"] = (pd.to_datetime(date, format="%B %d, %Y" if "," in date else "%d/%m/%Y")
+                              .strftime("%Y-%m-%d") if date else None)
+        row["finish_time"] = clock if re.fullmatch(r"\d\d:\d\d:\d\d", clock) else None
+        if not elapsed and not corrected:
+            rows.append(dict(row, status="unknown", needs_review=1,
+                             review_note="listed with a finish date but no times"))
+            continue
+        row.update(status="finished", pos_in_class=int(float(p_in)), pos_overall=int(float(p_oa)),
+                   elapsed_raw=elapsed, corrected_raw=corrected,
+                   elapsed_s=to_seconds(*map(int, elapsed.split())),
+                   corrected_s=to_seconds(*map(int, corrected.split())))
+        rows.append(row)
+    for r in rows:
+        r["race_number"] = src.race_number
+    return rows
+
+
 # ------------------------------------------------------------------ public
-PARSERS = {"class_first": parse_class_first, "vessel_first": parse_vessel_first, "far_east": parse_far_east}
+PARSERS = {"class_first": parse_class_first, "vessel_first": parse_vessel_first, "far_east": parse_far_east,
+           "sti_2025": parse_sti_2025, "csv_table": parse_csv_table}
 
 COLUMNS = ["source_path", "source_page", "extraction", "year", "event_slug", "event_name",
            "race_number", "race_name", "race_kind", "vessel_raw", "cls", "division", "status",
            "pos_in_class", "pos_overall", "is_tied", "finish_date", "finish_time", "finish_utc",
            "elapsed_raw", "corrected_raw", "elapsed_s", "corrected_s",
-           "finished_at_time_limit", "needs_review", "review_note"]
+           "rating", "finished_at_time_limit", "needs_review", "review_note"]
 
 
 def parse_source(src: Source) -> pd.DataFrame:
@@ -482,7 +662,10 @@ def parse_source(src: Source) -> pd.DataFrame:
                    event_slug=src.event_slug, event_name=src.event_name, race_kind=src.race_kind)
     if src.race_name:
         df["race_name"] = src.race_name
-    return df.reindex(columns=COLUMNS)
+    df = df.reindex(columns=COLUMNS)
+    # Several reports print the same table twice, sorted by class and then overall
+    # (2023 R3, 2024 R3). Keep the first copy of each identical row.
+    return df.drop_duplicates(subset=[c for c in COLUMNS if c != "source_page"]).reset_index(drop=True)
 
 
 def _add_note(df, mask, note):
@@ -543,9 +726,11 @@ def finalize(df: pd.DataFrame) -> pd.DataFrame:
     ratio = df["corrected_s"] / df["elapsed_s"]
     _add_note(df, (ratio < 0.25) | (ratio > 4), "corrected/elapsed ratio implausible")
 
-    # a position beyond the number of finishers is an OCR misread ("88" for "38")
+    # in OCR'd rows, a position beyond the number of finishers is a misread ("88" for
+    # "38"). Text rows keep it: the 2025 reports rank retired ships too (BELEM is 34th of
+    # 33 finishers in R2).
     n_fin = df.groupby("race_key")["status"].transform(lambda s: (s == "finished").sum())
-    over = (df["race_kind"] == "leg") & (df["pos_overall"] > n_fin)
+    over = (df["race_kind"] == "leg") & (df["extraction"] == "ocr") & (df["pos_overall"] > n_fin)
     _add_note(df, over, "overall position " + df["pos_overall"].astype("Int64").astype(str)
               + " exceeds finishers, dropped")
     df.loc[over, "pos_overall"] = None
