@@ -9,7 +9,13 @@ repo for project work
 - [ ] download ship images (adam)
 
 - [x] create data schemas 
-- [ ] check 2013 data (martin)
+- [x] check 2013 data (martin)
+
+    Kilden vår (sailonboard.com) har bare en premieliste for 2013, uten tider eller etapper.
+    STI la aldri ut resultat-PDF-er for 2013. Det har de gjort for årene før og etter.
+    best regards Martin
+
+
 - [x] what is rating
     - is the time correction factor (handicap)
     - [ ] we can calculate this for not existing by calculating real time / corrected = handicap (also known as rating) 
