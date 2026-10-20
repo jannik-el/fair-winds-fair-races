@@ -1,0 +1,11 @@
+[project]
+name = "seal-team-annotation"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "pillow",
+    "requests",
+    "streamlit",
+    "streamlit-paste-button",
+]

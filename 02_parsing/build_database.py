@@ -9,6 +9,8 @@ Recreates __data_store/__database/tallships.db from schema.sql, then loads:
     race_entry        one row per vessel per race, flagged rows kept (needs_review)
     race_time_limit   inferred: the finish instant most of a class shares
     award             the hand-collected 2023 prize CSV
+    vessel_annotation the annotation app's saves in __annotations/*.jsonl, with the
+                      latest per vessel copied onto vessel (rig, loa_m, gt, ...)
 
 The database is a build artifact (gitignored). Everyone builds their own copy;
 the OCR text is cached in __data_store/__ocr_text/, so no OCR runs here.
@@ -37,6 +39,7 @@ import argparse
 import csv
 import difflib
 import hashlib
+import json
 import os
 import re
 import sqlite3
@@ -56,6 +59,7 @@ TRIAGE = DATA / "__manifests" / "pdf_triage.csv"
 OVERRIDES = DATA / "__manifests" / "vessel_alias_overrides.csv"
 STI_SOURCES = DATA / STI / "sources.csv"
 AWARDS_2023 = DATA / SAILONBOARD / "2023-TSR-results.csv"
+ANNOTATIONS = DATA / "__annotations"
 FUZZY_CUTOFF = 0.85
 ROMAN = re.compile(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X)$")
 # letters that do not decompose to ASCII with NFKD (same table as 01_scraping/vessel_metrics.py)
@@ -298,6 +302,47 @@ def load_awards(con, awards, event_ids, alias_to_vessel, doc_ids):
                         (a["country"], vid))
 
 
+# -------------------------------------------------------------- annotations
+ANNOTATED = ["loa_m", "sail_area_m2", "gt", "displacement_t", "beam_m", "draught_m"]
+
+
+def load_annotations(con, alias_to_vessel) -> None:
+    """The annotation app's saves. Matched on the vessel name, since vessel_id can shift between builds."""
+    rows = []
+    for path in sorted(ANNOTATIONS.glob("*.jsonl")):
+        with path.open(encoding="utf-8") as fh:
+            rows += [json.loads(line) for line in fh if line.strip()]
+    rows = sorted((r for r in rows if r["status"] == "done"), key=lambda r: r["timestamp"])
+    by_name = {n: vid for vid, n in con.execute("SELECT vessel_id, name FROM vessel")}
+    latest, unmatched = {}, []
+    for r in rows:
+        vid = by_name.get(r["vessel_name"]) or alias_to_vessel.get(normalise(r["vessel_name"]))
+        if vid is None:
+            unmatched.append(r["vessel_name"])
+            continue
+        image = r.get("image_added") or next(iter(r.get("image_files") or []), None)
+        cur = con.execute(
+            f"""INSERT INTO vessel_annotation (vessel_id, annotator, annotated_at,
+                    {", ".join(f"{f}, {f}_source" for f in ANNOTATED)},
+                    rig, rig_tree_suggestion, image_path, image_source, notes)
+                VALUES ({", ".join("?" * (3 + 2 * len(ANNOTATED) + 5))})""",
+            (vid, r["annotator"], r["timestamp"],
+             *[x for f in ANNOTATED for x in (r.get(f), r.get(f"{f}_source"))],
+             r["rig"], r.get("rig_tree_suggestion"), image,
+             r.get("image_page_url") or r.get("image_added_source"), r.get("notes")))
+        latest[vid] = cur.lastrowid
+    con.execute("UPDATE vessel_annotation SET is_current = 0")
+    for vid, aid in latest.items():
+        con.execute("UPDATE vessel_annotation SET is_current = 1 WHERE annotation_id = ?", (aid,))
+        con.execute(
+            f"""UPDATE vessel SET ({", ".join(ANNOTATED)}, rig, image_path) =
+                    (SELECT {", ".join(ANNOTATED)}, rig, image_path FROM vessel_annotation WHERE annotation_id = ?)
+                WHERE vessel_id = ?""", (aid, vid))
+    print(f"  annotations: {len(rows) - len(unmatched)} loaded for {len(latest)} vessels")
+    if unmatched:
+        print(f"  WARNING: {len(unmatched)} annotations name no known vessel: {sorted(set(unmatched))}")
+
+
 # --------------------------------------------------------------------- lock
 LOCKED = "tallships.db is read-only: change the sources or 02_parsing/ and rebuild with build_database.py"
 
@@ -340,11 +385,12 @@ def main() -> None:
         event_ids, race_ids = load_races(con, entries)
         load_entries(con, entries, race_ids, alias_to_vessel, fuzzy, doc_ids)
         load_awards(con, awards, event_ids, alias_to_vessel, doc_ids)
+        load_annotations(con, alias_to_vessel)
         n_locked = lock_database(con)
 
     print(f"\n{args.db}")
     for table in ["source_document", "event", "race", "vessel", "vessel_alias",
-                  "race_entry", "race_time_limit", "award"]:
+                  "race_entry", "race_time_limit", "award", "vessel_annotation"]:
         print(f"  {table:<16} {con.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]:>5}")
     n, rev = con.execute("SELECT COUNT(*), SUM(needs_review) FROM race_entry").fetchone()
     print(f"\n  {rev} of {n} entries need review (see race_entry.review_note)")
