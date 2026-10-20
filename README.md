@@ -9,14 +9,15 @@ repo for project work
 - [ ] download ship images (adam)
 
 - [x] create data schemas 
-- [ ] check 2013 data
+- [ ] check 2013 data (martin)
 - [x] what is rating
     - is the time correction factor (handicap)
-    - [ ] we can calculate this for not existing by calculating real time / corrected = handicap (also known as rating)
+    - [ ] we can calculate this for not existing by calculating real time / corrected = handicap (also known as rating) 
+    - officially we will use the term "TCF" (time correction factor)
 - [x] why did spaniel switch from b to c?
     - because their rig is modern but the vessel is older
-- [ ] review ocr data
-- [ ] update vessel attributes
+- [ ] review ocr data (joao & adam)
+- [ ] update vessel attributes (jannik)
     - add gross tonnage (where available)
     - annotate rig type
     - add loa (length over all) and sail area
