@@ -1,0 +1,25 @@
+file,source_url,retrieved_on,note
+2010-historical-seas-tall-ships-regatta-results.pdf,https://sailtraininginternational.org/app/uploads/2016/12/hstsr-2010-results.pdf,2026-10-13,"Races 1-3, one page each"
+2014-scf-black-sea-tall-ships-regatta-race-one-results.pdf,https://web.archive.org/web/20151003133355/http://www.sailtraininginternational.org/_uploads/documents/2014BlaskSeaRegatta/SCFBlackSeaRegattaResultsforRaceOne.pdf,2026-10-13,Wayback Machine copy
+2018-the-tall-ships-races-race-one-results.pdf,https://sailtraininginternational.org/app/uploads/2018/07/final-results-race-1-tsr-2018.pdf,2026-10-13,
+2018-the-tall-ships-races-race-two-results.pdf,https://sailtraininginternational.org/app/uploads/2018/08/TSR-2018-RACE-TWO-RESULTS.pdf,2026-10-13,
+2018-the-tall-ships-races-series-results.pdf,https://sailtraininginternational.org/app/uploads/2018/08/FinalRaceSeriesReport-TSR-2018-final.pdf,2026-10-13,text version of the series report
+2022-the-tall-ships-races-race-one-results.html,https://sailtraininginternational.org/blog/colour-prizes-final-race-one-results/,2026-10-13,news post with the results table
+2022-the-tall-ships-races-race-one-results.csv,https://sailtraininginternational.org/blog/colour-prizes-final-race-one-results/,2026-10-13,"table 0 of the .html file, extracted with pandas.read_html"
+2022-the-tall-ships-races-race-two-results.html,https://sailtraininginternational.org/blog/final-parade-prizes-aalborg/,2026-10-13,news post with the results table
+2022-the-tall-ships-races-race-two-results.csv,https://sailtraininginternational.org/blog/final-parade-prizes-aalborg/,2026-10-13,"table 0 of the .html file, extracted with pandas.read_html"
+2023-the-tall-ships-races-race-two-results.pdf,https://sailtraininginternational.org/app/uploads/2023/07/R2-Final-Results.pdf,2026-10-13,
+2023-the-tall-ships-races-race-three-results.pdf,https://sailtraininginternational.org/app/uploads/2023/08/Race-3-Final-Results.pdf,2026-10-13,Endurance (pages 1-2) and Sprint (page 3) rankings
+2023-the-tall-ships-races-series-corrected-time.pdf,https://sailtraininginternational.org/app/uploads/2023/08/Final-Race-Series-Results-Corrected-Time.pdf,2026-10-13,
+2023-the-tall-ships-races-series-elapsed-time.pdf,https://sailtraininginternational.org/app/uploads/2023/08/Final-Race-Series-Race-1-Race-2-Elapsed-Time.pdf,2026-10-13,
+2023-the-tall-ships-races-race-three-entry-list.pdf,https://sailtraininginternational.org/app/uploads/2023/07/ReportLegRunners.pdf,2026-10-13,"entry list: rating, hull length, rig, year built"
+2024-the-tall-ships-races-race-one-results.pdf,https://sailtraininginternational.org/app/uploads/2024/07/Race-1-results.pdf,2026-10-13,report time printed as Local
+2024-the-tall-ships-races-race-two-results.html,https://sailtraininginternational.org/sailtraining/news/joyous-and-colourful-parade-celebrates-race-two-prizes-in-turku/,2026-10-13,news post with the results table
+2024-the-tall-ships-races-race-two-results.csv,https://sailtraininginternational.org/sailtraining/news/joyous-and-colourful-parade-celebrates-race-two-prizes-in-turku/,2026-10-13,"table 0 of the .html file, extracted with pandas.read_html"
+2024-the-tall-ships-races-race-three-results.pdf,https://sailtraininginternational.org/app/uploads/2024/08/Race-3-Results.pdf,2026-10-13,
+2024-the-tall-ships-races-series-results-2024-08.pdf,https://sailtraininginternational.org/app/uploads/2024/08/Race-Series-Results.pdf,2026-10-13,"differs from the sailonboard copy (adds BIES, Tara corrected time)"
+2025-the-tall-ships-races-race-one-results.pdf,https://sailtraininginternational.org/app/uploads/2025/07/Race-1-Results.pdf,2026-10-13,prints the rating
+2025-the-tall-ships-races-race-two-results.pdf,https://sailtraininginternational.org/app/uploads/2025/07/Race-2-Results.pdf,2026-10-13,prints the rating
+2025-the-tall-ships-races-race-three-results.pdf,https://sailtraininginternational.org/app/uploads/2025/07/Race-3-Results.pdf,2026-10-13,
+2025-the-tall-ships-races-race-four-results.pdf,https://sailtraininginternational.org/app/uploads/2025/08/Race-4-2025-Final-Results-version-1.xlsb-1.pdf,2026-10-13,
+2025-the-tall-ships-races-series-results-2025-08.pdf,https://sailtraininginternational.org/app/uploads/2025/08/TSR-2025-Series-Results.pdf,2026-10-13,August 2025 version; the sailonboard copy is later

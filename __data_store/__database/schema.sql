@@ -160,6 +160,10 @@ CREATE TABLE race_entry (
     -- Kept verbatim so a parsing bug is provable against the page later.
     elapsed_raw    TEXT,
     corrected_raw  TEXT,
+    -- The time correction factor when the results print it (2018 Far East, 2025
+    -- races 1-2). Elsewhere corrected_s / elapsed_s gives the same factor for
+    -- legs that did not end at the time limit.
+    rating         REAL,
 
     -- Set by the loader when finish_utc equals this race+class's time limit.
     -- Denormalised on purpose: it is needed in the WHERE clause of nearly every
@@ -268,6 +272,7 @@ SELECT
     (e.corrected_s - e.elapsed_s) / 3600.0     AS delta_h,
     -- ratio is the comparable quantity across legs of very different length
     CAST(e.corrected_s AS REAL) / e.elapsed_s  AS correction_factor,
+    e.rating,
     e.finished_at_time_limit,
     e.extraction,
     e.needs_review
@@ -306,6 +311,7 @@ SELECT
     e.elapsed_s / 3600.0                       AS elapsed_h,
     e.corrected_s / 3600.0                     AS corrected_h,
     CAST(e.corrected_s AS REAL) / e.elapsed_s  AS correction_factor,
+    e.rating,
     e.finished_at_time_limit,
     e.extraction,
     e.needs_review,
