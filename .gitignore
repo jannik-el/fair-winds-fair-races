@@ -218,3 +218,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Node / Vue (03_eda/race_map)
+node_modules/

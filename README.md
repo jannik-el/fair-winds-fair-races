@@ -2,13 +2,25 @@
 repo for project work
 
 ## todo
-- [ ] parse pdf data (joao & jannik)
-    - [ ] 2025 - 2015 (joao)
-    - [ ] 2015 - 2004 (jannik)
+- [x] parse pdf data (joao & jannik)
+    - [x] 2025 - 2015 (joao)
+    - [x] 2015 - 2004 (jannik)
 - [ ] read wikipedia data (martin & cosmo)
 - [ ] download ship images (adam)
 
-- [ ] create data schemas 
+- [x] create data schemas 
+- [ ] check 2013 data
+- [x] what is rating
+    - is the time correction factor (handicap)
+    - [ ] we can calculate this for not existing by calculating real time / corrected = handicap (also known as rating)
+- [x] why did spaniel switch from b to c?
+    - because their rig is modern but the vessel is older
+- [ ] review ocr data
+- [ ] update vessel attributes
+    - add gross tonnage (where available)
+    - annotate rig type
+    - add loa (length over all) and sail area
+    - add existing metrics into db
 
 
 # Tasks
