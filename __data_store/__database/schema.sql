@@ -42,11 +42,17 @@ CREATE TABLE vessel (
     name           TEXT NOT NULL,            -- canonical display name, Title Case
     nationality    TEXT,                     -- country as printed in prize lists
     home_port      TEXT,
-    -- filled from the Wikipedia + image work, not from the PDFs:
+    -- filled from the Wikipedia + image work, not from the PDFs. rig, loa_m,
+    -- sail_area_m2, gt, displacement_t, beam_m, draught_m and image_path come from the current
+    -- row in vessel_annotation; their sources are kept there.
     rig            TEXT,
     year_built     INTEGER,
     loa_m          REAL,
     sail_area_m2   REAL,
+    gt             REAL,                     -- gross tonnage
+    displacement_t REAL,
+    beam_m         REAL,
+    draught_m      REAL,
     wikipedia_url  TEXT,
     image_path     TEXT,
     notes          TEXT
@@ -62,6 +68,39 @@ CREATE TABLE vessel_alias (
     first_seen_source_id INTEGER REFERENCES source_document(source_id),
     confirmed    INTEGER NOT NULL DEFAULT 0  -- 1 = a human eyeballed this mapping
 );
+
+
+-- Hand annotations from the Streamlit app (05_annotation/), one row per saved
+-- annotation in __annotations/<annotator>.jsonl. Every value carries the URL it
+-- was read from. A vessel annotated twice keeps both rows; is_current marks the
+-- latest, which is the one copied onto vessel. Skipped vessels are not loaded.
+CREATE TABLE vessel_annotation (
+    annotation_id         INTEGER PRIMARY KEY,
+    vessel_id             INTEGER NOT NULL REFERENCES vessel(vessel_id),
+    annotator             TEXT NOT NULL,
+    annotated_at          TEXT NOT NULL,     -- ISO datetime, UTC
+    loa_m                 REAL,
+    loa_m_source          TEXT,
+    sail_area_m2          REAL,
+    sail_area_m2_source   TEXT,
+    gt                    REAL,
+    gt_source             TEXT,
+    displacement_t        REAL,
+    displacement_t_source TEXT,
+    beam_m                REAL,
+    beam_m_source         TEXT,
+    draught_m             REAL,
+    draught_m_source      TEXT,
+    rig                   TEXT,
+    -- what the question tree suggested, NULL if it was not used. Differs from
+    -- rig when the annotator overruled the tree.
+    rig_tree_suggestion   TEXT,
+    image_path            TEXT,              -- relative to __data_store/
+    image_source          TEXT,
+    notes                 TEXT,
+    is_current            INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX vessel_annotation_vessel ON vessel_annotation (vessel_id);
 
 
 -- -------------------------------------------------------------------- places
