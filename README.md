@@ -5,7 +5,7 @@ repo for project work
 - [x] parse pdf data (joao & jannik)
     - [x] 2025 - 2015 (joao)
     - [x] 2015 - 2004 (jannik)
-- [ ] read wikipedia data (martin & cosmo)
+- [x] read wikipedia data (martin & cosmo)
 - [ ] download ship images (adam)
 
 - [x] create data schemas 
