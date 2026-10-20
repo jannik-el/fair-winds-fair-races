@@ -11,9 +11,9 @@ repo for project work
 - [x] create data schemas 
 - [x] check 2013 data (martin)
 
-    Kilden vår (sailonboard.com) har bare en premieliste for 2013, uten tider eller etapper.
-    STI la aldri ut resultat-PDF-er for 2013. Det har de gjort for årene før og etter.
-    best regards Martin
+    Our source (sailonboard.com) only has a prize list for 2013, with no times or race legs.
+    STI never published result PDFs for 2013, unlike the years before and after.
+    Best regards, Martin
 
 
 - [x] what is rating
