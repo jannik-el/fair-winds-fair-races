@@ -59,18 +59,19 @@ ANSWERS = {  # (question, next node) -> label
     ("many_fore_full", "Barquentine"): "yes",
     ("many_fore_full", "Topsail schooner"): "topsails only",
 }
-# Leaf fill by how much of the rig is square: all square, mixed, or none.
+# Leaf fill by how much of the rig is square: mostly, partly, or not at all.
 FAMILIES = [
-    ("Square-rigged", "#dbe7f5", "#4a6f9c", {"Full-rigged ship", "Barque", "Brig"}),
-    ("Mixed", "#f6e6c8", "#a07a2e", {"Barquentine", "Brigantine", "Topsail schooner"}),
-    ("Fore-and-aft", "#dcefdc", "#4f8a4f", None),  # everything else
+    ("Mostly square sails", "#dbe7f5", "#4a6f9c", {"Full-rigged ship", "Barque", "Brig"}),
+    ("Some square sails", "#f6e6c8", "#a07a2e", {"Barquentine", "Brigantine", "Topsail schooner"}),
+    ("No square sails", "#dcefdc", "#4f8a4f", None),  # everything else
 ]
 
 FONT, LINE = 10.0, 12.0  # font size and line height, SVG units
 CHAR = 0.5 * FONT        # rough average glyph width for New Computer Modern
+BOLD_CHAR = 0.58 * FONT  # the same for the bold leaf names
 PAD_X, PAD_Y = 6.0, 4.0  # inside boxes
-GAP = 8.0                # between neighbouring subtrees
-BUS = 14.0               # from a box's bottom edge to the horizontal connector
+GAP = 6.0                # between neighbouring subtrees
+BUS = 10.0               # from a box's bottom edge to the horizontal connector
 MARGIN = 6.0
 
 # Sail plans for the small drawings under each rig: (position along the hull,
@@ -94,6 +95,12 @@ SAIL_PLANS = {
     "Bermuda sloop": [(24, 32, "bermuda")],
     "Gaff sloop/cutter": [(24, 30, "gaff")],
 }
+# Rigs that also turn up on the 3+ masts branch, drawn with three masts there.
+SAIL_PLANS_3 = {
+    "Topsail schooner": [(10, 31, "gaff"), (20, 31, "gaff"), (30, 29, "topsail")],
+    "Gaff schooner": [(10, 31, "gaff"), (20, 31, "gaff"), (30, 28, "gaff")],
+    "Bermuda/staysail schooner": [(10, 31, "bermuda"), (20, 31, "bermuda"), (30, 28, "bermuda")],
+}
 ICON_W, ICON_H = 48.0, 40.0  # one drawing, including the bowsprit
 
 
@@ -108,28 +115,49 @@ def wrap(text: str, width: int) -> list[str]:
     return lines + [line]
 
 
-def text_w(lines: list[str]) -> float:
-    return max(len(line) for line in lines) * CHAR
+def balanced_wrap(text: str, width: int) -> list[str]:
+    """Wrap to as few lines as `wrap` needs, but with lines of even length."""
+    n = len(wrap(text, width))
+    return next(wrap(text, w) for w in range(1, width + 1) if len(wrap(text, w)) == n)
 
 
-def build(node: str, answer: str = "", depth: int = 0) -> dict:
-    """Unfold the tree from `node` into nested dicts, one per drawn box."""
+def text_w(lines: list[str], char: float = CHAR) -> float:
+    return max(len(line) for line in lines) * char
+
+
+def build(node: str, answer: str = "", depth: int = 0, masts: str = "") -> dict:
+    """Unfold the tree from `node` into nested dicts, one per drawn box. `masts` is
+    the answer to the first question on the way here."""
     if is_leaf(node):
         lines = wrap(node.replace("/", "/ "), 10)
-        return {"id": node, "lines": [l.replace("/ ", "/") for l in lines],
+        plan = SAIL_PLANS_3.get(node) if masts == "3+" else None
+        plan = plan or SAIL_PLANS.get(node)
+        return {"id": node, "lines": [l.replace("/ ", "/") for l in lines], "plan": plan,
                 "answer": wrap(answer, 12) if answer else [], "depth": depth, "kids": []}
     spec = TREE[node]
-    kids = [build(nxt, ANSWERS.get((node, nxt), label), depth + 1) for label, nxt in spec["answers"]]
-    return {"id": node, "lines": wrap(QUESTIONS.get(node, spec["question"]), 14),
+    kids = []
+    for label, nxt in spec["answers"]:
+        answer_label = ANSWERS.get((node, nxt), label)
+        kids.append(build(nxt, answer_label, depth + 1, masts or answer_label))
+    return {"id": node, "lines": balanced_wrap(QUESTIONS.get(node, spec["question"]), 18),
             "answer": wrap(answer, 12) if answer else [], "depth": depth, "kids": kids}
 
 
+def size_leaves(nodes: list[dict]) -> None:
+    """Card each leaf: the rig's name on top, its sail plan below. All cards share one
+    height so the drawings line up; each is only as wide as its name or drawing."""
+    leaves = [t for t in nodes if not t["kids"]]
+    h = max(len(t["lines"]) for t in leaves) * LINE + ICON_H + 2 * PAD_Y
+    for t in leaves:
+        t["box_w"] = max(text_w(t["lines"], BOLD_CHAR) + 2 * PAD_X, ICON_W + PAD_X)
+        t["box_h"] = h
+
+
 def measure(t: dict) -> float:
-    t["box_w"] = text_w(t["lines"]) + 2 * PAD_X
-    t["box_h"] = len(t["lines"]) * LINE + 2 * PAD_Y
+    if t["kids"]:  # leaves were sized by size_leaves
+        t["box_w"] = text_w(t["lines"]) + 2 * PAD_X
+        t["box_h"] = len(t["lines"]) * LINE + 2 * PAD_Y
     own = max(t["box_w"], text_w(t["answer"]) + 4 if t["answer"] else 0)
-    if not t["kids"] and t["id"] in SAIL_PLANS:
-        own = max(own, ICON_W)
     kids = sum(measure(k) for k in t["kids"]) + GAP * (len(t["kids"]) - 1)
     t["w"] = max(own, kids)
     return t["w"]
@@ -169,8 +197,8 @@ def text_block(lines: list[str], x: float, top: float, **attrs: str) -> str:
     return f'<text x="{x:.1f}" y="{top + 0.8 * FONT:.1f}" text-anchor="middle"{extra}>{spans}</text>'
 
 
-def icon(rig: str, cx: float, top: float) -> str:
-    """Side view of `rig`'s sail plan, bow to the right, centred on cx."""
+def icon(masts: list[tuple[float, float, str]], cx: float, top: float) -> str:
+    """Side view of a sail plan (see SAIL_PLANS), bow to the right, centred on cx."""
     ox, base = cx - ICON_W / 2, top + ICON_H - 7  # icon origin and deck line
 
     def pt(x: float, y: float) -> str:
@@ -180,7 +208,6 @@ def icon(rig: str, cx: float, top: float) -> str:
         return (f'<polygon points="{" ".join(pt(x, y) for x, y in pts)}" '
                 f'fill="white" stroke="#555" stroke-width="0.5" stroke-linejoin="round"/>')
 
-    masts = SAIL_PLANS[rig]
     fore_x, fore_h = masts[-1][0], masts[-1][1]
     tip = 46.0  # end of the bowsprit
     parts = [poly((fore_x + 1, fore_h * 0.82), (tip, 3), (fore_x + 2, 2))]  # jib
@@ -211,17 +238,19 @@ def icon(rig: str, cx: float, top: float) -> str:
 
 def render(root: dict) -> str:
     nodes = list(walk(root))
+    size_leaves(nodes)
     measure(root)
     # One level = tallest question box, the connector, the tallest answer label, some air.
     questions = [t for t in nodes if t["kids"]]
     row = (max(t["box_h"] for t in questions) + BUS
-           + max(len(t["answer"]) for t in nodes) * LINE + 12)
+           + max(len(t["answer"]) for t in nodes) * LINE + 6)
     leaf_y = MARGIN + (max(t["depth"] for t in questions) + 1) * row
     place(root, MARGIN, row, leaf_y)
     width = root["w"] + 2 * MARGIN
-    icon_y = leaf_y + max(t["box_h"] for t in nodes if not t["kids"]) + 4
-    legend_y = icon_y + ICON_H + 16
-    height = legend_y + 14
+    height = leaf_y + max(t["box_h"] for t in nodes if not t["kids"]) + MARGIN
+    # Top-right corner, which the tree leaves empty.
+    legend_x = width - MARGIN - 19 - max(len(name) for name, *_ in FAMILIES) * CHAR
+    legend_y = MARGIN + 10
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" '
            f'width="{width:.0f}" height="{height:.0f}" font-family="New Computer Modern, serif" '
@@ -250,20 +279,24 @@ def render(root: dict) -> str:
         if t["kids"]:
             fill, stroke, rx = "white", "#333", 3
         else:
-            (fill, stroke), rx = family(t["id"]), t["box_h"] / 2 if len(t["lines"]) == 1 else 6
+            (fill, stroke), rx = family(t["id"]), 6
         out.append(f'<rect x="{x0:.1f}" y="{t["y"]:.1f}" width="{t["box_w"]:.1f}" height="{t["box_h"]:.1f}" '
                    f'rx="{rx:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="0.9"/>')
-        weight = {"font_weight": "bold"} if not t["kids"] else {}
-        out.append(text_block(t["lines"], t["x"], t["y"] + PAD_Y, **weight))
-        if not t["kids"] and t["id"] in SAIL_PLANS:
-            out.append(icon(t["id"], t["x"], icon_y))
+        if t["kids"]:
+            out.append(text_block(t["lines"], t["x"], t["y"] + PAD_Y))
+            continue
+        # Centre the name in the space above the drawing, which sits on the card's floor.
+        icon_top = t["y"] + t["box_h"] - PAD_Y - ICON_H
+        name_top = (t["y"] + icon_top - len(t["lines"]) * LINE) / 2
+        out.append(text_block(t["lines"], t["x"], name_top, font_weight="bold"))
+        if t["plan"]:
+            out.append(icon(t["plan"], t["x"], icon_top))
 
-    x = MARGIN
-    for name, fill, stroke, _ in FAMILIES:
-        out.append(f'<rect x="{x:.1f}" y="{legend_y - 8:.1f}" width="14" height="10" rx="3" '
+    for i, (name, fill, stroke, _) in enumerate(FAMILIES):
+        y = legend_y + i * (LINE + 2)
+        out.append(f'<rect x="{legend_x:.1f}" y="{y - 8:.1f}" width="14" height="10" rx="3" '
                    f'fill="{fill}" stroke="{stroke}" stroke-width="0.9"/>')
-        out.append(f'<text x="{x + 19:.1f}" y="{legend_y:.1f}">{escape(name)}</text>')
-        x += 19 + len(name) * CHAR + 18
+        out.append(f'<text x="{legend_x + 19:.1f}" y="{y:.1f}">{escape(name)}</text>')
 
     out.append("</svg>")
     return "\n".join(out)

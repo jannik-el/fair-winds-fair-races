@@ -28,9 +28,16 @@
   #v(0.4em)
 ]
 
+// Full-width figure: use scope: "parent" so it spans both columns.
+#figure(
+  image("../__assets/ships-racing.jpg", width: 100%, height: 6cm, fit: "cover"),
+  placement: top,
+  scope: "parent",
+  caption: [Full-width figure spanning both columns.],
+) <fig-banner>
+
 = Introduction
-
-
+//TODO Rewrite
 The Tall Ships Races put vessels that have nothing in common (a 100 m square-rigged barque and an 12 m ketch) on the same start line, and decide the winner on *corrected time*: elapsed time rescaled by a handicap rating that Sail Training International assigns
 per vessel and per class. The rating formula is not published, and the results exist only as one PDF per year. Nobody has, as far as we can tell, assembled them into a dataset. So a basic question about a 70-year-old international event is open: *is the correction neutral?* We want to know whether the handicap systematically favours
 some group of ships (a class, a rig type, a nationality, the host nation's fleet) and, in the other direction, how much of the rating we can reverse-engineer from the outcomes
@@ -38,35 +45,85 @@ it produces. A secondary question is predictive: given ship attributes and condi
 
 = Data
 
-Sources, collection and parsing.
+All race results were collected from the result PDFs published by Sail Training International (STI), scraped from the sailonboard.com prize archive and STI's own website. In total we collected 73 documents, covering 27 events from 2004 to 2025. For 2013 only a prize list exists, so that year has no results.
 
-// Full-width figure: use scope: "parent" so it spans both columns.
+The PDFs were not uniform. Most had a text layer that could be read directly, but some were scanned images, so each page was checked and the scanned ones were sent to OCR (RapidOCR). A parser then extracted one row per vessel per race. Because the OCR output was noisy (for example "Z" read for "2"), rows the parser could not repair were flagged for review instead of being guessed. 211 of the 2,658 race entries are flagged this way.
+
+The same vessel was often spelled differently across years, so all spellings were merged into one vessel, automatically where the names matched and by hand otherwise. This gave the 514 vessels used in the annotation step. @tab-vessels gives an overview by class.
+
 #figure(
-  image("../__assets/ships-racing.jpg", width: 100%, height: 4.5cm, fit: "cover"),
-  placement: top,
-  scope: "parent",
-  caption: [Full-width figure spanning both columns.],
-) <fig-banner>
+  text(size: 8.5pt, table(
+    columns: 5,
+    align: (left, right, right, right, right),
+    stroke: none,
+    table.vline(x: 2, stroke: 0.5pt),
+    table.hline(),
+    table.header([*Class*], [*Vessels*], [*Entries*], [*Text*], [*OCR*]),
+    table.hline(stroke: 0.5pt),
+    [A], [89], [820], [564], [256],
+    [B], [147], [658], [450], [208],
+    [C], [140], [659], [458], [201],
+    [D], [129], [513], [391], [122],
+    [?], [8], [8], [2], [6],
+    table.hline(stroke: 0.5pt),
+    [*Total*], [*513*], [*2,658*], [*1,865*], [*793*],
+    table.hline(),
+  )),
+  caption: [Vessels in the results by class (the class a vessel raced in most often). Race entries
+    are split by whether they were read from the PDF text layer or by OCR. "?" is no class printed. One vessel that appears only in the 2023 prize list is not counted.],
+) <tab-vessels>
 
 = Annotation
 
-Annotation tasks, guidelines and inter-annotator agreement.
+In order to establish a dataset to perform our analyses, we created a annotation task to collect and annotate data on each vessels characteristics. 
 
-// Column-width table.
+It was necessary to do this, due to the lack of one source of information for each vessel's characteristics. Even when a source did exist (such as wikipedia, STI website, or the vessels home page), multiple sources often conflicted with one another. 
+This is caused by inaccurate information often being used to describe a vessel. For example, STI's website will often use a vessel's water line length and denote such as "length", while in many other cases, length over all (LOA) is used to describe a vessels "length".
+In these scenarios were inconsistencies existed, annotators were asked to use their judgement to establish which characterstics were true (larger of the two length variables is within reason the length over all and not the water line length).
+
+A screenshot of the annotation app is found in the appendix, #ref(<fig-app>). 
+It also included a decision tree style questioning on the rigging type. The major rigging types were classified prior to annotation, based on expert knowledge on which types play a significant role. To allow annotators with zero domain expertise to annotate, the questionaire made simple questions which each had a response. We show this tree in #ref(<fig-rig-tree>). 
+
+For the data annotation, we selected 145 vessels from the total pool of 514 vessels, collected during the data scraping step of downloading all the result information. These vessels were selected specifically, because they had 5 or more race entries/results.
+
+At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are ketch (17), barque (9) and Bermuda sloop (9).
+
 #figure(
-  table(
-    columns: 3,
+  text(size: 8.5pt, table(
+    columns: 6,
+    align: (left, right, right, right, right, right),
     stroke: none,
+    table.vline(x: 5, stroke: 0.5pt),
     table.hline(),
-    table.header([*Task*], [*Items*], [*Agreement*]),
+    table.header([*Characteristic*], [*A*], [*B*], [*C*], [*D*], [*Total*]),
     table.hline(stroke: 0.5pt),
-    [Vessel aliases], [--], [--],
-    [Prize categories], [--], [--],
-    [Rig types], [--], [--],
+    [Annotated], [32/47], [18/39], [15/34], [8/25], [73/145],
+    table.hline(stroke: 0.5pt),
+    [LOA], [32], [18], [15], [8], [73],
+    [Sail area], [32], [16], [13], [8], [69],
+    [Beam], [25], [14], [15], [8], [62],
+    [Draught], [25], [13], [15], [7], [60],
+    [Displacement], [18], [7], [10], [5], [40],
+    [Gross tonnage], [23], [5], [1], [1], [30],
     table.hline(),
-  ),
-  caption: [Column-width table.],
-) <tab-agreement>
+  )),
+  caption: [Preliminary annotation results by class. The first row is the annotated vessels out
+    of the vessels selected per class. Below it, the number of annotated vessels with a value
+    for each characteristic, using the latest annotation per vessel. Rig and image are
+    complete for all 73 and not shown.],
+) <tab-annotation>
+
+// Annotation tasks, guidelines and inter-annotator agreement.
+
+#figure(
+  image("../05_annotation/rig-tree.svg", width: 100%),
+  placement: top,
+  scope: "parent",
+  caption: [Decision tree annotators follow to assign a rig type. Leaf colour shows how
+    much of the rig is square. Every question also offers "I can't tell", which is
+    omitted here.],
+) <fig-rig-tree>
+
 
 = Methods
 
@@ -74,7 +131,7 @@ Entity resolution, schema, models.
 
 = Results
 
-See @fig-banner and @tab-agreement.
+See @fig-banner.
 
 = Discussion
 
@@ -86,3 +143,11 @@ Summary of findings.
 
 // Uncomment once refs.bib exists; cite with @key.
 // #bibliography("refs.bib", title: "References", style: "ieee")
+
+= Appendix
+
+#figure(
+  image("../__assets/annotation-app.png", width: 100%),
+  caption: [The annotation app. Each value is entered with its source URL; the rig is
+    chosen directly or by answering the decision tree (@fig-rig-tree).],
+) <fig-app>
