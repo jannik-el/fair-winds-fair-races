@@ -36,3 +36,10 @@ push that file.** There is one file per person, so pulls never conflict.
 every annotation with its sources. It also copies the latest annotation per vessel onto
 `vessel` (`rig`, `loa_m`, `sail_area_m2`, `gt`, `displacement_t`, `beam_m`, `draught_m`, `image_path`).
 Annotations are matched to vessels by name, not by `vessel_id`.
+
+## Reviewing the annotations
+
+`06_annotation_review/annotation_review.ipynb` reads the `.jsonl` files directly (no database rebuild needed) and
+shows progress per annotator and class, skipped vessels, re-annotations, missing sources,
+values that disagree with the scraped ones or look implausible, rig vs class, and the
+distributions of every annotated field.

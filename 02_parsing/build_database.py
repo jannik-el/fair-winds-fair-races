@@ -12,8 +12,10 @@ Recreates __data_store/__database/tallships.db from schema.sql, then loads:
     vessel_annotation the annotation app's saves in __annotations/*.jsonl, with the
                       latest per vessel copied onto vessel (rig, loa_m, gt, ...)
 
-The database is a build artifact (gitignored). Everyone builds their own copy;
-the OCR text is cached in __data_store/__ocr_text/, so no OCR runs here.
+tallships.db is committed so the notebooks run without a rebuild. After changing
+a source, the parser or the annotations, rebuild it and commit the new file
+alongside the change. The OCR text is cached in __data_store/__ocr_text/, so no
+OCR runs here.
 
 The built database is locked against modification: every table gets triggers
 that abort INSERT, UPDATE and DELETE, and the file is made read-only. Any edit
