@@ -40,10 +40,41 @@
 
 = Introduction
 //TODO Rewrite
-The Tall Ships Races put vessels that have nothing in common (a 100 m square-rigged barque and an 12 m ketch) on the same start line, and decide the winner on *corrected time*: elapsed time rescaled by a handicap rating that Sail Training International assigns
-per vessel and per class. The rating formula is not published, and the results exist only as one PDF per year. Nobody has, as far as we can tell, assembled them into a dataset. So a basic question about a 70-year-old international event is open: *is the correction neutral?* We want to know whether the handicap systematically favours
+The Tall Ships Races put vessels that have nothing in common (a 100 m square-rigged barque and an 12 m ketch) on the same start line, and decide the winner on _corrected time_: elapsed time rescaled by a handicap rating that Sail Training International assigns per vessel and per class. The rating formula is not published, and the results exist only as one PDF per year. Nobody has, as far as we can tell, assembled them into a dataset. So a basic question about a 70-year-old international event is open: *is the correction neutral?* We want to know whether the handicap systematically favours
 some group of ships (a class, a rig type, a nationality, the host nation's fleet) and, in the other direction, how much of the rating we can reverse-engineer from the outcomes
 it produces. A secondary question is predictive: given ship attributes and conditions on a leg, can we predict the finishing order at all?
+
+== Terminology
+
+The Tall Ships Races are organised by Sail Training International (STI) as yearly events, each a series of races (also called _legs_) between host ports. We define one ship sailing one race as an _entry_, and is the unit of most of our data. A ship is scored either as finished or as retired, did not start or disqualified.
+
+*Classes.* Every entry races in one of four classes, defined by rig and size @sti-rules-2025[rules B.1–B.4]:
+
+/ Class A: square-rigged vessels (ship, barque, barquentine, brig or brigantine) over 24 m, and every other vessel over 40 m.
+/ Class B: traditional-rigged vessels, whose sail plan is mostly gaff sails.
+/ Class C: modern-rigged vessels, whose sail plan is mostly Bermudan sails, without spinnakers.
+/ Class D: modern-rigged vessels under 40 m that carry spinnakers or spinnaker-like sails.
+
+A ship can change class between years, for example when its sail plan changes, so the class belongs to the entry rather than to the ship.
+
+*Times and rating.* Each entry has an _elapsed time_, the time the ship actually took from start to finish, and a _corrected time_, by which the race is decided:
+$ "corrected time" = "TCF" times "elapsed time" $
+
+The _time correction factor_ (TCF) comes from STI's _rule of rating_. STI describes it as a formula that turns a vessel's measured dimensions and other data into a single factor @sti-rule-of-rating. According to STI the formula has been refined since the races began and is kept secret. Every vessel needs a rating certificate stating its TCF before it starts, valid for one calendar year @sti-rules-2025[rule 2]. In round terms the slowest ships have a TCF of about 0.5 and the fastest yachts just over 1.0, so a higher TCF means a ship is expected to be faster @sti-rule-of-rating.
+
+STI stresses that a rule of rating is not a handicap @sti-rule-of-rating. A handicap system takes a vessel's recorded performance, its "form", into account and involves human judgement; a rule of rating uses only the vessel's dimensions. A ship that keeps winning therefore does not get a worse TCF for it, which is what makes it meaningful to ask whether the rating treats some groups of ships better than others.
+
+Another unique aspect of the STI races is that every race has a _time limit_. A ship still at sea when it is reached, is scored "at sea": its corrected time is computed from the time to the limit and the distance it still had to go @sti-rules-2025[rule 20.3], so it can still win a prize. For these ships the printed elapsed time is the time limit rather than a sailed time, and corrected time divided by elapsed time is not their TCF. The results rank the finishers by corrected time, within each class (_position in class_, on which prizes are awarded) and across the whole fleet (_position overall_).
+
+*Ship attributes.* The attributes we collected for each vessel (@tab-annotation) are:
+
+/ LOA: length overall, the length of the hull from stem (front of ship including bowsprit) to stern (end of ship). STI's definition excludes the bowsprit @sti-rules-2025[class notes], however we do not.
+/ Sail area: the total area of the sails in m².
+/ Beam: the greatest width of the hull.
+/ Draught: how deep the hull reaches below the waterline.
+/ Displacement: the mass of the ship, equal to the mass of water it displaces, in tonnes.
+/ Gross tonnage: GT, a measure of the enclosed volume of the ship, used for registration and port fees. Despite the name it is not a weight, so it differs from the displacement.
+/ Rig type: how the masts and sails are arranged (@fig-rig-tree). Square sails hang across the ship from horizontal spars (yards); fore-and-aft sails run along it, either four-sided with a spar at the top (gaff) or triangular (Bermudan). The rig types range from the full-rigged ship, square-rigged on every mast, to the single-masted sloop.
 
 = Data
 
@@ -85,7 +116,7 @@ The same vessel was often spelled differently across years, so all spellings wer
 
 We have results for #competitors.n-events events: #competitors.n-main editions of The Tall Ships Races and #competitors.n-other smaller regattas. Before 2020 the main races drew up to #competitors.main-before-max vessels (#competitors.biggest); 2011 shows only 24 because we have the results of just one of its races. Since 2022 the fleets have been smaller, #competitors.main-since-min to #competitors.main-since-max vessels, and the smaller regattas drew #competitors.other-min to #competitors.other-max each. In the main races the classes are fairly balanced (A #competitors.share-main.A%, B #competitors.share-main.B%, C #competitors.share-main.C%, D #competitors.share-main.D% of the vessels), while the smaller regattas lean towards the large ships (A and B together #(competitors.share-other.A + competitors.share-other.B)%). Most vessels complete their race: in the median event #competitors.fin-median% of the fleet finished at least one leg, the lowest share being #competitors.fin-min% in #competitors.fin-min-event, and in #competitors.fin-all events every vessel finished.
 
-The fleet consists of a small core of regular participants and many one-off entrants (@fig-vessel-events). Of the #vessel-events.n vessels, #vessel-events.n-one (#vessel-events.pct-one%) took part in a single event only, while #vessel-events.n-ten-plus took part in ten or more; #vessel-events.top-vessel did so most often, in #vessel-events.top-events events and #vessel-events.top-races races. This is why the annotation concentrates on the vessels with at least five races, and it means that any analysis per vessel, such as how a ship's rating changes over the years, rests on this core.
+The fleet consists of a small core of regular participants and many one-off entrants (@fig-vessel-events). Of the #vessel-events.n vessels, #vessel-events.n-one (#vessel-events.pct-one%) took part in a single event only, while #vessel-events.n-ten-plus took part in ten or more; #vessel-events.top-vessel did so most often, in #vessel-events.top-events events and #vessel-events.top-races races. This is why the annotation concentrates on the vessels with at least five races. 
 
 #figure(
   image("generated/class_competitors.svg", width: 100%),
@@ -100,15 +131,15 @@ The fleet consists of a small core of regular participants and many one-off entr
     for an event when it entered at least one of its races, whether it finished or not. Logarithmic count axis.],
 ) <fig-vessel-events>
 
-== Race Times and the Time Correction Factor
+== Race Times and the Time Correction Factor <sec-race-times>
 
 #import "generated/elapsed_distribution.typ": elapsed
-#import "generated/tcf_summary.typ": tcf
+#import "generated/tcf_method.typ": tcf-method as tm
 #import "generated/time_limit_by_class.typ": time-limit
 
-@fig-elapsed shows how long the races take. Only #elapsed.n-entries finishes have a real elapsed time: another #elapsed.n-time-limit finishers, about a third, were still at sea when they exceeded the time limit and were scored at the limit, so their elapsed time says nothing about their speed. Of the finishers in classes A and B, #time-limit.limit.A% and #time-limit.limit.B% were scored at the time limit, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D (@fig-time-limit), so the real times over-represent the smaller boats. Class B also retires most often, in #time-limit.retired.B% of its entries. To describe the races rather than the entries, each leg is summarised by the median real elapsed time of its finishers, which gives #elapsed.n-legs legs. A typical leg takes #elapsed.median-days days, and 80% of the legs take between #elapsed.p10-days and #elapsed.p90-days days. Only #elapsed.n-over-7-days legs take longer than a week, among them the two ocean crossings of the 2009 Atlantic Challenge; the longest is #elapsed.longest-leg at #elapsed.longest-days days, on which #elapsed.record-vessel sailed the longest single time in the data, #elapsed.record-days days. Since the length of the leg dominates the elapsed time, ships can only be compared within the same leg, which is what the corrected time and the TCF do.
+@fig-elapsed shows how long the races take. Only #elapsed.n-entries finishes have a real elapsed time: another #elapsed.n-time-limit finishers, about a third, were still at sea when they exceeded the time limit and were scored at the limit, so their elapsed time says nothing about their speed. Of the finishers in classes A and B, #time-limit.limit.A% and #time-limit.limit.B% were scored at the time limit, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D, so the real times over-represent the smaller boats. Class B also retires most often, in #time-limit.retired.B% of its entries. To describe the races rather than the entries, each leg is summarised by the median real elapsed time of its finishers, which gives #elapsed.n-legs legs. A typical leg takes #elapsed.median-days days, and 80% of the legs take between #elapsed.p10-days and #elapsed.p90-days days. Only #elapsed.n-over-7-days legs take longer than a week, among them the two ocean crossings of the 2009 Atlantic Challenge; the longest is #elapsed.longest-leg at #elapsed.longest-days days, on which #elapsed.record-vessel sailed the longest single time in the data, #elapsed.record-days days. Since the length of the leg dominates the elapsed time, ships can only be compared within the same leg, which is what the corrected time and the TCF do.
 
-The TCF, the factor that turns a ship's elapsed time into its corrected time, is printed for only #tcf.n-printed entries, all from the 2025 Tall Ships Races and the 2018 Far East regatta. Elsewhere it follows from the two times as corrected time divided by elapsed time, which holds wherever the elapsed time is real: for the #tcf.n-both entries that have both, the two agree for #tcf.n-agree. Together this gives a TCF for #tcf.n-usable entries (#tcf.pct-usable% of finishers), with the same class bias as the real elapsed times. The factors range from #tcf.min to #tcf.max with a median of #tcf.median, and differ clearly by class: the median is #tcf.class-median.A for class A, #tcf.class-median.B for B, #tcf.class-median.C for C and #tcf.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors. @fig-tcf shows the full distribution per class.
+Before computing the TCF (@sec-tcf), we clean the finishes whose corrected time is not the elapsed time multiplied by the TCF: the #tm.n-limit-flagged scored at the time limit, whose corrected time includes the distance still to sail @sti-rules-2025[rule 20.3]; #tm.n-limit-unflagged unflagged time limits, an elapsed time of a whole number of hours shared by several ships of a leg; one race stopped at sea (#tm.n-stopped finishes); and #tm.n-review OCR rows flagged for review. This leaves #tm.n-clean clean finishes. The TCF itself is printed for only #tm.n-printed finishes, all from the 2025 Tall Ships Races and the 2018 Far East regatta, so nearly all TCFs in this report are computed.
 
 #figure(
   image("generated/elapsed_distribution.svg", width: 100%),
@@ -118,22 +149,6 @@ The TCF, the factor that turns a ship's elapsed time into its corrected time, is
     #elapsed.min-finishers real times. Where part of a fleet hit the time limit, only its faster
     ships have real times, so that leg's median is on the short side.],
 ) <fig-elapsed>
-
-#figure(
-  image("generated/time_limit_by_class.svg", width: 100%),
-  caption: [Outcome of the race entries per class. A finisher scored at the time limit was still at
-    sea when it fell, so its elapsed time is the limit rather than a sailed time. "Other" is did not
-    start, disqualified, not classified or unknown. Shares are of all entries of the class (the text
-    quotes the time-limit share of finishers only). Entries with no class printed are left out.],
-) <fig-time-limit>
-
-#figure(
-  image("generated/tcf_distribution.svg", width: 100%),
-  caption: [Distribution of the TCF per class, as kernel density estimates over the #tcf.n-usable
-    entries with a printed or derived TCF (A #tcf.class-n.A, B #tcf.class-n.B, C #tcf.class-n.C,
-    D #tcf.class-n.D); the dashed line is each class's median. #tcf.n-over-1-3 values above 1.3
-    lie outside the plotted range.],
-) <fig-tcf>
 
 = Annotation
 
@@ -164,14 +179,22 @@ At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotati
   caption: [Rig types of the #n-annotated annotated vessels.],
 ) <fig-rigs>
 
-// Annotation tasks, guidelines and inter-annotator agreement.
+#import "generated/annotation_stats.typ": annotation-stats as ann
+
+The pool was split evenly between the #ann.n-annotators annotators, so every vessel was annotated by one person only. Class A and B vessels were drawn first, with the same number of them in every annotator's share. This was due to data being much more available in general, for A and B class vessels, than the rest. For each vessel the app pre-filled the values found while scraping, and the annotator had to check every value against a source and enter that source's URL. The #ann.n-values values of the latest annotations come from #ann.n-domains different websites. Wikipedia, in several languages, provides #ann.pct-wikipedia% of them; the rest come from charter sites such as Windseeker, the STI vessel pages, and the vessels' own websites. #ann.n-notes annotations carry a free-text note, mostly about conflicting sources or how a rig was decided. The rig tree was used for #ann.n-tree vessels, and its suggestion was accepted for #ann.n-tree-accepted of them.
+
+An annotator could skip a vessel when no reliable source was found. Of the #ann.n-saves saves, #ann.n-skips were skips, and #ann.n-skipped-vessels vessels were skipped without ever being completed, mostly class C and D yachts for which no sail area or LOA could be verified. Saving a vessel again adds a new version, and #ann.n-revised vessels were revised this way; the latest version is the one in the database.
+
+The annotation changed the scraped data considerably. Of the #ann.n-loa-prefilled vessels with a pre-filled length, #ann.n-loa-changed got a different LOA, and every one of them a longer one: by #ann.loa-median-increase% in the median and up to #ann.loa-max-increase%. The pre-filled length was mostly STI's "hull length", which leaves out the bowsprit and, for some vessels, may be closer to the waterline length. The annotators' rule of taking the larger length gives the full length of the vessel, but for ships with a long bowsprit this is longer than the LOA in STI's rules.
+
+// add a note here on the corrections made 
+// Because no vessel was annotated twice, we cannot measure agreement between annotators. The required source for every value makes each value traceable, and the review notebook flags values that disagree with the scraped ones or look implausible, but a second, independent annotation of a sample of vessels would be needed to measure how consistent the annotators are.
 
 #figure(
   image("../05_annotation/rig-tree.svg", width: 100%),
   placement: top,
   scope: "parent",
-  caption: [Decision tree annotators follow to assign a rig type. Leaf colour shows how
-    much of the rig is square. Every question also offers "I can't tell", which is
+  caption: [Decision tree annotators follow to assign a rig type. Every question also offers "I can't tell", which is
     omitted here.],
 ) <fig-rig-tree>
 
@@ -200,7 +223,26 @@ At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotati
     furthest from each fit is named. Colours as in @fig-rig-tree.],
 ) <fig-scaling-fits>
 
-== Computing TCF and Performance Metrics
+== Computing TCF and Performance Metrics <sec-tcf>
+
+Since STI applies the TCF as corrected time $=$ TCF $times$ elapsed time @sti-rules-2025[rule 20.2], the factor corrected / elapsed of every clean finish (see @sec-race-times) is the ship's TCF. A ship sails all races of an event on one rating certificate @sti-rules-2025[rule 2], so we take one TCF per ship and event: the printed TCF where there is one, and otherwise the ship's lowest clean factor in that event, since penalties can only add time. This gives #tm.n-events TCFs, #tm.n-events-printed printed and #tm.n-events-computed computed (@fig-tcf-method). Where both exist, the computed factor matches the printed one within #tm.tol-pct% for #tm.n-both-agree of #tm.n-both finishes, and #tm.n-events-one of the #tm.n-events-multi ships with several clean finishes in an event have the same factor on every leg.
+
+#figure(
+  image("generated/tcf_method.svg", width: 100%),
+  caption: [Distribution of the TCF, one per ship and event, stacked by whether it is printed in
+    the results or computed from the elapsed and corrected times. #tm.n-computed-out computed
+    value outside the axis is drawn in the edge bin.],
+) <fig-tcf-method>
+
+The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors.
+
+#figure(
+  image("generated/tcf_class.svg", width: 100%),
+  caption: [Distribution of the TCF per class, one per ship and event, as kernel density estimates
+    (A #tm.class-n.A, B #tm.class-n.B, C #tm.class-n.C, D #tm.class-n.D, each in the class the
+    ship raced in most in that event); the dashed line is each class's median.
+    #tm.n-over-1-3 values above 1.3 lie outside the plotted range.],
+) <fig-tcf-class>
 
 
 
@@ -218,8 +260,7 @@ Limitations, censoring, ethical considerations.
 
 Summary of findings.
 
-// Uncomment once refs.bib exists; cite with @key.
-// #bibliography("refs.bib", title: "References", style: "ieee")
+#bibliography("refs.bib", title: "References", style: "ieee")
 
 = Appendix
 
