@@ -12,6 +12,7 @@ report.pdf: report.typ tables
 tables:
 	cd .. && uv run python 07_report/scripts/annotation_table.py
 	cd .. && uv run python 07_report/scripts/rig_distribution.py
+	cd .. && uv run python 07_report/scripts/scaling_fits.py
 
 watch:
 	$(TYPST) watch $(FLAGS) report.typ

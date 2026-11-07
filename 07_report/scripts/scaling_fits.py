@@ -1,0 +1,207 @@
+"""Write the power-law plots used to estimate missing dimensions (Missing Variables).
+
+Three fits on log-log axes, as in 06_annotation_review/annotation_review.ipynb:
+
+    sail area      against LOA            (guide: LOA², geometric similarity)
+    displacement   against LOA            (guide: LOA³, a weight scales with volume)
+    gross tonnage  against displacement   (guide: the median ratio, exponent 1)
+
+Everything comes from tallships.db: the annotated vessels and the values
+build_database.py copied onto `vessel` from their latest annotation. Points are
+coloured like the leaves of the rig tree (05_annotation/plot_rig_tree.py).
+
+Writes, under 07_report/generated/:
+    scaling_fits.svg   the three plots side by side, with one shared legend
+    scaling_fits.typ   the fitted numbers, for the text
+
+    uv run python 07_report/scripts/scaling_fits.py
+
+Each fit is least squares on log x and log y, i.e. y = a * x^b. The band is the
+95 % confidence band of the fitted line, not the spread of individual vessels.
+The vessel furthest from the line (largest residual in log space) is labelled.
+"""
+
+from __future__ import annotations
+
+import logging
+import sqlite3
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("svg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter  # noqa: E402
+from scipy import stats  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "05_annotation"))
+from plot_rig_tree import FAMILIES  # noqa: E402
+
+DB = ROOT / "__data_store" / "__database" / "tallships.db"
+OUT = ROOT / "07_report" / "generated"
+
+LEVEL = 0.95
+OTHER = ("Other", "#ececec", "#888888")
+INK, INK_2, GRID, GUIDE = "#0b0b0b", "#52514e", "#e6e5e1", "#8a8984"
+FONT = "New Computer Modern"
+
+
+@dataclass
+class Fit:
+    a: float      # y = a * x^b
+    b: float
+    b_lo: float   # confidence interval of the exponent
+    b_hi: float
+    r2: float
+    n: int
+    outlier: str = ""   # the vessel furthest from the line (largest log residual)
+    ratio: float = 1.0  # its value divided by what the fit predicts
+
+
+def load() -> list[dict]:
+    """The annotated vessels with their rig and dimensions."""
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    rows = con.execute("""
+        SELECT v.name, v.rig, v.loa_m, v.sail_area_m2, v.displacement_t, v.gt
+        FROM vessel v
+        WHERE EXISTS (SELECT 1 FROM vessel_annotation a WHERE a.vessel_id = v.vessel_id AND a.is_current = 1)
+    """).fetchall()
+    con.close()
+    return [dict(r) for r in rows]
+
+
+def family(rig: str | None) -> tuple[str, str, str]:
+    """(name, fill, edge) of the rig's family in the rig tree."""
+    if rig in (None, "Other", "Unsure"):
+        return OTHER
+    for name, fill, edge, members in FAMILIES:
+        if members is None or rig in members:
+            return name, fill, edge
+    raise AssertionError(rig)
+
+
+def power_fit(x: np.ndarray, y: np.ndarray) -> tuple[Fit, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """The fit, and the fitted line with its confidence band on a grid of x."""
+    lx, ly = np.log(x), np.log(y)
+    n = len(lx)
+    res = stats.linregress(lx, ly)
+    t = stats.t.ppf((1 + LEVEL) / 2, n - 2)
+    s = np.sqrt(((ly - res.intercept - res.slope * lx) ** 2).sum() / (n - 2))
+    grid = np.linspace(lx.min(), lx.max(), 100)
+    mid = res.intercept + res.slope * grid
+    half = t * s * np.sqrt(1 / n + (grid - lx.mean()) ** 2 / ((lx - lx.mean()) ** 2).sum())
+    fit = Fit(np.exp(res.intercept), res.slope, res.slope - t * res.stderr, res.slope + t * res.stderr,
+              res.rvalue ** 2, n)
+    return fit, np.exp(grid), np.exp(mid), np.exp(mid - half), np.exp(mid + half)
+
+
+def plain_log(axis) -> None:
+    """Log scale labelled 20, 50, 100 instead of 2×10¹."""
+    axis.set_major_locator(LogLocator(subs=(1, 2, 5)))
+    axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axis.set_minor_formatter(NullFormatter())
+
+
+def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: str,
+          guide_power: float, title: str) -> Fit:
+    """One log-log scatter with its power-law fit, reference slope and labelled outlier."""
+    pts = [v for v in vessels if v[xcol] and v[ycol]]  # both present and positive
+    x = np.array([v[xcol] for v in pts], float)
+    y = np.array([v[ycol] for v in pts], float)
+    fit, gx, mid, lo, hi = power_fit(x, y)
+    resid = np.log(y) - np.log(fit.a * x ** fit.b)
+    i_out = int(np.argmax(np.abs(resid)))
+    fit.outlier, fit.ratio = pts[i_out]["name"], float(np.exp(resid[i_out]))
+
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.grid(True, which="major", color=GRID, linewidth=0.5)
+    ax.set_axisbelow(True)
+
+    ratio = np.median(y / x ** guide_power)  # the reference slope goes through the median vessel
+    ax.plot(gx, ratio * gx ** guide_power, ls="--", lw=0.8, color=GUIDE, label="reference slope", zorder=2)
+    ax.fill_between(gx, lo, hi, color=INK, alpha=0.1, lw=0, label=f"{LEVEL:.0%} confidence band", zorder=1)
+    ax.plot(gx, mid, color=INK, lw=1.2, label="power-law fit", zorder=2)
+
+    groups = [(name, fill, edge) for name, fill, edge, _ in FAMILIES] + [OTHER]
+    for name, fill, edge in groups:
+        idx = [i for i, v in enumerate(pts) if family(v["rig"])[0] == name]
+        if idx:
+            ax.scatter(x[idx], y[idx], s=16, color=fill, edgecolor=edge, linewidth=0.7, label=name, zorder=3)
+
+    # name the outlier, centred above the point if it lies above the line (the empty side of the
+    # diagonal) and below it otherwise. A point near the top of the plot gets its label to the
+    # left instead, so it does not run into the panel title.
+    above = resid[i_out] > 0
+    ly = np.log(y)
+    near_top = (ly[i_out] - ly.min()) / (ly.max() - ly.min()) > 0.85
+    if near_top:
+        offset, ha, va = (-10, 0), "right", "center"
+    else:
+        offset, ha, va = (0, 12 if above else -12), "center", "bottom" if above else "top"
+    ax.annotate(f"{fit.outlier} ({fit.ratio:.1f}× fit)", (x[i_out], y[i_out]),
+                xytext=offset, textcoords="offset points", ha=ha, va=va, fontsize=6.5, color=INK,
+                arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=0, shrinkB=3), zorder=4)
+    ax.set_ylim(y.min() / 1.4, y.max() * 2.2)
+
+    plain_log(ax.xaxis)
+    plain_log(ax.yaxis)
+    ax.set_xlabel(xlabel, color=INK_2)
+    ax.set_ylabel(ylabel, color=INK_2, labelpad=2)
+    ax.set_title(f"{title}   n = {fit.n}, exponent {fit.b:.2f}", loc="left", fontsize=8, color=INK)
+    ax.tick_params(colors=INK_2, length=2, labelsize=7)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(GUIDE)
+        ax.spines[side].set_linewidth(0.6)
+    print(f"  {title}: n = {fit.n}, exponent {fit.b:.2f} [{fit.b_lo:.2f}, {fit.b_hi:.2f}], "
+          f"R² = {fit.r2:.2f}, outlier {fit.outlier} ({fit.ratio:.2f}× fit)")
+    return fit
+
+
+def typst_dict(fit: Fit) -> str:
+    return (f"(a: {fit.a:.4g}, b: {fit.b:.2f}, b-lo: {fit.b_lo:.2f}, b-hi: {fit.b_hi:.2f}, "
+            f"r2: {fit.r2:.2f}, n: {fit.n}, outlier: \"{fit.outlier}\", ratio: {fit.ratio:.1f})")
+
+
+def main() -> None:
+    # Typst draws the text in this font; matplotlib only needs it for sizing, so a fallback is fine
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+    plt.rcParams.update({"svg.fonttype": "none", "font.family": FONT, "font.size": 8})
+
+    vessels = load()
+    OUT.mkdir(parents=True, exist_ok=True)
+    # full text width of the report (A4 less 2 × 1.6 cm margins is about 7 in)
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.35), layout="constrained")
+    fits = {
+        "sail-area": panel(axes[0], vessels, "loa_m", "sail_area_m2", "LOA (m)", "sail area (m²)",
+                           2, "(a)"),
+        "displacement": panel(axes[1], vessels, "loa_m", "displacement_t", "LOA (m)", "displacement (t)",
+                              3, "(b)"),
+        "gt": panel(axes[2], vessels, "displacement_t", "gt", "displacement (t)", "gross tonnage",
+                    1, "(c)"),
+    }
+    # one legend for all three: the first panel has every rig family that occurs anywhere
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=len(labels), frameon=False, fontsize=7,
+               handlelength=1.6, columnspacing=1.4, labelcolor=INK)
+    path = OUT / "scaling_fits.svg"
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    plt.close(fig)
+    print(f"wrote {path.relative_to(ROOT)}")
+
+    lines = ["// Generated by 07_report/scripts/scaling_fits.py. Do not edit by hand.",
+             "// Each fit is y = a * x^b; b-lo and b-hi are the 95 % confidence interval of b.", ""]
+    lines += [f"#let fit-{name} = {typst_dict(fit)}" for name, fit in fits.items()]
+    (OUT / "scaling_fits.typ").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"wrote {(OUT / 'scaling_fits.typ').relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

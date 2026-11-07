@@ -116,7 +116,33 @@ At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotati
 
 = Methods
 
-Entity resolution, schema, models.
+ == Missing Variables
+
+ For many of the ship characteristics, data was not publicly available. Therefore, we sought to establish an estimation method for each characteristic, using other characteristic information, the thinking being many characterstics are based on physical dimensions. In other words, the longer the ship, the more sail area.
+ Using the LOA (which we have for all vessels), we use a power-law fit to estimate a vessels sail area and displacement, nevermind the vessels rig type or class. We also estimate a vessels displacement, using it's gross tonnage which we have for most vessels. We plot the power-law fits in @fig-scaling-fits. 
+
+#import "generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
+
+#figure(
+  image("generated/scaling_fits.svg", width: 100%),
+  placement: top,
+  scope: "parent",
+  caption: [Power-law fits used to estimate missing dimensions, on log–log axes, for the annotated
+    vessels that have both values. (a) Sail area $prop "LOA"^#fit-sail-area.b$ (95% CI of the
+    exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$). (b) Displacement
+    $prop "LOA"^#fit-displacement.b$ (#fit-displacement.b-lo–#fit-displacement.b-hi,
+    $R^2 = #fit-displacement.r2$). (c) Gross tonnage $prop "displacement"^#fit-gt.b$
+    (#fit-gt.b-lo–#fit-gt.b-hi, $R^2 = #fit-gt.r2$). The band is the 95% confidence band of the
+    fit. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
+    for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. The vessel
+    furthest from each fit is named. Colours as in @fig-rig-tree.],
+) <fig-scaling-fits>
+
+== Computing TCF and Performance Metrics
+
+
+
+// Entity resolution, schema, models.
 
 = Results
 
