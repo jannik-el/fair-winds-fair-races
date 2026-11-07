@@ -13,6 +13,7 @@ tables:
 	cd .. && uv run python 07_report/scripts/annotation_table.py
 	cd .. && uv run python 07_report/scripts/rig_distribution.py
 	cd .. && uv run python 07_report/scripts/scaling_fits.py
+	cd .. && uv run python 07_report/scripts/class_competitors.py
 
 watch:
 	$(TYPST) watch $(FLAGS) report.typ

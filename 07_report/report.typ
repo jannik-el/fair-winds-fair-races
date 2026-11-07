@@ -73,6 +73,16 @@ The same vessel was often spelled differently across years, so all spellings wer
     are split by whether they were read from the PDF text layer or by OCR. "?" is no class printed. One vessel that appears only in the 2023 prize list is not counted.],
 ) <tab-vessels>
 
+ == Race Result Information
+
+#figure(
+  image("generated/class_competitors.svg", width: 100%),
+  caption: [Competing vessels per class at every event. Each vessel is counted once per event, in
+    the class it raced in most often there; "?" is no class printed. The number after a bar is the
+    event's total; the black tick marks the vessels that finished at least one leg, and "% fin." their share of the fleet. The main Tall Ships Races are labelled by year alone.],
+) <fig-class-competitors>
+
+
 = Annotation
 
 In order to establish a dataset to perform our analyses, we created a annotation task to collect and annotate data on each vessels characteristics. 
@@ -116,7 +126,7 @@ At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotati
 
 = Methods
 
- == Missing Variables
+ == Missing Ship Characteristics
 
  For many of the ship characteristics, data was not publicly available. Therefore, we sought to establish an estimation method for each characteristic, using other characteristic information, the thinking being many characterstics are based on physical dimensions. In other words, the longer the ship, the more sail area.
  Using the LOA (which we have for all vessels), we use a power-law fit to estimate a vessels sail area and displacement, nevermind the vessels rig type or class. We also estimate a vessels displacement, using it's gross tonnage which we have for most vessels. We plot the power-law fits in @fig-scaling-fits. 
