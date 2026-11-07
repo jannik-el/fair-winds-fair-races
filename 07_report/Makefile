@@ -1,12 +1,17 @@
 TYPST = typst
 FLAGS = --root ..
 
-.PHONY: all watch clean
+.PHONY: all watch clean tables
 
 all: report.pdf
 
-report.pdf: report.typ
+report.pdf: report.typ tables
 	$(TYPST) compile $(FLAGS) report.typ
+
+# regenerate the tables and charts from the database
+tables:
+	cd .. && uv run python 07_report/scripts/annotation_table.py
+	cd .. && uv run python 07_report/scripts/rig_distribution.py
 
 watch:
 	$(TYPST) watch $(FLAGS) report.typ

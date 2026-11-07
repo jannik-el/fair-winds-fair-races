@@ -86,32 +86,21 @@ It also included a decision tree style questioning on the rigging type. The majo
 
 For the data annotation, we selected 145 vessels from the total pool of 514 vessels, collected during the data scraping step of downloading all the result information. These vessels were selected specifically, because they had 5 or more race entries/results.
 
-At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are ketch (17), barque (9) and Bermuda sloop (9).
+At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are ketch (17), barque (9) and Bermuda sloop (9) (@fig-rigs).
+
+#import "generated/annotation_table.typ": annotation-table, n-annotated
+#figure(
+  text(size: 8.5pt, annotation-table),
+  caption: [Annotation results by class. "Count" is the number of vessels chosen
+    for annotation per class, and "Annotated" the share of them annotated so far. Below it, the
+    share of annotated vessels with a value for each characteristic, using the latest annotation
+    per vessel. Rig type and image are complete for all #n-annotated and not shown.],
+) <tab-annotation>
 
 #figure(
-  text(size: 8.5pt, table(
-    columns: 6,
-    align: (left, right, right, right, right, right),
-    stroke: none,
-    table.vline(x: 5, stroke: 0.5pt),
-    table.hline(),
-    table.header([*Characteristic*], [*A*], [*B*], [*C*], [*D*], [*Total*]),
-    table.hline(stroke: 0.5pt),
-    [Annotated], [32/47], [18/39], [15/34], [8/25], [73/145],
-    table.hline(stroke: 0.5pt),
-    [LOA], [32], [18], [15], [8], [73],
-    [Sail area], [32], [16], [13], [8], [69],
-    [Beam], [25], [14], [15], [8], [62],
-    [Draught], [25], [13], [15], [7], [60],
-    [Displacement], [18], [7], [10], [5], [40],
-    [Gross tonnage], [23], [5], [1], [1], [30],
-    table.hline(),
-  )),
-  caption: [Preliminary annotation results by class. The first row is the annotated vessels out
-    of the vessels selected per class. Below it, the number of annotated vessels with a value
-    for each characteristic, using the latest annotation per vessel. Rig and image are
-    complete for all 73 and not shown.],
-) <tab-annotation>
+  image("generated/rig_distribution.svg", width: 100%),
+  caption: [Rig types of the #n-annotated annotated vessels.],
+) <fig-rigs>
 
 // Annotation tasks, guidelines and inter-annotator agreement.
 

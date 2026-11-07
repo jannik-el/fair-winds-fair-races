@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="298.825pt" height="149.2416pt" viewBox="0 0 298.825 149.2416" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-07T09:57:45.300418</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 149.2416 
+L 298.825 149.2416 
+L 298.825 0 
+L 0 0 
+L 0 149.2416 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 113.245 147.8016 
+L 297.385 147.8016 
+L 297.385 1.44 
+L 113.245 1.44 
+L 113.245 147.8016 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 113.245 8.0928 
+L 172.327353 8.0928 
+L 172.327353 15.426595 
+L 113.245 15.426595 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 113.245 18.56965 
+L 201.868529 18.56965 
+L 201.868529 25.903446 
+L 113.245 25.903446 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 113.245 29.046501 
+L 162.480294 29.046501 
+L 162.480294 36.380296 
+L 113.245 36.380296 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 113.245 39.523351 
+L 162.480294 39.523351 
+L 162.480294 46.857146 
+L 113.245 46.857146 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 113.245 50.000202 
+L 123.092059 50.000202 
+L 123.092059 57.333997 
+L 113.245 57.333997 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 113.245 60.477052 
+L 162.480294 60.477052 
+L 162.480294 67.810847 
+L 113.245 67.810847 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 113.245 70.953902 
+L 152.633235 70.953902 
+L 152.633235 78.287698 
+L 113.245 78.287698 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 113.245 81.430753 
+L 162.480294 81.430753 
+L 162.480294 88.764548 
+L 113.245 88.764548 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 113.245 91.907603 
+L 280.645 91.907603 
+L 280.645 99.241398 
+L 113.245 99.241398 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 113.245 102.384454 
+L 162.480294 102.384454 
+L 162.480294 109.718249 
+L 113.245 109.718249 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 113.245 112.861304 
+L 201.868529 112.861304 
+L 201.868529 120.195099 
+L 113.245 120.195099 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 113.245 123.338154 
+L 123.092059 123.338154 
+L 123.092059 130.67195 
+L 113.245 130.67195 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 113.245 133.815005 
+L 123.092059 133.815005 
+L 123.092059 141.1488 
+L 113.245 141.1488 
+z
+" clip-path="url(#p7bc7e99519)" style="fill: #ececec; stroke: #888888; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="14.799073" transform="rotate(-0 110.245 14.799073)">Full-rigged ship</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="25.275611" transform="rotate(-0 110.245 25.275611)">Barque</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="35.752773" transform="rotate(-0 110.245 35.752773)">Barquentine</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="46.229624" transform="rotate(-0 110.245 46.229624)">Brig</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="56.706474" transform="rotate(-0 110.245 56.706474)">Brigantine</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="67.183325" transform="rotate(-0 110.245 67.183325)">Topsail schooner</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="77.660175" transform="rotate(-0 110.245 77.660175)">Gaff schooner</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="88.137025" transform="rotate(-0 110.245 88.137025)">Bermuda/staysail schooner</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="98.613876" transform="rotate(-0 110.245 98.613876)">Ketch</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="109.090726" transform="rotate(-0 110.245 109.090726)">Yawl</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="119.567577" transform="rotate(-0 110.245 119.567577)">Bermuda sloop</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_12"/>
+     <g id="text_12">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="130.044427" transform="rotate(-0 110.245 130.044427)">Gaff sloop/cutter</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_13"/>
+     <g id="text_13">
+      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="110.245" y="140.521277" transform="rotate(-0 110.245 140.521277)">Other</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_16">
+    <path d="M 113.245 147.8016 
+L 113.245 1.44 
+" style="fill: none; stroke: #52514e; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="174.789118" y="13.70794" transform="rotate(-0 174.789118 13.70794)">6</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="204.330294" y="24.18479" transform="rotate(-0 204.330294 24.18479)">9</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="164.942059" y="34.661641" transform="rotate(-0 164.942059 34.661641)">5</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="164.942059" y="45.138491" transform="rotate(-0 164.942059 45.138491)">5</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="125.553824" y="55.615341" transform="rotate(-0 125.553824 55.615341)">1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="164.942059" y="66.092192" transform="rotate(-0 164.942059 66.092192)">5</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="155.095" y="76.569042" transform="rotate(-0 155.095 76.569042)">4</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="164.942059" y="87.045893" transform="rotate(-0 164.942059 87.045893)">5</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="283.106765" y="97.522743" transform="rotate(-0 283.106765 97.522743)">17</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="164.942059" y="107.999593" transform="rotate(-0 164.942059 107.999593)">5</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="204.330294" y="118.476444" transform="rotate(-0 204.330294 118.476444)">9</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="125.553824" y="128.953294" transform="rotate(-0 125.553824 128.953294)">1</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.5px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="125.553824" y="139.430145" transform="rotate(-0 125.553824 139.430145)">1</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_17">
+     <path d="M 210.515 13.303906 
+L 218.915 13.303906 
+L 218.915 7.948906 
+L 210.515 7.948906 
+z
+" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="224.515" y="13.058906" transform="rotate(-0 224.515 13.058906)">Mostly square sails</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 210.515 23.804453 
+L 218.915 23.804453 
+L 218.915 18.449453 
+L 210.515 18.449453 
+z
+" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="224.515" y="23.559453" transform="rotate(-0 224.515 23.559453)">Some square sails</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 210.515 34.305 
+L 218.915 34.305 
+L 218.915 28.95 
+L 210.515 28.95 
+z
+" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="224.515" y="34.06" transform="rotate(-0 224.515 34.06)">No square sails</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7bc7e99519">
+   <rect x="113.245" y="1.44" width="184.14" height="146.3616"/>
+  </clipPath>
+ </defs>
+</svg>
