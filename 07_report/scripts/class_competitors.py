@@ -70,7 +70,8 @@ def load() -> list[tuple[str, Counter, int]]:
 def main() -> None:
     # Typst draws the text in this font; matplotlib only needs it for sizing, so a fallback is fine
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
-    plt.rcParams.update({"svg.fonttype": "none", "font.family": FONT, "font.size": 8})
+    # a fixed hashsalt and no date keep the SVG byte-identical when the plot has not changed
+    plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "seal-team", "font.family": FONT, "font.size": 8})
 
     events = load()
     # one column of the report, one horizontal bar per event, oldest at the top
@@ -118,7 +119,8 @@ def main() -> None:
     ax.get_legend()._legend_box.align = "left"
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    fig.savefig(OUT, bbox_inches="tight", pad_inches=0.02, transparent=True,
+                metadata={"Date": None})
     print(f"wrote {OUT.relative_to(ROOT)}: {len(events)} events, {sum(left)} vessel-events")
 
 

@@ -173,7 +173,8 @@ def typst_dict(fit: Fit) -> str:
 def main() -> None:
     # Typst draws the text in this font; matplotlib only needs it for sizing, so a fallback is fine
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
-    plt.rcParams.update({"svg.fonttype": "none", "font.family": FONT, "font.size": 8})
+    # a fixed hashsalt and no date keep the SVG byte-identical when the plot has not changed
+    plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "seal-team", "font.family": FONT, "font.size": 8})
 
     vessels = load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -192,7 +193,8 @@ def main() -> None:
     fig.legend(handles, labels, loc="outside lower center", ncols=len(labels), frameon=False, fontsize=7,
                handlelength=1.6, columnspacing=1.4, labelcolor=INK)
     path = OUT / "scaling_fits.svg"
-    fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True,
+                metadata={"Date": None})
     plt.close(fig)
     print(f"wrote {path.relative_to(ROOT)}")
 

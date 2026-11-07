@@ -59,7 +59,8 @@ def main() -> None:
 
     # Typst draws the text in this font; matplotlib only needs it for sizing, so a fallback is fine
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
-    plt.rcParams.update({"svg.fonttype": "none", "font.family": FONT, "font.size": 8})
+    # a fixed hashsalt and no date keep the SVG byte-identical when the plot has not changed
+    plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "seal-team", "font.family": FONT, "font.size": 8})
     fig, ax = plt.subplots(figsize=(3.3, 0.18 * len(rigs) + 0.3))
     y = range(len(rigs))
     fills, edges = zip(*map(colour, rigs))
@@ -83,7 +84,8 @@ def main() -> None:
               labelcolor=INK)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    fig.savefig(OUT, bbox_inches="tight", pad_inches=0.02, transparent=True,
+                metadata={"Date": None})
     print(f"wrote {OUT.relative_to(ROOT)}: {sum(n)} vessels, {len(rigs)} rig types")
 
 
