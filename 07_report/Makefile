@@ -14,6 +14,10 @@ tables:
 	cd .. && uv run python 07_report/scripts/rig_distribution.py
 	cd .. && uv run python 07_report/scripts/scaling_fits.py
 	cd .. && uv run python 07_report/scripts/class_competitors.py
+	cd .. && uv run python 07_report/scripts/elapsed_distribution.py
+	cd .. && uv run python 07_report/scripts/time_limit_by_class.py
+	cd .. && uv run python 07_report/scripts/vessel_events.py
+	cd .. && uv run python 07_report/scripts/tcf_summary.py
 
 watch:
 	$(TYPST) watch $(FLAGS) report.typ

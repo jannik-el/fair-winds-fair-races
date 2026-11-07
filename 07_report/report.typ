@@ -1,3 +1,5 @@
+// no build date in the PDF, so it only changes when the content does
+#set document(date: none)
 #set page(paper: "a4", margin: (x: 1.6cm, y: 1.6cm), columns: 2, numbering: "1")
 #set columns(gutter: 0.6cm)
 #set text(font: "New Computer Modern", size: 9.5pt)
@@ -73,7 +75,17 @@ The same vessel was often spelled differently across years, so all spellings wer
     are split by whether they were read from the PDF text layer or by OCR. "?" is no class printed. One vessel that appears only in the 2023 prize list is not counted.],
 ) <tab-vessels>
 
- == Race Result Information
+== Participation
+
+ Following the data extraction we compile all results in the following figures. 
+ In @fig-class-competitors we show the total participants for each race distributed by class, and the proportion of vessels which finished in at least one leg of the race.
+
+#import "generated/class_competitors.typ": competitors
+#import "generated/vessel_events.typ": vessel-events
+
+We have results for #competitors.n-events events: #competitors.n-main editions of The Tall Ships Races and #competitors.n-other smaller regattas. Before 2020 the main races drew up to #competitors.main-before-max vessels (#competitors.biggest); 2011 shows only 24 because we have the results of just one of its races. Since 2022 the fleets have been smaller, #competitors.main-since-min to #competitors.main-since-max vessels, and the smaller regattas drew #competitors.other-min to #competitors.other-max each. In the main races the classes are fairly balanced (A #competitors.share-main.A%, B #competitors.share-main.B%, C #competitors.share-main.C%, D #competitors.share-main.D% of the vessels), while the smaller regattas lean towards the large ships (A and B together #(competitors.share-other.A + competitors.share-other.B)%). Most vessels complete their race: in the median event #competitors.fin-median% of the fleet finished at least one leg, the lowest share being #competitors.fin-min% in #competitors.fin-min-event, and in #competitors.fin-all events every vessel finished.
+
+The fleet consists of a small core of regular participants and many one-off entrants (@fig-vessel-events). Of the #vessel-events.n vessels, #vessel-events.n-one (#vessel-events.pct-one%) took part in a single event only, while #vessel-events.n-ten-plus took part in ten or more; #vessel-events.top-vessel did so most often, in #vessel-events.top-events events and #vessel-events.top-races races. This is why the annotation concentrates on the vessels with at least five races, and it means that any analysis per vessel, such as how a ship's rating changes over the years, rests on this core.
 
 #figure(
   image("generated/class_competitors.svg", width: 100%),
@@ -82,6 +94,46 @@ The same vessel was often spelled differently across years, so all spellings wer
     event's total; the black tick marks the vessels that finished at least one leg, and "% fin." their share of the fleet. The main Tall Ships Races are labelled by year alone.],
 ) <fig-class-competitors>
 
+#figure(
+  image("generated/vessel_events.svg", width: 100%),
+  caption: [Number of events each of the #vessel-events.n vessels took part in. A vessel counts
+    for an event when it entered at least one of its races, whether it finished or not. Logarithmic count axis.],
+) <fig-vessel-events>
+
+== Race Times and the Time Correction Factor
+
+#import "generated/elapsed_distribution.typ": elapsed
+#import "generated/tcf_summary.typ": tcf
+#import "generated/time_limit_by_class.typ": time-limit
+
+@fig-elapsed shows how long the races take. Only #elapsed.n-entries finishes have a real elapsed time: another #elapsed.n-time-limit finishers, about a third, were still at sea when they exceeded the time limit and were scored at the limit, so their elapsed time says nothing about their speed. Of the finishers in classes A and B, #time-limit.limit.A% and #time-limit.limit.B% were scored at the time limit, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D (@fig-time-limit), so the real times over-represent the smaller boats. Class B also retires most often, in #time-limit.retired.B% of its entries. To describe the races rather than the entries, each leg is summarised by the median real elapsed time of its finishers, which gives #elapsed.n-legs legs. A typical leg takes #elapsed.median-days days, and 80% of the legs take between #elapsed.p10-days and #elapsed.p90-days days. Only #elapsed.n-over-7-days legs take longer than a week, among them the two ocean crossings of the 2009 Atlantic Challenge; the longest is #elapsed.longest-leg at #elapsed.longest-days days, on which #elapsed.record-vessel sailed the longest single time in the data, #elapsed.record-days days. Since the length of the leg dominates the elapsed time, ships can only be compared within the same leg, which is what the corrected time and the TCF do.
+
+The TCF, the factor that turns a ship's elapsed time into its corrected time, is printed for only #tcf.n-printed entries, all from the 2025 Tall Ships Races and the 2018 Far East regatta. Elsewhere it follows from the two times as corrected time divided by elapsed time, which holds wherever the elapsed time is real: for the #tcf.n-both entries that have both, the two agree for #tcf.n-agree. Together this gives a TCF for #tcf.n-usable entries (#tcf.pct-usable% of finishers), with the same class bias as the real elapsed times. The factors range from #tcf.min to #tcf.max with a median of #tcf.median, and differ clearly by class: the median is #tcf.class-median.A for class A, #tcf.class-median.B for B, #tcf.class-median.C for C and #tcf.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors. @fig-tcf shows the full distribution per class.
+
+#figure(
+  image("generated/elapsed_distribution.svg", width: 100%),
+  caption: [Duration of the #elapsed.n-legs race legs: the median real elapsed (uncorrected) time of
+    each leg's finishers, in one-day bins, with a kernel density estimate and the median. Finishers
+    scored at the time limit and rows flagged for review are left out, as are legs with fewer than
+    #elapsed.min-finishers real times. Where part of a fleet hit the time limit, only its faster
+    ships have real times, so that leg's median is on the short side.],
+) <fig-elapsed>
+
+#figure(
+  image("generated/time_limit_by_class.svg", width: 100%),
+  caption: [Outcome of the race entries per class. A finisher scored at the time limit was still at
+    sea when it fell, so its elapsed time is the limit rather than a sailed time. "Other" is did not
+    start, disqualified, not classified or unknown. Shares are of all entries of the class (the text
+    quotes the time-limit share of finishers only). Entries with no class printed are left out.],
+) <fig-time-limit>
+
+#figure(
+  image("generated/tcf_distribution.svg", width: 100%),
+  caption: [Distribution of the TCF per class, as kernel density estimates over the #tcf.n-usable
+    entries with a printed or derived TCF (A #tcf.class-n.A, B #tcf.class-n.B, C #tcf.class-n.C,
+    D #tcf.class-n.D); the dashed line is each class's median. #tcf.n-over-1-3 values above 1.3
+    lie outside the plotted range.],
+) <fig-tcf>
 
 = Annotation
 
