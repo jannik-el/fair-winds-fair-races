@@ -61,16 +61,15 @@ def style(ax) -> None:
         ax.spines[side].set_linewidth(0.6)
 
 
-def main() -> None:
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+def load_finishes(con: sqlite3.Connection) -> list[dict]:
+    """Every finish on a race leg, with its factor and whether it is clean (see the docstring)."""
     rows = [dict(zip(("race", "vessel", "event", "cls", "elapsed", "corrected", "rating", "limit",
-                      "review"), r)) for r in con.execute("""
+                      "review", "entry"), r)) for r in con.execute("""
         SELECT e.race_id, e.vessel_id, r.event_id, e.class, e.elapsed_s, e.corrected_s, e.rating,
-               e.finished_at_time_limit, e.needs_review
+               e.finished_at_time_limit, e.needs_review, e.entry_id
         FROM race_entry e JOIN race r USING (race_id) JOIN event ev USING (event_id)
         WHERE r.kind = 'leg' AND e.status = 'finished'
     """)]
-    con.close()
 
     # unflagged time limits and stopped races, per leg
     by_race: dict[int, list[dict]] = defaultdict(list)
@@ -88,8 +87,14 @@ def main() -> None:
         r["factor"] = r["corrected"] / r["elapsed"] if r["elapsed"] and r["corrected"] else None
         r["clean"] = (not (r["limit"] or r["unflagged"] or r["stopped"] or r["review"])
                       and r["factor"] is not None and PLAUSIBLE[0] < r["factor"] < PLAUSIBLE[1])
+    return rows
 
-    # event TCF: printed if any, else the lowest clean factor of the ship in that event
+
+def event_tcfs(rows: list[dict]) -> tuple[dict, dict, dict, dict]:
+    """One TCF per (vessel, event): printed if any, else the lowest clean factor in that event.
+
+    Returns (event_tcf, printed, clean_by_event, classes), the last a Counter of the classes the
+    ship raced in per (vessel, event)."""
     clean_by_event: dict[tuple, list[float]] = defaultdict(list)
     printed: dict[tuple, float] = {}
     classes: dict[tuple, Counter] = defaultdict(Counter)
@@ -102,7 +107,19 @@ def main() -> None:
         if r["cls"]:
             classes[key][r["cls"]] += 1
     event_tcf = {k: min(v) for k, v in clean_by_event.items()} | printed
+    return event_tcf, printed, clean_by_event, classes
+
+
+def main() -> None:
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    rows = load_finishes(con)
+    names = dict(con.execute("SELECT vessel_id, name FROM vessel"))
+    years = dict(con.execute("SELECT event_id, year FROM event"))
+    con.close()
+    event_tcf, printed, clean_by_event, classes = event_tcfs(rows)
     computed = [v for k, v in event_tcf.items() if k not in printed]
+    lowest = min(event_tcf, key=event_tcf.get)
+    highest = max(event_tcf, key=event_tcf.get)
 
     # checks: derived against printed, and one factor per ship-event
     both = [(r["factor"], r["rating"]) for r in rows if r["rating"] and r["clean"]]
@@ -121,13 +138,32 @@ def main() -> None:
             stacked=True, color=[PRINTED, COMPUTED],
             label=[f"printed (n={len(printed)})", f"computed (n={len(computed)})"],
             edgecolor="white", linewidth=0.4, zorder=2)
+    # kernel density of all event TCFs, scaled to ship-events per bin
+    all_tcf = np.array(list(event_tcf.values()))
+    xs = np.linspace(bins[0], bins[-1], 500)
+    ax.plot(xs, gaussian_kde(all_tcf)(xs) * len(all_tcf) * (bins[1] - bins[0]), color=INK,
+            lw=1.0, zorder=3, label="density")
+    mean = float(all_tcf.mean())
+    ax.axvline(mean, color=INK, lw=0.8, ls="--", zorder=3)
     ax.set_xlim(bins[0], bins[-1])
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
+    ax.annotate(f"mean {mean:.2f}", (mean, ax.get_ylim()[1]), xytext=(3, -1),
+                textcoords="offset points", ha="left", va="top", fontsize=6, color=INK, zorder=4)
     ax.set_xlabel("TCF (one per ship and event)", color=INK_2, fontsize=7)
     ax.set_ylabel("ship-events", color=INK_2, fontsize=7)
     ax.yaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     ax.legend(loc="upper right", frameon=False, fontsize=6.5, handlelength=0.9, handletextpad=0.4,
               labelcolor=INK)
+    # name the lowest and highest TCF; a value off the axis points at the edge bin it is drawn in
+    for key, text_x, ha, text_y in ((lowest, bins[0] + 0.01, "left", 31),
+                                    (highest, bins[-1] - 0.01, "right", 22)):
+        value = event_tcf[key]
+        x = min(max(value, bins[0]), bins[-1] - 0.0125)
+        ax.annotate(f"{names[key[0]]}\n{years[key[1]]}, {value:.2f}", (x, 1.5),
+                    xytext=(text_x, text_y), ha=ha, va="bottom", fontsize=6, color=INK, zorder=4,
+                    arrowprops={"arrowstyle": "-", "color": INK_2, "lw": 0.5,
+                                "shrinkA": 1, "shrinkB": 1})
     fig.savefig(OUT / "tcf_method.svg", bbox_inches="tight", pad_inches=0.02, transparent=True,
                 metadata={"Date": None})
     plt.close(fig)
@@ -180,7 +216,12 @@ def main() -> None:
         "n-events-one": n_one,
         "tol-pct": 100 * TOL,
         "median": f"{np.median(values):.2f}",
+        "mean": f"{values.mean():.2f}",
         "n-over-1-3": int((values > 1.3).sum()),
+        "lowest": f'"{names[lowest[0]]}"', "lowest-year": years[lowest[1]],
+        "lowest-tcf": f"{event_tcf[lowest]:.2f}",
+        "highest": f'"{names[highest[0]]}"', "highest-year": years[highest[1]],
+        "highest-tcf": f"{event_tcf[highest]:.2f}",
     }
     lines = [f"  {k}: {v},\n" for k, v in stats.items()]
     lines.append("  class-median: (" + ", ".join(f"{c}: {np.median(v):.2f}" for c, v in by_class.items())

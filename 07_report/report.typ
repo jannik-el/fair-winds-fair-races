@@ -230,8 +230,10 @@ Since STI applies the TCF as corrected time $=$ TCF $times$ elapsed time @sti-ru
 #figure(
   image("generated/tcf_method.svg", width: 100%),
   caption: [Distribution of the TCF, one per ship and event, stacked by whether it is printed in
-    the results or computed from the elapsed and corrected times. #tm.n-computed-out computed
-    value outside the axis is drawn in the edge bin.],
+    the results or computed from the elapsed and corrected times. The line is a kernel density
+    estimate of all of them, scaled to ship-events per bin, and the dashed line their mean
+    (#tm.mean). The lowest and highest TCF are named. #tm.n-computed-out computed value outside
+    the axis is drawn in the edge bin.],
 ) <fig-tcf-method>
 
 The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors.
