@@ -1,0 +1,54 @@
+race_id,leg,distance_nm,distance_from,real_times,finishers,at_time_limit,median_h,speed_kn,fastest_kn,reason
+43,2018 Liverpool → Dublin,99,model,9,10,0,47.9,2.1,2.9,long course
+9,2007 Alicante → Barcelona,222,model,5,20,15,87.5,2.5,4.2,few real times
+50,2019 Fredrikstad → Aarhus,357,official,5,28,12,119.7,3.0,3.6,few real times
+52,2022 Esbjerg → Harlingen,175,model,25,25,0,51.1,3.4,4.8,
+21,2009 Turku → Klaipeda,269,model,52,87,35,75.6,3.6,7.1,
+24,2010 Varna → Istanbul,118,model,18,18,0,31.8,3.7,4.8,
+17,2009 Bermuda → Charleston,757,model,13,13,0,197.6,3.8,5.4,
+14,2008 Bergen → Den Helder,444,model,25,41,16,109.1,4.1,4.7,
+5,2006 Saint-Malo → Lisbon,807,model,39,50,11,186.0,4.3,6.5,
+27,2010 Kristiansand → Hartlepool,359,model,14,43,29,83.0,4.3,5.7,few real times
+44,2018 Dublin → Bordeaux,539,model,6,6,0,126.6,4.3,4.4,
+49,2019 Aalborg → Bergen,271,official,16,44,25,62.6,4.3,5.2,
+2,2004 Stavanger → Cuxhaven,320,model,28,49,21,68.6,4.7,5.4,
+33,2014 Bergen → Esbjerg,337,model,31,43,0,69.8,4.8,6.5,
+4,2005 Newcastle → Fredrikstad,459,model,5,38,33,94.3,4.9,7.0,few real times
+34,2014 Varna → Novorossiysk,431,model,8,13,5,88.7,4.9,6.0,
+60,2024 Tallinn → Turku,210,official,37,52,15,43.3,4.9,6.4,
+63,2025 Dunkirk → Aberdeen,393,official,33,33,0,77.3,5.1,8.6,
+54,2023 Hartlepool → Fredrikstad,465,model,26,26,0,89.4,5.2,8.5,
+61,2024 Mariehamn → Szczecin,387,official,40,40,0,73.8,5.2,8.8,
+40,2017 Halmstad → Kotka,689,model,34,43,0,130.0,5.3,7.3,
+35,2015 Belfast → Alesund,719,model,23,25,0,132.1,5.4,8.0,
+25,2010 Istanbul → Lavrion,313,model,16,16,0,57.0,5.5,7.8,
+38,2016 Lisbon → Cadiz,241,model,34,40,0,43.7,5.5,7.9,
+8,2007 Stockholm → Szczecin,347,model,40,77,37,62.0,5.6,7.5,
+19,2009 Halifax → Belfast,2313,model,12,12,0,411.0,5.6,6.4,
+42,2017 Klaipeda → Szczecin,246,model,1,50,45,42.9,5.7,5.7,few real times
+18,2009 Charleston → Boston,821,model,5,8,3,141.2,5.8,6.8,
+23,2010 Volos → Varna,480,model,16,16,0,82.4,5.8,8.7,
+32,2014 Harlingen → Fredrikstad,403,model,4,51,46,69.0,5.8,6.1,few real times
+41,2017 Turku → Klaipeda,269,model,41,67,0,46.1,5.8,7.1,
+30,2012 Lisbon → Cadiz,241,model,31,33,0,40.1,6.0,7.0,
+59,2024 Klaipeda → Helsinki,280,official,33,33,0,47.0,6.0,9.3,
+65,2025 Kristiansand → Esbjerg,190,official,28,28,0,30.9,6.1,7.2,
+53,2022 Antwerp → Aalborg,563,model,30,30,0,90.2,6.2,6.6,
+15,2009 Vigo → Tenerife,908,model,10,10,0,143.6,6.3,7.4,
+13,2008 Liverpool → Maloy,805,model,32,43,11,122.5,6.6,9.5,
+16,2009 Tenerife → Bermuda,2541,model,2,9,7,382.9,6.6,6.6,few real times
+62,2025 Le Havre → Dunkirk,110,official,32,32,0,16.8,6.6,7.8,
+37,2016 Antwerp → Lisbon,1056,model,16,21,5,158.5,6.7,7.2,
+20,2009 Gdynia → St Petersburg,557,model,75,75,0,81.0,6.9,10.9,
+26,2010 Antwerp → Aalborg,563,model,62,62,0,78.0,7.2,13.1,
+47,2018 Sunderland → Esbjerg,408,official,4,43,39,56.5,7.2,7.8,few real times
+64,2025 Aberdeen → Kristiansand,265,official,39,39,0,36.7,7.2,9.3,
+29,2012 Saint-Malo → Lisbon,807,model,28,35,0,111.2,7.3,9.3,
+6,2006 A Coruna → Antwerp,715,model,7,47,40,95.9,7.5,8.7,few real times
+7,2007 Aarhus → Kotka,709,model,77,77,0,84.7,8.4,10.6,
+31,2012 A Coruna → Dublin,608,model,21,24,0,72.8,8.4,12.3,finished early
+1,2004 Antwerp → Aalborg,563,model,16,51,35,66.6,8.5,10.0,few real times
+22,2010 Genoa → Trapani,406,model,12,17,0,47.4,8.6,8.6,stopped race
+12,2008 Ilhavo → Funchal,627,model,17,17,0,70.6,8.9,10.0,
+55,2023 Lerwick → Arendal,359,model,2,18,16,34.2,10.5,11.3,few real times
+39,2016 Cadiz → A Coruna,572,model,15,18,3,37.7,15.2,23.1,finished early
