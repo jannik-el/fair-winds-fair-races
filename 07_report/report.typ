@@ -161,11 +161,11 @@ In these scenarios were inconsistencies existed, annotators were asked to use th
 A screenshot of the annotation app is found in the appendix, #ref(<fig-app>). 
 It also included a decision tree style questioning on the rigging type. The major rigging types were classified prior to annotation, based on expert knowledge on which types play a significant role. To allow annotators with zero domain expertise to annotate, the questionaire made simple questions which each had a response. We show this tree in #ref(<fig-rig-tree>). 
 
-For the data annotation, we selected 145 vessels from the total pool of 514 vessels, collected during the data scraping step of downloading all the result information. These vessels were selected specifically, because they had 5 or more race entries/results.
+#import "generated/annotation_table.typ": annotation-table, n-annotated, n-selected
 
-At the time of writing, 73 of the 145 vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are ketch (17), barque (9) and Bermuda sloop (9) (@fig-rigs).
+For the data annotation, we selected #n-selected vessels from the total pool of 514 vessels, collected during the data scraping step of downloading all the result information. These vessels were selected specifically, because they had 5 or more race entries/results.
 
-#import "generated/annotation_table.typ": annotation-table, n-annotated
+At the time of writing, #n-annotated of the #n-selected vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are ketch (20), Bermuda sloop (16) and barque (11) (@fig-rigs).
 #figure(
   text(size: 8.5pt, annotation-table),
   caption: [Annotation results by class. "Count" is the number of vessels chosen
@@ -185,7 +185,7 @@ The pool was split evenly between the #ann.n-annotators annotators, so every ves
 
 An annotator could skip a vessel when no reliable source was found. Of the #ann.n-saves saves, #ann.n-skips were skips, and #ann.n-skipped-vessels vessels were skipped without ever being completed, mostly class C and D yachts for which no sail area or LOA could be verified. Saving a vessel again adds a new version, and #ann.n-revised vessels were revised this way; the latest version is the one in the database.
 
-The annotation changed the scraped data considerably. Of the #ann.n-loa-prefilled vessels with a pre-filled length, #ann.n-loa-changed got a different LOA, and every one of them a longer one: by #ann.loa-median-increase% in the median and up to #ann.loa-max-increase%. The pre-filled length was mostly STI's "hull length", which leaves out the bowsprit and, for some vessels, may be closer to the waterline length. The annotators' rule of taking the larger length gives the full length of the vessel, but for ships with a long bowsprit this is longer than the LOA in STI's rules.
+The annotation changed the scraped data considerably. Of the #ann.n-loa-prefilled vessels with a pre-filled length, #ann.n-loa-changed got a different LOA, #ann.n-loa-longer of them a longer one. The median change was an increase of #ann.loa-median-increase%, and the largest #ann.loa-max-increase%. The pre-filled length was mostly STI's "hull length", which leaves out the bowsprit and, for some vessels, may be closer to the waterline length. The annotators' rule of taking the larger length gives the full length of the vessel, but for ships with a long bowsprit this is longer than the LOA in STI's rules.
 
 // add a note here on the corrections made 
 // Because no vessel was annotated twice, we cannot measure agreement between annotators. The required source for every value makes each value traceable, and the review notebook flags values that disagree with the scraped ones or look implausible, but a second, independent annotation of a sample of vessels would be needed to measure how consistent the annotators are.
