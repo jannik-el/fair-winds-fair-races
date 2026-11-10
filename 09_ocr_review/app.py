@@ -2,6 +2,10 @@
 
 Run from the repo root:
     uv run streamlit run 09_ocr_review/app.py
+    uv run streamlit run 09_ocr_review/app.py -- --focus rows.json   # only these rows
+
+A focus file is {"<review key>": "what to fix", ...}: the app then shows just
+those rows, each with its note, and counts a row done once it is saved again.
 
 Pick a document, step through its flagged rows, and for each one compare the
 parsed values with the highlighted row on the page. Correct what differs and
@@ -14,9 +18,10 @@ from __future__ import annotations
 
 import csv
 import difflib
+import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -149,10 +154,27 @@ def norm_duration(s: str, label: str):
 rows, known_names = load_rows()
 reviews = ocr_review.load_reviews()
 rows["verdict"] = rows["review_key"].map(lambda k: reviews.get(k, {}).get("verdict"))
+
+FOCUS: dict[str, str] = {}
+if "--focus" in sys.argv:
+    FOCUS = json.loads(Path(sys.argv[sys.argv.index("--focus") + 1]).read_text(encoding="utf-8"))
+if FOCUS:
+    # only the listed rows, each open until saved again in this browser session
+    started = st.session_state.setdefault("focus_started",
+                                          datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    missing = set(FOCUS) - set(rows["review_key"])
+    rows = rows[rows["review_key"].isin(FOCUS)].copy()
+    rows["needs_review"] = 1
+    rows["verdict"] = rows["review_key"].map(
+        lambda k: reviews[k]["verdict"] if k in reviews and reviews[k]["reviewed_at"] >= started else None)
 flagged = rows[rows["needs_review"] == 1]
 
 with st.sidebar:
     st.title("🔍 OCR review")
+    if FOCUS:
+        st.info(f"**Focus mode:** {len(FOCUS)} rows to correct. Each counts as done once you save it.", icon="🎯")
+        if missing:
+            st.warning(f"Not found in the parsed data: {', '.join(sorted(missing))}")
     reviewer = st.selectbox("Reviewer", TEAM, index=None, placeholder="Who are you?")
     only_flagged = st.toggle("Flagged rows only", value=True,
                              help="Turn off to step through every row of the document. "
@@ -205,7 +227,7 @@ def go(key: str) -> None:
 def next_open(after: str) -> str | None:
     i = qkeys.index(after) if after in qkeys else -1
     for k in qkeys[i + 1:] + qkeys[:i + 1]:
-        if k != after and reviews.get(k) is None:
+        if k != after and pd.isna(queue.loc[queue["review_key"] == k, "verdict"].iloc[0]):
             return k
     return None
 
@@ -242,6 +264,8 @@ race = f"{row['event_name']} · " + ("series" if row["race_kind"] == "series" el
                                     f"Race {show(row['race_number']) or '?'}" + (f" ({row['race_name']})"
                                                                                  if pd.notna(row["race_name"]) else ""))
 st.subheader(f"{row['vessel_raw']}")
+if FOCUS:
+    st.error(f"**To fix:** {FOCUS[current]}", icon="🛠️")
 st.caption(f"{race} · page {show(row['source_page'])} · read with {row['extraction']}")
 if pd.notna(row["review_note"]):
     for note in str(row["review_note"]).split("; "):
