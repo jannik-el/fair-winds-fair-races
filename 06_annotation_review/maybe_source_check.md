@@ -96,7 +96,7 @@ matters for any model that uses length as a size proxy.
 ## Recommendation
 
 1. ~~Set `sail_area_m2` to NULL for Maybe~~ — **done**, see the note at the top.
-   The fleet now has 68 vessels with a sail area instead of 69.
+   Maybe is no longer one of the vessels carrying a sail area figure.
 2. Rename or re-source the length: either call the column `hull_length_m`, or
    keep `loa_m` and add the ~28–30 m sparred length where a source supports it.
    Decide this fleet-wide, not just for Maybe.
