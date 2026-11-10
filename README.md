@@ -28,6 +28,7 @@ repo for project work
     - annotate rig type
     - add loa (length over all) and sail area
     - add existing metrics into db
+- [ ] Leg Work, the goal is to find the leg distances between ports. 
 
 
 # Tasks
