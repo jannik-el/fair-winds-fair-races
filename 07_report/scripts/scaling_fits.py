@@ -16,8 +16,10 @@ Writes, under 07_report/generated/:
 
     uv run python 07_report/scripts/scaling_fits.py
 
-Each fit is least squares on log x and log y, i.e. y = a * x^b. The band is the
-95 % confidence band of the fitted line, not the spread of individual vessels.
+Each fit is least squares on log x and log y, i.e. y = a * x^b. The band is a 95 %
+bootstrap confidence band of the fitted line (vessels resampled with replacement, 2,000
+refits, percentile band), not the spread of individual vessels. The exponent's interval
+comes from the same refits.
 The vessel furthest from the line (largest residual in log space) is labelled.
 """
 
@@ -45,6 +47,8 @@ DB = ROOT / "__data_store" / "__database" / "tallships.db"
 OUT = ROOT / "07_report" / "generated"
 
 LEVEL = 0.95
+N_BOOT = 2000  # bootstrap resamples
+SEED = 0      # fixed, so the SVG only changes when the data does
 OTHER = ("Other", "#ececec", "#888888")
 INK, INK_2, GRID, GUIDE = "#0b0b0b", "#52514e", "#e6e5e1", "#8a8984"
 FONT = "New Computer Modern"
@@ -86,18 +90,32 @@ def family(rig: str | None) -> tuple[str, str, str]:
 
 
 def power_fit(x: np.ndarray, y: np.ndarray) -> tuple[Fit, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """The fit, and the fitted line with its confidence band on a grid of x."""
+    """The fit, and the fitted line with its bootstrap confidence band on a grid of x.
+
+    The band and the exponent's interval come from a case bootstrap: the vessels are resampled
+    with replacement N_BOOT times, the line is refitted on each resample, and the band is the
+    central LEVEL share of the refitted lines at every x (percentile method). Resampling whole
+    vessels makes no assumption about the residuals, so a few far-off vessels widen the band
+    instead of being averaged away."""
     lx, ly = np.log(x), np.log(y)
     n = len(lx)
     res = stats.linregress(lx, ly)
-    t = stats.t.ppf((1 + LEVEL) / 2, n - 2)
-    s = np.sqrt(((ly - res.intercept - res.slope * lx) ** 2).sum() / (n - 2))
     grid = np.linspace(lx.min(), lx.max(), 100)
     mid = res.intercept + res.slope * grid
-    half = t * s * np.sqrt(1 / n + (grid - lx.mean()) ** 2 / ((lx - lx.mean()) ** 2).sum())
-    fit = Fit(np.exp(res.intercept), res.slope, res.slope - t * res.stderr, res.slope + t * res.stderr,
-              res.rvalue ** 2, n)
-    return fit, np.exp(grid), np.exp(mid), np.exp(mid - half), np.exp(mid + half)
+
+    rng = np.random.default_rng(SEED)
+    idx = rng.integers(0, n, size=(N_BOOT, n))
+    bx, by = lx[idx], ly[idx]
+    bxm, bym = bx.mean(axis=1, keepdims=True), by.mean(axis=1, keepdims=True)
+    slopes = ((bx - bxm) * (by - bym)).sum(axis=1) / ((bx - bxm) ** 2).sum(axis=1)
+    intercepts = bym[:, 0] - slopes * bxm[:, 0]
+    lines = intercepts[:, None] + slopes[:, None] * grid[None, :]
+    tail = 100 * (1 - LEVEL) / 2
+    lo, hi = np.percentile(lines, [tail, 100 - tail], axis=0)
+    b_lo, b_hi = np.percentile(slopes, [tail, 100 - tail])
+
+    fit = Fit(np.exp(res.intercept), res.slope, b_lo, b_hi, res.rvalue ** 2, n)
+    return fit, np.exp(grid), np.exp(mid), np.exp(lo), np.exp(hi)
 
 
 def plain_log(axis, subs: tuple = (1, 2, 5)) -> None:
@@ -125,7 +143,7 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
 
     ratio = np.median(y / x ** guide_power)  # the reference slope goes through the median vessel
     ax.plot(gx, ratio * gx ** guide_power, ls="--", lw=0.8, color=GUIDE, label="reference slope", zorder=2)
-    ax.fill_between(gx, lo, hi, color=INK, alpha=0.1, lw=0, label=f"{LEVEL:.0%} confidence band", zorder=1)
+    ax.fill_between(gx, lo, hi, color=INK, alpha=0.1, lw=0, label=f"{LEVEL:.0%} bootstrap band", zorder=1)
     ax.plot(gx, mid, color=INK, lw=1.2, label="power-law fit", zorder=2)
 
     groups = [(name, fill, edge) for name, fill, edge, _ in FAMILIES] + [OTHER]

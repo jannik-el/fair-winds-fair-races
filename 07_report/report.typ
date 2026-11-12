@@ -211,12 +211,12 @@ The annotation changed the scraped data considerably. Of the #ann.n-loa-prefille
   placement: top,
   scope: "parent",
   caption: [Power-law fits used to estimate missing dimensions, on log–log axes, for the annotated
-    vessels that have both values. (a) Sail area $prop "LOA"^#fit-sail-area.b$ (95% CI of the
+    vessels that have both values. (a) Sail area $prop "LOA"^#fit-sail-area.b$ (95% bootstrap CI of the
     exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$). (b) Displacement
     $prop "LOA"^#fit-displacement.b$ (#fit-displacement.b-lo–#fit-displacement.b-hi,
     $R^2 = #fit-displacement.r2$). (c) Gross tonnage $prop "displacement"^#fit-gt.b$
-    (#fit-gt.b-lo–#fit-gt.b-hi, $R^2 = #fit-gt.r2$). The band is the 95% confidence band of the
-    fit. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
+    (#fit-gt.b-lo–#fit-gt.b-hi, $R^2 = #fit-gt.r2$). The band is the 95% bootstrap confidence band of the fit (vessels resampled with replacement,
+    2,000 refits), and the exponent intervals come from the same refits. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
     for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. The vessel
     furthest from each fit is named. Colours as in @fig-rig-tree.],
 ) <fig-scaling-fits>
