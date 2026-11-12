@@ -221,7 +221,8 @@ The annotation changed the scraped data considerably. Of the #ann.n-loa-prefille
     (a)–(c) and holds #fit-sail-area.covered of #fit-sail-area.n, #fit-displacement.covered of
     #fit-displacement.n and #fit-gt.covered of #fit-gt.n vessels. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
     for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. The vessel
-    furthest from each fit is named. Colours as in @fig-rig-tree.],
+    furthest from each fit is named, and in (a) also Europa, the one square-rigged ship above the
+    band, with about twice the sail area the fit gives for her length. Colours as in @fig-rig-tree.],
 ) <fig-scaling-fits>
 
 == Computing TCF and Performance Metrics <sec-tcf>
