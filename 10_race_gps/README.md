@@ -2,10 +2,11 @@
 
 This folder collects the position data for each race leg in `tallships.db`:
 
-- GPS tracks of the ships, from YB Tracking (2012 to 2025).
+- GPS tracks of the ships, from YB Tracking (2010 to 2025).
 - Course marks: start, waypoints and finish, from the YB race setups and from STI documents.
 - Start and finish ports, for every leg.
 - Course marks from documents for legs without GPS (2004 to 2011). Many are from draft courses or news text. The `evidence` column says which.
+- The course distance of each leg (`course_nm`): start → waypoints → finish, not port to port.
 
 Status of the 62 legs: see the table in [Coverage](#coverage).
 
@@ -52,6 +53,7 @@ Values in `index.csv` column `kind`:
 | kind | Meaning |
 |---|---|
 | `db_leg` | A leg in `tallships.db`. `db_race_id` gives the `race_id`. |
+| `db_series_part` | One race of a series row in `tallships.db` (2011 Race 2 and Race 3, for race 28) |
 | `race_not_in_db` | A race with no results in our database |
 | `cruise_in_company` | A non-race passage between two host ports |
 | `port_programme` | In-port or guest-port programme, not a race |
@@ -70,8 +72,9 @@ Columns in `course_marks.csv`:
 | `lat`, `lon` | The node, or the mean of the line's nodes |
 | `line_nodes` | All nodes of a `poi_line`, as `lat,lon;lat,lon;...` |
 
-The unnamed nodes of the course line are points that YB adds to draw the great circle between two marks.
-The script skips them, but it keeps the first and the last node.
+Most unnamed nodes of the course line are points that YB adds to draw the great circle between two marks.
+`course_marks.csv` skips them, but it keeps the first and the last node.
+Some unnamed nodes are real turns of the course, so the course distance uses all nodes (see below).
 
 ### `__data_store/__race_courses/`
 
@@ -79,7 +82,7 @@ The script skips them, but it keeps the first and the last node.
 |---|---|
 | `leg_ports.csv` | Start and finish port of each leg, with coordinates and source. Copied from `08_leg_distances/legs.csv` in PR #17. |
 | `document_marks.csv` | Course marks from STI documents (sailing instructions, advance notices), news and ship logs, with the source and the quoted text |
-| `leg_geometry.csv` | One row for each leg: ports, YB race ID and point counts, course start and finish, number of waypoints, and `best_data` |
+| `leg_geometry.csv` | One row for each leg: ports, YB race ID and point counts, the course and its distance, checks, and `best_data` (see below) |
 
 Values of `best_data` in `leg_geometry.csv`:
 
@@ -98,7 +101,7 @@ Values of `best_data` in `leg_geometry.csv`:
 - In 2016 Race 3 and 2025 Race 3 the race finished at sea. The ships then sailed in company to the next host port. The finish mark is the correct end of the race, not the port.
 - `tallships2010r1` has points from 8 July to 13 August 2010, but the race started on 14 July. Cut it to the race before you use it.
 - In 2010 the YB ship names have a country suffix and are cut at 16 characters, for example `ALEXANDER VON HU... (GER)`.
-- Race 28 (2011) is not named in the results PDF. The elapsed times fit only 2011 Race 1 (Waterford → Greenock), so `leg_ports.csv` uses that leg with confidence `medium`. YB has 2011 Race 2 and Race 3 (`ts_3`, `ts_4`), but not Race 1.
+- Race 28 (2011) is not a leg. It is the 2011 Race Series result: the combined times of Race 1 (Waterford → Greenock), Race 2 (Lerwick → Stavanger) and Race 3 (Stavanger → Halmstad). The times match the STI page "Race Series Results 2011" exactly (Jolie Brise: corrected 3 d 16 h 40 m 04 s). The database stores it as a leg by mistake (`02_parsing/results_parser.py`). Here its course is the 3 races together: Race 1 from documents, Race 2 and Race 3 from YB (`ts_3`, `ts_4`).
 - Some ship names in YB are spelled differently from our database. Match on a normalised name, and check the misses by hand.
 
 ## How the binary file is decoded
@@ -117,23 +120,59 @@ Lat and lon are stored in units of 1/100,000 degree.
   The YB server returns HTTP 500 for an ID that does not exist, and sometimes HTTP 503 for an ID that exists. Retry a 503.
 - The tracks of the new 2012 legs start and end at the correct ports (median first and last point of the fleet).
 
+## Course distance
+
+`course_nm` in `leg_geometry.csv` is the length of the course: the sum of the great-circle distances from the start, through the waypoints, to the finish.
+STI measures course distances in the same way (rule 20.3).
+It is not the distance between the ports, and it is not the distance that a ship sailed.
+
+| Column | Meaning |
+|---|---|
+| `course_source` | `yb_setup` (the course in the YB race setup), `document`, or both (race 28) |
+| `course_points` | The marks in order, with their positions |
+| `course_nm` | Course length in nautical miles |
+| `course_complete` | 1 = start and finish marks are known. 0 = a port replaces the missing start or finish mark. |
+| `course_quality` | The worst source used: `yb_setup`, `high`, `high_draft`, `medium`, `low`, `port` |
+| `course_verified` | 1 = YB course, and the GPS tracks pass its marks. Use these legs when the distance must be real. |
+| `marks_check` | For each YB mark, the share of ships whose track passed within 10 nm of it |
+| `yb_course_nm` | The course length that YB stores (km, converted to nm). A check only. |
+| `official_nm` | The distance that STI published, when found |
+| `port_to_port_straight_nm` | Great circle between the ports, for comparison only |
+
+What the checks showed:
+
+- The YB course is the course that was sailed. In 2024 Race 2 (race 60), 93% of ships passed the YB waypoint 3, and no ship passed the waypoint 3 in the sailing instructions. STI changed some courses after it published them (race 47, 60, 61, 63, 65), so a published `official_nm` can be from an older course.
+- For YB legs, `course_nm` and `yb_course_nm` agree within 2 nm. The exceptions are race 60 (YB stores the length of the older course) and race 28 (its Race 1 is not on YB).
+- A low share at the finish in `marks_check` means that the race ended at its time limit. Example: race 36, where only 22% of ships reached the finish line and 67 of 71 ships "finished" at the time limit. In these races the ships sailed less than `course_nm`.
+- The document courses from STI drafts agree with STI's distances within 4%: race 5 (793 against 793), 6 (602 against 590), 9 (320 against 324), 10 (215 against 218), 16 (2605 against 2600), 19 (2341 against 2350).
+- The routing model of PR #17 is not a replacement for missing marks. On 35 YB legs its error was 18% (median), and between 0.22 and 1.92 times the real course.
+
 ## Coverage
 
 Checked on 2026-11-12. Details for each leg are in `leg_geometry.csv`.
 
 | best_data | Legs | race_id |
 |---|---|---|
-| `gps_tracks` | 36 | 26, 27, 29 to 45, 47 to 50, 52 to 56, 59 to 65, 67 |
-| `course_marks` | 20 | 1 to 3, 5 to 9, 11 to 13, 15 to 19, 22 to 24, 28 |
-| `ports_only` | 6 | 4 (2005 Newcastle → Fredrikstad), 10 (2007 Toulon → Genoa), 14 (2008 Bergen → Den Helder), 20 and 21 (2009 Baltic), 25 (2010 Istanbul → Lavrion) |
+| `gps_tracks` | 37 | 26 to 45, 47 to 50, 52 to 56, 59 to 65, 67 (28 is the 2011 series) |
+| `course_marks` | 22 | 1 to 3, 5 to 13, 15 to 20, 22 to 25 |
+| `ports_only` | 3 | 4 (2005 Newcastle → Fredrikstad), 14 (2008 Bergen → Den Helder), 21 (2009 Turku → Klaipeda) |
+
+Course distance:
+
+| Status | Legs | race_id |
+|---|---|---|
+| Verified with GPS (`course_verified = 1`) | 36 rows, 35 legs | all `gps_tracks` legs except 28 |
+| Complete course from documents | 20 | 1 to 3, 5 to 10, 12, 15 to 19, 22 to 25, and 28 (Race 1) |
+| A port replaces a missing mark | 3 | 11 (no finish), 13 (no finish), 20 (no start) |
+| No course | 3 | 4, 14, 21 |
 
 Quality of the document marks (column `confidence` in `document_marks.csv`):
 
-- `high`: coordinates quoted from an STI document or news text.
-- `high_draft`: quoted from a draft course in an advance notice (2006, 2009 Atlantic, 2010). The final course can be different.
-- `medium`: estimated from a description, for example "15 miles off Ostend".
+- `high`: coordinates quoted from an STI document, a notice to mariners or news text.
+- `high_draft`: quoted from a draft course (2006, 2007 Mediterranean, 2009 Atlantic, 2010). The final course can be different.
+- `medium`: estimated from a description, for example "15 miles off Ostend", or the position of a named lighthouse.
 - `low`: a guess. No source gives the position.
 - `none`: the mark is mentioned, but no position is known.
 
-Legs with a start mark but no finish mark: 7, 8, 11, 13.
 Before July 2010 STI tracked the fleet from radio position reports twice a day. No archived copy of those positions was found.
+The 2007 Baltic courses come from the Finnish Notices to Mariners (TM 18/2007, item 309), which copy the Swedish notice.
