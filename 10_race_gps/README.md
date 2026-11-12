@@ -154,8 +154,8 @@ Checked on 2026-11-12. Details for each leg are in `leg_geometry.csv`.
 | best_data | Legs | race_id |
 |---|---|---|
 | `gps_tracks` | 37 | 26 to 45, 47 to 50, 52 to 56, 59 to 65, 67 (28 is the 2011 series) |
-| `course_marks` | 22 | 1 to 3, 5 to 13, 15 to 20, 22 to 25 |
-| `ports_only` | 3 | 4 (2005 Newcastle → Fredrikstad), 14 (2008 Bergen → Den Helder), 21 (2009 Turku → Klaipeda) |
+| `course_marks` | 24 | 1 to 13, 15 to 25 |
+| `ports_only` | 1 | 14 (2008 Bergen → Den Helder) |
 
 Course distance:
 
@@ -163,8 +163,8 @@ Course distance:
 |---|---|---|
 | Verified with GPS (`course_verified = 1`) | 36 rows, 35 legs | all `gps_tracks` legs except 28 |
 | Complete course from documents | 20 | 1 to 3, 5 to 10, 12, 15 to 19, 22 to 25, and 28 (Race 1) |
-| A port replaces a missing mark | 3 | 11 (no finish), 13 (no finish), 20 (no start) |
-| No course | 3 | 4, 14, 21 |
+| A port replaces a missing mark | 5 | 4 (no start), 11 (no finish), 13 (no finish), 20 (no start), 21 (no finish) |
+| No course | 1 | 14 |
 
 Quality of the document marks (column `confidence` in `document_marks.csv`):
 
