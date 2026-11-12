@@ -1,0 +1,63 @@
+race_id,year,event,race_number,start_port,finish_port,straight_nm,race_nm,n_marks,port_to_port_nm,coastal_start,coastal_finish,offshore_share,cell_km,confidence,note
+1,2004,The Tall Ships Races 2004,1,Antwerp,Aalborg,399,563,4,633,False,False,0.93,0.93,high,
+2,2004,The Tall Ships Races 2004,2,Stavanger,Cuxhaven,322,320,1,352,False,False,0.91,0.93,high,Aalborg->Stavanger was cruise-in-company
+3,2005,The Tall Ships Races 2005,1,Waterford,Cherbourg,260,306,2,329,False,False,0.95,0.93,high,Cherbourg-Octeville
+4,2005,The Tall Ships Races 2005,2,Newcastle,Fredrikstad,480,459,1,485,False,False,0.96,1.85,high,Host port branded NewcastleGateshead (River Tyne)
+5,2006,The 50th Anniversary Tall Ships Races 2006,1,Saint-Malo,Lisbon,672,807,4,825,False,False,0.98,1.85,high,
+6,2006,The 50th Anniversary Tall Ships Races 2006,2,A Coruna,Antwerp,701,715,5,767,False,False,0.95,1.85,high,Lisbon->Cadiz->A Coruna not raced in this results series
+7,2007,The Tall Ships Races Baltic 2007,1,Aarhus,Kotka,586,709,13,738,False,False,0.9,1.85,high,
+8,2007,The Tall Ships Races Baltic 2007,2,Stockholm,Szczecin,372,347,2,420,False,False,0.88,1.85,high,
+9,2007,The Tall Ships Races Mediterranean 2007,1,Alicante,Barcelona,219,222,1,236,False,False,0.95,0.93,high,Wikipedia lists the Med ports in a different order; results PDF is authoritative
+10,2007,The Tall Ships Races Mediterranean 2007,2,Toulon,Genoa,151,167,2,181,False,False,0.93,0.93,high,
+11,2008,Funchal 500 Tall Ships Regatta 2008,1,Falmouth,Ilhavo,591,609,2,624,False,False,0.98,1.85,high,Ilhavo = port of Aveiro / Gafanha da Nazare
+12,2008,Funchal 500 Tall Ships Regatta 2008,2,Ilhavo,Funchal,622,627,1,640,False,False,0.98,1.85,high,
+13,2008,The Tall Ships Races 2008,1,Liverpool,Maloy,574,805,7,825,False,False,0.98,1.85,high,Maloy = Måløy
+14,2008,The Tall Ships Races 2008,2,Bergen,Den Helder,447,444,1,474,False,False,0.94,0.93,high,
+15,2009,Tall Ships Atlantic Challenge 2009,1,Vigo,Tenerife,904,908,1,924,False,False,0.98,1.85,high,Santa Cruz de Tenerife
+16,2009,Tall Ships Atlantic Challenge 2009,2,Tenerife,Bermuda,2504,2541,2,2547,False,False,1.0,5.56,high,"Coordinates = Hamilton, Bermuda"
+17,2009,Tall Ships Atlantic Challenge 2009,3,Bermuda,Charleston,766,757,0,775,False,False,0.98,1.85,high,
+18,2009,Tall Ships Atlantic Challenge 2009,4,Charleston,Boston,713,821,4,838,False,False,0.98,1.85,high,
+19,2009,Tall Ships Atlantic Challenge 2009,5,Halifax,Belfast,2252,2313,4,2336,False,False,0.99,6.49,high,Boston->Halifax not raced
+20,2009,The Tall Ships Races Baltic 2009,1,Gdynia,St Petersburg,499,557,6,585,False,False,0.96,1.85,high,
+21,2009,The Tall Ships Races Baltic 2009,2,Turku,Klaipeda,286,269,2,302,False,False,0.9,0.93,high,
+22,2010,Garibaldi Tall Ships Regatta 2010,,Genoa,Trapani,416,406,2,418,False,False,0.97,0.93,high,"Single race. Race was stopped at sea (09:00, 14 April) for lack of wind; ships then motored to Trapani (prize 'Vessel closest to Trapani at the conclusion of the Race')"
+23,2010,Historical Seas Tall Ships Regatta 2010,1,Volos,Varna,322,480,44,496,False,False,0.73,0.93,high,Raced in two legs (split by transit of Dardanelles/Bosphorus); combined times
+24,2010,Historical Seas Tall Ships Regatta 2010,2,Varna,Istanbul,139,118,0,148,False,False,0.8,0.93,high,
+25,2010,Historical Seas Tall Ships Regatta 2010,3,Istanbul,Lavrion,303,313,43,331,False,False,0.7,0.93,high,Prizes PDF: 'RACE 3 – ISTANBUL to LAVRION'
+26,2010,The Tall Ships Races 2010,1,Antwerp,Aalborg,399,563,4,633,False,False,0.93,0.93,high,
+27,2010,The Tall Ships Races 2010,2,Kristiansand,Hartlepool,368,359,1,375,False,False,0.96,1.85,high,Aalborg->Kristiansand was cruise-in-company
+28,2011,The Tall Ships Races 2011,,,,,,,,,,,,,results table does not say which of the three 2011 legs it is
+29,2012,The Tall Ships Races 2012,1,Saint-Malo,Lisbon,672,807,4,825,False,False,0.98,1.85,high,
+30,2012,The Tall Ships Races 2012,2,Lisbon,Cadiz,188,241,1,259,False,False,0.93,0.93,high,
+31,2012,The Tall Ships Races 2012,3,A Coruna,Dublin,605,608,2,625,False,False,0.97,1.85,medium,Cadiz->A Coruna was cruise-in-company. Race 3 finish line reportedly off Tuskar Rock (SE Ireland); ships then proceeded to Dublin
+34,2014,SCF Black Sea Tall Ships Regatta 2014,1,Varna,Novorossiysk,436,431,1,450,False,False,0.96,1.85,high,
+32,2014,The Tall Ships Races 2014,1,Harlingen,Fredrikstad,407,403,6,423,False,False,0.93,0.93,high,
+33,2014,The Tall Ships Races 2014,2,Bergen,Esbjerg,312,337,2,366,False,False,0.92,0.93,high,Fredrikstad->Bergen was cruise-in-company
+35,2015,The Tall Ships Races 2015,1,Belfast,Alesund,603,719,5,749,False,False,0.96,1.85,high,Alesund = Ålesund; prizes PDF mentions 'from Belfast to Aalesund'
+36,2015,The Tall Ships Races 2015,2,Kristiansand,Aalborg,90,167,3,195,False,False,0.93,0.93,medium,"Alesund->Kristiansand cruise-in-company along Norwegian coast; race structure inferred from STI description, not an explicit leg list"
+37,2016,The Tall Ships Races 2016,1,Antwerp,Lisbon,944,1056,6,1111,False,False,0.96,2.78,high,
+38,2016,The Tall Ships Races 2016,2,Lisbon,Cadiz,188,241,1,259,False,False,0.93,0.93,high,
+39,2016,The Tall Ships Races 2016,3,Cadiz,A Coruna,422,572,4,585,False,False,0.98,0.93,high,"Race finished off Sines, Portugal; then cruise-in-company via Viveiro, Ares, Camariñas, Muxía to A Coruna. Destination given as next host port"
+40,2017,The Tall Ships Races 2017,1,Halmstad,Kotka,495,689,8,705,False,False,0.92,1.85,high,
+41,2017,The Tall Ships Races 2017,2,Turku,Klaipeda,286,269,2,302,False,False,0.9,0.93,high,Kotka->Turku was cruise-in-company
+42,2017,The Tall Ships Races 2017,3,Klaipeda,Szczecin,266,246,1,344,False,False,0.74,1.85,high,
+45,2018,SCF Far East Tall Ships Regatta 2018,,Yeosu,Vladivostok,538,578,2,600,False,False,0.96,1.85,high,Single race (~500 nm). An additional day race to/from Vladivostok on 11 Sept is not included
+47,2018,The Tall Ships Races 2018,1,Sunderland,Esbjerg,337,325,0,340,False,False,0.96,0.93,high,
+48,2018,The Tall Ships Races 2018,2,Stavanger,Harlingen,348,351,4,376,False,False,0.9,0.93,high,Esbjerg->Stavanger was cruise-in-company
+43,2018,Three Festivals Tall Ships Regatta 2018,1,Liverpool,Dublin,115,99,1,120,False,False,0.84,0.93,high,Course went round waypoints in the Irish Sea (~300 nm) with finish line off Dublin
+44,2018,Three Festivals Tall Ships Regatta 2018,2,Dublin,Bordeaux,556,539,3,606,False,False,0.91,1.85,medium,"Transit from Dublin to a race start off SE Ireland; ~480 nm race across Biscay; finish line presumably off the Gironde, then up-river to Bordeaux"
+49,2019,The Tall Ships Races 2019,1,Aalborg,Bergen,247,399,5,438,False,False,0.94,0.93,high,"STI fact sheet: Race One Aalborg-Bergen 271 nm, cruise-in-company Bergen-Fredrikstad, Race Two Fredrikstad-Aarhus 357 nm"
+50,2019,The Tall Ships Races 2019,2,Fredrikstad,Aarhus,185,192,4,223,False,False,0.88,0.93,high,"STI fact sheet: Race One Aalborg-Bergen 271 nm, cruise-in-company Bergen-Fredrikstad, Race Two Fredrikstad-Aarhus 357 nm"
+52,2022,The Tall Ships Races 2022,1,Esbjerg,Harlingen,174,175,2,191,False,False,0.85,0.93,high,
+53,2022,The Tall Ships Races 2022,2,Antwerp,Aalborg,399,563,4,633,False,False,0.93,0.93,high,Harlingen->Antwerp was cruise-in-company
+56,2023,The Tall Ships Races 2023,,,,,,,,,,,,,"sprint ranking within race 3, not a separate leg"
+67,2023,The Tall Ships Races 2023,1,Den Helder,Hartlepool,236,227,1,241,False,False,0.95,0.93,high,
+54,2023,The Tall Ships Races 2023,2,Hartlepool,Fredrikstad,480,465,1,485,False,False,0.96,1.85,high,
+55,2023,The Tall Ships Races 2023,3,Lerwick,Arendal,320,359,2,374,False,False,0.96,1.85,high,Fredrikstad->Lerwick was cruise-in-company. Local CSV has 'Race 3 Sprint' and 'Race 3 Endurance' prize categories - same leg
+59,2024,The Tall Ships Races 2024,1,Klaipeda,Helsinki,294,325,3,337,False,False,0.97,0.93,high,
+60,2024,The Tall Ships Races 2024,2,Tallinn,Turku,97,91,2,133,False,False,0.72,0.93,high,Helsinki->Tallinn was cruise-in-company
+61,2024,The Tall Ships Races 2024,3,Mariehamn,Szczecin,437,406,2,473,False,False,0.88,1.85,high,Turku->Mariehamn was cruise-in-company
+62,2025,The Tall Ships Races 2025,1,Le Havre,Dunkirk,128,145,2,161,False,False,0.92,0.93,high,
+63,2025,The Tall Ships Races 2025,2,Dunkirk,Aberdeen,398,392,1,404,False,False,0.97,0.93,high,
+64,2025,The Tall Ships Races 2025,3,Aberdeen,Kristiansand,329,326,1,341,False,False,0.96,1.85,medium,"'Race Three/Cruise-in-Company': race finished in the North Sea, then cruise-in-company via Sirevåg, Båly, Arendal, Farsund to Kristiansand. Destination is next host port. Based on Advance Notice (pre-event plan)"
+65,2025,The Tall Ships Races 2025,4,Kristiansand,Esbjerg,161,174,1,192,False,False,0.91,0.93,high,Race 4 confirmed held (Esbjerg prize list mentions Race 4)
