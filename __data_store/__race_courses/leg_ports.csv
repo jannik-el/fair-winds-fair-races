@@ -1,0 +1,63 @@
+race_id,year,event,race_number,race_name,start_port,start_lat,start_lon,finish_port,finish_lat,finish_lon,confidence,source,note
+1,2004,The Tall Ships Races 2004,1,Race 1 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,high,results PDF,
+2,2004,The Tall Ships Races 2004,2,Race 2 - Stavanger to Cuxhaven,Stavanger,58.97,5.73,Cuxhaven,53.87,8.71,high,results PDF,Aalborg->Stavanger was cruise-in-company
+3,2005,The Tall Ships Races 2005,1,Race 1 - Waterford to Cherbourg-Octeville,Waterford,52.26,-7.11,Cherbourg,49.65,-1.62,high,results PDF,Cherbourg-Octeville
+4,2005,The Tall Ships Races 2005,2,Race 2 - NewcastleGateshead to Fredrikstad,Newcastle,54.97,-1.6,Fredrikstad,59.21,10.93,high,results PDF,Host port branded NewcastleGateshead (River Tyne)
+5,2006,The 50th Anniversary Tall Ships Races 2006,1,Race 1 - Saint-Malo to Lisbon,Saint-Malo,48.65,-2.02,Lisbon,38.7,-9.15,high,results PDF,
+6,2006,The 50th Anniversary Tall Ships Races 2006,2,Race 2 - La Coruña to Antwerp,A Coruna,43.37,-8.4,Antwerp,51.23,4.4,high,results PDF,Lisbon->Cadiz->A Coruna not raced in this results series
+7,2007,The Tall Ships Races Baltic 2007,1,Race 1 - Århus to Kotka,Aarhus,56.15,10.22,Kotka,60.46,26.95,high,results PDF,
+8,2007,The Tall Ships Races Baltic 2007,2,Race 2 - Stockholm to Szczecin,Stockholm,59.32,18.08,Szczecin,53.43,14.56,high,results PDF,
+9,2007,The Tall Ships Races Mediterranean 2007,1,Race 1 - Alicante to Barcelona,Alicante,38.34,-0.48,Barcelona,41.37,2.18,high,results PDF,Wikipedia lists the Med ports in a different order; results PDF is authoritative
+10,2007,The Tall Ships Races Mediterranean 2007,2,Race 2 - Toulon to GENOA,Toulon,43.12,5.93,Genoa,44.41,8.92,high,results PDF,
+11,2008,Funchal 500 Tall Ships Regatta 2008,1,Race 1 - Falmouth to Ilhavo,Falmouth,50.15,-5.06,Ilhavo,40.64,-8.7,high,results PDF,Ilhavo = port of Aveiro / Gafanha da Nazare
+12,2008,Funchal 500 Tall Ships Regatta 2008,2,Race 2 - ILHAVO TO FUNCHAL,Ilhavo,40.64,-8.7,Funchal,32.64,-16.91,high,results PDF,
+13,2008,The Tall Ships Races 2008,1,Race 1 - Liverpool to Måløy,Liverpool,53.4,-3.0,Maloy,61.94,5.11,high,results PDF,Maloy = Måløy
+14,2008,The Tall Ships Races 2008,2,Race 2 - Bergen to Den Helder,Bergen,60.4,5.32,Den Helder,52.96,4.78,high,results PDF,
+15,2009,Tall Ships Atlantic Challenge 2009,1,Race 1 - Vigo to Tenerife,Vigo,42.24,-8.72,Tenerife,28.47,-16.24,high,results PDF,Santa Cruz de Tenerife
+16,2009,Tall Ships Atlantic Challenge 2009,2,Race 2 - Tenerife to Bermuda,Tenerife,28.47,-16.24,Bermuda,32.29,-64.78,high,results PDF,"Coordinates = Hamilton, Bermuda"
+17,2009,Tall Ships Atlantic Challenge 2009,3,Race 3 - Bermuda to Charleston,Bermuda,32.29,-64.78,Charleston,32.78,-79.92,high,results PDF,
+18,2009,Tall Ships Atlantic Challenge 2009,4,Race 4 - Charleston to Boston,Charleston,32.78,-79.92,Boston,42.36,-71.04,high,results PDF,
+19,2009,Tall Ships Atlantic Challenge 2009,5,Race 5 - Halifax to Belfast,Halifax,44.65,-63.57,Belfast,54.61,-5.91,high,results PDF,Boston->Halifax not raced
+20,2009,The Tall Ships Races Baltic 2009,1,Race 1 - Gdynia to St Petersburg,Gdynia,54.52,18.55,St Petersburg,59.93,30.27,high,results PDF,
+21,2009,The Tall Ships Races Baltic 2009,2,Race 2 - Turku to Klaipeda,Turku,60.44,22.23,Klaipeda,55.71,21.13,high,results PDF,
+22,2010,Garibaldi Tall Ships Regatta 2010,,Race,Genoa,44.41,8.92,Trapani,38.02,12.51,high,https://sailtraininginternational.org/sailtraining/news/garibaldi-tall-ships-regatta-final-results/,"Single race. Race was stopped at sea (09:00, 14 April) for lack of wind; ships then motored to Trapani (prize 'Vessel closest to Trapani at the conclusion of the Race')"
+23,2010,Historical Seas Tall Ships Regatta 2010,1,Race 1 - Volos to Varna,Volos,39.36,22.94,Varna,43.2,27.92,high,prizes PDF,Raced in two legs (split by transit of Dardanelles/Bosphorus); combined times
+24,2010,Historical Seas Tall Ships Regatta 2010,2,Race 2 - Varna to Istanbul,Varna,43.2,27.92,Istanbul,41.02,28.98,high,prizes PDF,
+25,2010,Historical Seas Tall Ships Regatta 2010,3,Race 3 - Istanbul to Lavrion,Istanbul,41.02,28.98,Lavrion,37.71,24.06,high,prizes PDF,Prizes PDF: 'RACE 3 – ISTANBUL to LAVRION'
+26,2010,The Tall Ships Races 2010,1,Race 1 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,high,results PDF,
+27,2010,The Tall Ships Races 2010,2,Race 2 - Kristiansand to Hartlepool,Kristiansand,58.14,7.99,Hartlepool,54.69,-1.2,high,results PDF,Aalborg->Kristiansand was cruise-in-company
+28,2011,The Tall Ships Races 2011,,Race,,,,,,,,,results table does not say which of the three 2011 legs it is
+29,2012,The Tall Ships Races 2012,1,Race 1,Saint-Malo,48.65,-2.02,Lisbon,38.7,-9.15,high,https://sailtraininginternational.org/sailtraining/news/tall-ships-near-race-start/,
+30,2012,The Tall Ships Races 2012,2,Race 2,Lisbon,38.7,-9.15,Cadiz,36.53,-6.29,high,https://sailtraininginternational.org/sailtraining/news/tall-ships-leave-lisbon/,
+31,2012,The Tall Ships Races 2012,3,Race 3,A Coruna,43.37,-8.4,Dublin,53.35,-6.22,medium,https://sailtraininginternational.org/sailtraining/news/fantastic-a-corui±a-parade-of-sail/,Cadiz->A Coruna was cruise-in-company. Race 3 finish line reportedly off Tuskar Rock (SE Ireland); ships then proceeded to Dublin
+34,2014,SCF Black Sea Tall Ships Regatta 2014,1,Race 1 - Varna to Novorossiysk,Varna,43.2,27.92,Novorossiysk,44.72,37.78,high,https://en.portnews.ru/news/179812,
+32,2014,The Tall Ships Races 2014,1,Race 1,Harlingen,53.17,5.41,Fredrikstad,59.21,10.93,high,https://sailtraininginternational.org/sailtraining/news/2014-tall-ships-races-open-for-entries/,
+33,2014,The Tall Ships Races 2014,2,Race 2,Bergen,60.4,5.32,Esbjerg,55.47,8.43,high,https://sailtraininginternational.org/sailtraining/news/2014-tall-ships-races-open-for-entries/,Fredrikstad->Bergen was cruise-in-company
+35,2015,The Tall Ships Races 2015,1,Race 1,Belfast,54.61,-5.91,Alesund,62.47,6.15,high,https://sailtraininginternational.org/sailtraining/news/the-tall-ships-races-2015/,Alesund = Ålesund; prizes PDF mentions 'from Belfast to Aalesund'
+36,2015,The Tall Ships Races 2015,2,Race 2,Kristiansand,58.14,7.99,Aalborg,57.05,9.92,medium,https://sailtraininginternational.org/sailtraining/news/the-tall-ships-races-2015/,"Alesund->Kristiansand cruise-in-company along Norwegian coast; race structure inferred from STI description, not an explicit leg list"
+37,2016,The Tall Ships Races 2016,1,Race 1,Antwerp,51.23,4.4,Lisbon,38.7,-9.15,high,https://sailtraininginternational.org/event/the-tall-ships-races-2016/,
+38,2016,The Tall Ships Races 2016,2,Race 2,Lisbon,38.7,-9.15,Cadiz,36.53,-6.29,high,https://sailtraininginternational.org/event/the-tall-ships-races-2016/,
+39,2016,The Tall Ships Races 2016,3,Race 3,Cadiz,36.53,-6.29,A Coruna,43.37,-8.4,high,https://sailtraininginternational.org/?p=17074,"Race finished off Sines, Portugal; then cruise-in-company via Viveiro, Ares, Camariñas, Muxía to A Coruna. Destination given as next host port"
+40,2017,The Tall Ships Races 2017,1,Race 1,Halmstad,56.67,12.85,Kotka,60.46,26.95,high,https://sailtraininginternational.org/?p=17143,
+41,2017,The Tall Ships Races 2017,2,Race 2,Turku,60.44,22.23,Klaipeda,55.71,21.13,high,https://sailtraininginternational.org/?p=17143,Kotka->Turku was cruise-in-company
+42,2017,The Tall Ships Races 2017,3,Race 3,Klaipeda,55.71,21.13,Szczecin,53.43,14.56,high,https://sailtraininginternational.org/?p=17143,
+45,2018,SCF Far East Tall Ships Regatta 2018,,Race,Yeosu,34.74,127.74,Vladivostok,43.11,131.89,high,https://sailtraininginternational.org/event/scf-far-east-tall-ships-regatta-2018/,Single race (~500 nm). An additional day race to/from Vladivostok on 11 Sept is not included
+47,2018,The Tall Ships Races 2018,1,Race 1 - Sunderland to Esbjerg,Sunderland,54.91,-1.37,Esbjerg,55.47,8.43,high,https://portofsunderland.org.uk/news/sunderland-tall-ships-races-2018/,
+48,2018,The Tall Ships Races 2018,2,Race 2 - Stavanger to Harlingen,Stavanger,58.97,5.73,Harlingen,53.17,5.41,high,https://portofsunderland.org.uk/news/sunderland-tall-ships-races-2018/,Esbjerg->Stavanger was cruise-in-company
+43,2018,Three Festivals Tall Ships Regatta 2018,1,Race 1,Liverpool,53.4,-3.0,Dublin,53.35,-6.22,high,https://sailtraininginternational.org/event/three-festivals-tall-ships-regatta-2018/,Course went round waypoints in the Irish Sea (~300 nm) with finish line off Dublin
+44,2018,Three Festivals Tall Ships Regatta 2018,2,Race 2,Dublin,53.35,-6.22,Bordeaux,44.85,-0.56,medium,https://sailtraininginternational.org/event/three-festivals-tall-ships-regatta-2018/,"Transit from Dublin to a race start off SE Ireland; ~480 nm race across Biscay; finish line presumably off the Gironde, then up-river to Bordeaux"
+49,2019,The Tall Ships Races 2019,1,Race 1,Aalborg,57.05,9.92,Bergen,60.4,5.32,high,https://sailtraininginternational.org/app/uploads/2019/06/Facts-and-Figures-Bergen-Tall-Ships-Races-2019.pdf,"STI fact sheet: Race One Aalborg-Bergen 271 nm, cruise-in-company Bergen-Fredrikstad, Race Two Fredrikstad-Aarhus 357 nm"
+50,2019,The Tall Ships Races 2019,2,Race 2,Fredrikstad,59.21,10.93,Aarhus,56.15,10.22,high,https://sailtraininginternational.org/app/uploads/2019/06/Facts-and-Figures-Bergen-Tall-Ships-Races-2019.pdf,"STI fact sheet: Race One Aalborg-Bergen 271 nm, cruise-in-company Bergen-Fredrikstad, Race Two Fredrikstad-Aarhus 357 nm"
+52,2022,The Tall Ships Races 2022,1,Race 1 - Esbjerg to Harlingen,Esbjerg,55.47,8.43,Harlingen,53.17,5.41,high,https://sailtraininginternational.org/?p=31644,
+53,2022,The Tall Ships Races 2022,2,Race 2 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,high,https://sailtraininginternational.org/?p=31683,Harlingen->Antwerp was cruise-in-company
+56,2023,The Tall Ships Races 2023,,Race - Lerwick to Arendal (Sprint),Lerwick,60.15,-1.14,Arendal,58.46,8.77,high,https://sailtraininginternational.org/event/the-tall-ships-races-2023/,"sprint ranking within race 3, not a separate leg"
+67,2023,The Tall Ships Races 2023,1,Race 1,Den Helder,52.96,4.78,Hartlepool,54.69,-1.2,high,https://sailtraininginternational.org/event/the-tall-ships-races-2023/,
+54,2023,The Tall Ships Races 2023,2,Race 2 - Hartlepool to Fredrikstad,Hartlepool,54.69,-1.2,Fredrikstad,59.21,10.93,high,https://sailtraininginternational.org/event/the-tall-ships-races-2023/,
+55,2023,The Tall Ships Races 2023,3,Race 3 - Lerwick to Arendal (Endurance),Lerwick,60.15,-1.14,Arendal,58.46,8.77,high,https://sailtraininginternational.org/event/the-tall-ships-races-2023/,Fredrikstad->Lerwick was cruise-in-company. Local CSV has 'Race 3 Sprint' and 'Race 3 Endurance' prize categories - same leg
+59,2024,The Tall Ships Races 2024,1,Race 1 - Klaipeda to Helsinki,Klaipeda,55.71,21.13,Helsinki,60.16,24.96,high,https://sailtraininginternational.org/event/tall-ships-races-2024/,
+60,2024,The Tall Ships Races 2024,2,Race 2 - Tallinn to Turku,Tallinn,59.45,24.76,Turku,60.44,22.23,high,https://sailtraininginternational.org/event/tall-ships-races-2024/,Helsinki->Tallinn was cruise-in-company
+61,2024,The Tall Ships Races 2024,3,Race 3 - Mariehamn to Szczecin,Mariehamn,60.1,19.93,Szczecin,53.43,14.56,high,https://sailtraininginternational.org/event/tall-ships-races-2024/,Turku->Mariehamn was cruise-in-company
+62,2025,The Tall Ships Races 2025,1,Race 1 - Le Havre to Dunkirk,Le Havre,49.48,0.11,Dunkirk,51.04,2.37,high,https://sailtraininginternational.org/app/uploads/2025/05/The-Tall-Ships-Races-2025-Advance-Notice-v3.0.pdf,
+63,2025,The Tall Ships Races 2025,2,Race 2 - Dunkirk to Aberdeen,Dunkirk,51.04,2.37,Aberdeen,57.14,-2.08,high,https://sailtraininginternational.org/app/uploads/2025/05/The-Tall-Ships-Races-2025-Advance-Notice-v3.0.pdf,
+64,2025,The Tall Ships Races 2025,3,Race 3,Aberdeen,57.14,-2.08,Kristiansand,58.14,7.99,medium,https://sailtraininginternational.org/app/uploads/2025/05/The-Tall-Ships-Races-2025-Advance-Notice-v3.0.pdf,"'Race Three/Cruise-in-Company': race finished in the North Sea, then cruise-in-company via Sirevåg, Båly, Arendal, Farsund to Kristiansand. Destination is next host port. Based on Advance Notice (pre-event plan)"
+65,2025,The Tall Ships Races 2025,4,Race 4,Kristiansand,58.14,7.99,Esbjerg,55.47,8.43,high,https://sailtraininginternational.org/app/uploads/2025/05/The-Tall-Ships-Races-2025-Advance-Notice-v3.0.pdf,Race 4 confirmed held (Esbjerg prize list mentions Race 4)

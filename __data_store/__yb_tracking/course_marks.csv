@@ -1,0 +1,262 @@
+yb_race,kind,db_race_id,source,order,name,role,lat,lon,line_nodes
+tallshipsleg0,db_leg,29,course,0,Start,start,48.749547,-6.289513,
+tallshipsleg0,db_leg,29,course,1,Finish - Lisbon,finish,38.710595,-9.573184,
+tallshipsleg1,db_leg,30,course,0,Start Lisbon,start,38.6,-9.483333,
+tallshipsleg1,db_leg,30,course,1,Finish Cadiz,finish,36.583333,-6.583333,
+tallshipsleg3,cruise_in_company,,course,0,,start,36.547693,-6.37033,
+tallshipsleg3,cruise_in_company,,course,1,,finish,43.405885,-8.426833,
+tallshipsleg4,db_leg,31,course,0,Start Area,start,43.45,-8.533333,
+tallshipsleg4,db_leg,31,course,1,Waypoint 1 (to starboard),waypoint,49.883333,-7.0,
+tallshipsleg4,db_leg,31,course,2,Finish,finish,51.883333,-6.166667,
+blacksea2014,db_leg,34,course,0,Start,start,43.15,28.1,
+blacksea2014,db_leg,34,course,1,Waypoint 1,waypoint,44.056667,33.738333,
+blacksea2014,db_leg,34,course,2,Finish 1,finish,44.526923,37.748627,
+blacksea2014-cc,cruise_in_company,,course,0,,start,44.65,37.85,
+blacksea2014-cc,cruise_in_company,,course,1,,finish,43.57,39.703333,
+blacksea2014-3,race_not_in_db,,course,0,Start,start,43.516667,39.633333,
+blacksea2014-3,race_not_in_db,,course,1,Waypoint 1,waypoint,44.056667,33.738333,
+blacksea2014-3,race_not_in_db,,course,2,,finish,44.094772,28.976667,
+blacksea2014_3,duplicate,,course,0,Start,start,43.516667,39.633333,
+blacksea2014_3,duplicate,,course,1,Waypoint 1,waypoint,44.056667,33.738333,
+blacksea2014_3,duplicate,,course,2,,finish,44.094772,28.976667,
+tallships2014,db_leg,32,course,0,Start,start,54.14,4.35,
+tallships2014,db_leg,32,course,1,Finish,finish,58.58,10.09,
+tallships2014-leg2,cruise_in_company,,course,0,,start,59.009744,10.860416,
+tallships2014-leg2,cruise_in_company,,course,1,,finish,60.148458,5.040946,
+tallships2014-leg3,db_leg,33,course,0,Start,start,60.733333,4.516667,
+tallships2014-leg3,db_leg,33,course,1,WP1,waypoint,59.270891,4.823408,
+tallships2014-leg3,db_leg,33,course,2,WP 1A,waypoint,55.566667,6.0,
+tallships2014-leg3,db_leg,33,course,3,WP2,waypoint,55.576667,7.441667,
+tallships2014-leg3,db_leg,33,course,4,Finish,finish,55.438333,7.833333,
+btsr2015,race_not_in_db,,course,0,Start,start,55.671667,20.933333,
+btsr2015,race_not_in_db,,course,1,Finish,finish,54.441667,14.093333,
+ttsr2015,db_leg,35,course,0,Start Area,start,55.266667,-6.8,
+ttsr2015,db_leg,35,course,1,Finish,finish,62.362796,5.204984,
+ttsr2015,db_leg,35,poi_line,,Finish Line,finish,62.362785,5.204935,"62.33384,5.25654;62.39173,5.15333"
+ttsr2015_2,db_leg,36,course,0,Start,start,57.95,7.916667,
+ttsr2015_2,db_leg,36,course,1,Waypoint 1,waypoint,57.5,6.916667,
+ttsr2015_2,db_leg,36,course,2,Waypoint 2,waypoint,57.5,8.916667,
+ttsr2015_2,db_leg,36,course,3,Waypoint 3,waypoint,58.75,10.266667,
+ttsr2015_2,db_leg,36,course,4,Finish,finish,57.658844,11.146065,
+ttsr2015_2,db_leg,36,poi_line,,Finish Line,finish,57.658835,11.14611,"57.63,11.09167;57.68767,11.20055"
+ttsr2015r2,duplicate,,course,0,Start,start,57.95,7.916667,
+ttsr2015r2,duplicate,,course,1,Waypoint 1,waypoint,57.5,6.916667,
+ttsr2015r2,duplicate,,course,2,Waypoint 2,waypoint,57.5,8.916667,
+ttsr2015r2,duplicate,,course,3,Waypoint 3,waypoint,58.75,10.266667,
+ttsr2015r2,duplicate,,course,4,Finish,finish,57.658844,11.146065,
+ttsr2015r2,duplicate,,poi_line,,Finish Line,finish,57.658835,11.14611,"57.63,11.09167;57.68767,11.20055"
+ttsr2016,db_leg,37,course,0,,start,50.383336,-3.358333,
+ttsr2016,db_leg,37,course,1,Waypoint 1,waypoint,49.1,-5.666667,
+ttsr2016,db_leg,37,course,2,Waypoint 2,waypoint,48.75,-6.166667,
+ttsr2016,db_leg,37,course,3,Waypoint 3,waypoint,43.05,-9.383333,
+ttsr2016,db_leg,37,course,4,Waypoint 4,waypoint,39.483333,-9.6,
+ttsr2016,db_leg,37,course,5,,finish,38.712227,-9.571933,
+ttsr2016,db_leg,37,poi_line,,Start Line,start,50.38333,-3.35833,"50.38333,-3.38333;50.38333,-3.33333"
+ttsr2016,db_leg,37,poi_line,,Finish Line,finish,38.712195,-9.571935,"38.71167,-9.48667;38.71272,-9.6572"
+ttsr2016_2,db_leg,38,course,0,Start,start,38.6,-9.483333,
+ttsr2016_2,db_leg,38,course,1,WP 1 (P),waypoint,36.95,-9.033333,
+ttsr2016_2,db_leg,38,course,2,,finish,36.541643,-6.583558,
+ttsr2016_2,db_leg,38,poi_line,,Finish Line,finish,36.54164,-6.583555,"36.49995,-6.58378;36.58333,-6.58333"
+ttsr2016_3,db_leg,39,course,0,Start Area,start,36.5,-6.433333,
+ttsr2016_3,db_leg,39,course,1,,finish,36.951643,-8.950334,
+ttsr2016_3,db_leg,39,poi_line,,Finish Line,finish,36.95164,-8.950335,"36.99333,-8.95;36.90995,-8.95067"
+northsearegatta2016,race_not_in_db,,course,0,Start Area,start,55.116667,-1.338333,
+northsearegatta2016,race_not_in_db,,course,1,,finish,57.825926,10.43821,
+northsearegatta2016,race_not_in_db,,poi_line,,Finish Line,finish,57.82592,10.438165,"57.80067,10.487;57.85117,10.38933"
+scfbstsr2016,race_not_in_db,,course,0,Start,start,44.094243,28.711395,
+scfbstsr2016,race_not_in_db,,course,1,Finish,finish,44.636903,37.825584,
+scfbstsr2016_1,race_not_in_db,,course,0,Start,start,44.589933,37.888813,
+scfbstsr2016_1,race_not_in_db,,course,1,Finish,finish,43.5,39.633333,
+scfbstsr2016_2,race_not_in_db,,course,0,Start,start,43.558501,39.694977,
+scfbstsr2016_2,race_not_in_db,,course,1,Finish,finish,43.186154,27.983551,
+rdv2017,race_not_in_db,,course,0,Start Area,start,50.333333,-3.383333,
+rdv2017,race_not_in_db,,course,1,WP1,waypoint,49.1,-5.666667,
+rdv2017,race_not_in_db,,course,2,WP2,waypoint,48.75,-6.166667,
+rdv2017,race_not_in_db,,course,3,WP3,waypoint,43.05,-9.383333,
+rdv2017,race_not_in_db,,course,4,WP4,waypoint,39.483333,-9.6,
+rdv2017,race_not_in_db,,course,5,Finish Line (approx),finish,37.98,-8.88,
+rdv2017_2,race_not_in_db,,course,0,Start Area,start,37.8,-8.9,
+rdv2017_2,race_not_in_db,,course,1,,finish,28.167716,-15.353734,
+rdv2017_3,race_not_in_db,,course,0,,start,25.003343,-17.0,
+rdv2017_3,race_not_in_db,,course,1,Finish Area,finish,32.392943,-64.598934,
+rdv2017_3,race_not_in_db,,poi_line,,Interim Start Line,start,25.0,-17.0,"25.0,-16.0;25.0,-18.0"
+rdv2017_3,race_not_in_db,,poi_line,,Finish Line,finish,32.39294,-64.598935,"32.39305,-64.61861;32.39283,-64.57926"
+rdv2017_4,race_not_in_db,,course,0,,start,32.725,-79.733333,
+rdv2017_4,race_not_in_db,,course,1,WP1,waypoint,31.5,-65.15,
+rdv2017_4,race_not_in_db,,course,2,,finish,32.392943,-64.598934,
+rdv2017_4,race_not_in_db,,poi_line,,Start Line,start,32.725,-79.73333,"32.73333,-79.73333;32.71667,-79.73333"
+rdv2017_4,race_not_in_db,,poi_line,,Finish Line,finish,32.39294,-64.598935,"32.39305,-64.61861;32.39283,-64.57926"
+rdv2017_5,race_not_in_db,,course,0,Start,start,32.35,-64.55,
+rdv2017_5,race_not_in_db,,course,1,WP1,waypoint,41.583333,-66.5,
+rdv2017_5,race_not_in_db,,course,2,WP2,waypoint,42.166667,-67.166667,
+rdv2017_5,race_not_in_db,,course,3,Finish,finish,42.483333,-69.0,
+rdv2017_5,race_not_in_db,,poi_line,,Finish Line,finish,42.475,-69.0,"42.36667,-69.0;42.58333,-69.0"
+rdv2017_6,race_not_in_db,,course,0,Start,start,42.392023,-70.73822,
+rdv2017_6,race_not_in_db,,course,1,,finish,45.142339,-61.086617,
+rdv2017_6,race_not_in_db,,poi_line,,Finish Line,finish,45.14233,-61.08666,"45.2,-61.13333;45.08466,-61.03999"
+rdv2017_9,race_not_in_db,,course,0,Start,start,44.533333,-63.333333,
+rdv2017_9,race_not_in_db,,course,1,WP1,waypoint,44.5,-60.0,
+rdv2017_9,race_not_in_db,,course,2,WP2,waypoint,44.633717,-55.29541,
+rdv2017_9a,race_not_in_db,,course,0,Start,start,44.5,-55.0,
+rdv2017_9a,race_not_in_db,,course,1,WP2,waypoint,45.0,-50.0,
+rdv2017_9a,race_not_in_db,,course,2,Finish,finish,50.174667,-4.259,
+tsr2017,db_leg,40,course,0,Halmstead- Kotka,start,55.15,12.933333,
+tsr2017,db_leg,40,course,1,Waypoint 1,waypoint,54.983333,15.083333,
+tsr2017,db_leg,40,course,2,Waypoint 2,waypoint,59.216667,22.276667,
+tsr2017,db_leg,40,course,3,Finish,finish,59.583256,24.136557,
+tsr2017,db_leg,40,poi_line,,Finish Line,finish,59.582665,24.13463,"59.642,24.00343;59.52333,24.26583"
+tsr2017_2,cruise_in_company,,course,0,start,start,60.254026,26.908115,
+tsr2017_2,cruise_in_company,,course,1,Finish CinC,finish,59.495867,21.782001,
+tsr2017_3,db_leg,41,course,0,Start,start,59.683333,21.16,
+tsr2017_3,db_leg,41,course,1,Waypoint 1,waypoint,58.395,19.195,
+tsr2017_3,db_leg,41,course,2,Waypoint 2,waypoint,57.288333,17.96,
+tsr2017_3,db_leg,41,course,3,Finish,finish,55.715233,20.84458,
+tsr2017_3,db_leg,41,poi_line,,Finish Race 2,finish,55.715835,20.84833,"55.73,20.99333;55.70167,20.70333"
+tsr2017_4,db_leg,42,course,0,Start,start,55.716667,20.916667,
+tsr2017_4,db_leg,42,course,1,,finish,54.473345,14.049171,
+tsr2017_4,db_leg,42,poi_line,,Finish Race 3,finish,54.473335,14.049165,"54.44167,14.09333;54.505,14.005"
+tftsr2018,db_leg,43,course,0,Start,start,53.683333,-3.683333,
+tftsr2018,db_leg,43,course,1,WP1,waypoint,54.0,-4.15,
+tftsr2018,db_leg,43,course,2,WP2,waypoint,54.426667,-3.978333,
+tftsr2018,db_leg,43,course,3,WP3,waypoint,54.508333,-4.216667,
+tftsr2018,db_leg,43,course,4,WP4,waypoint,54.0,-5.166667,
+tftsr2018,db_leg,43,course,5,Finish,finish,53.5,-5.871667,
+tftsr2018,db_leg,43,poi_line,,Finish,finish,53.499945,-5.869845,"53.5,-5.94166;53.49989,-5.79803"
+tftsr2018_1,db_leg,44,course,0,Start,start,52.000101,-6.916924,
+tftsr2018_1,db_leg,44,course,1,WP1,waypoint,50.0,-7.0,
+tftsr2018_1,db_leg,44,course,2,WP2,waypoint,48.75,-6.166667,
+tftsr2018_1,db_leg,44,course,3,Finish,finish,45.556667,-1.5,
+tftsr2018_1,db_leg,44,poi_line,,Start,start,52.0,-6.916665,"52.0,-6.93333;52.0,-6.9"
+tftsr2018_1,db_leg,44,poi_line,,Finish,finish,53.499945,-5.869845,"53.5,-5.94166;53.49989,-5.79803"
+tftsr2018_1,db_leg,44,poi_line,,Finish,finish,45.55537,-1.50339,"45.54074,-1.56178;45.57,-1.445"
+fareast2018,db_leg,45,course,0,Start,start,34.5,128.083333,
+fareast2018,db_leg,45,course,1,WP2,waypoint,35.955113,129.812101,
+fareast2018,db_leg,45,course,2,Finish,finish,42.167349,131.92246,
+fareast2018,db_leg,45,poi_line,,Finish,finish,42.167325,131.91856,"42.16798,132.03712;42.16667,131.8"
+tsr2018,db_leg,47,course,0,Start,start,54.916667,-1.208333,
+tsr2018,db_leg,47,course,1,WP1,waypoint,55.5,4.0,
+tsr2018,db_leg,47,course,2,Finish,finish,55.383333,7.833333,
+tsr2018_2,cruise_in_company,,course,0,Start Area,start,55.383332,7.833342,
+tsr2018_2,cruise_in_company,,course,1,Finish Area,finish,59.033332,5.25,
+tsr2018_1,db_leg,48,course,0,Start,start,59.058333,5.166667,
+tsr2018_1,db_leg,48,course,1,Finish,finish,54.216667,4.891667,
+tsr2018_1,db_leg,48,poi_line,,Finish,finish,54.21667,4.891665,"54.21667,4.95;54.21667,4.83333"
+tsr2018_1,db_leg,48,poi_line,,Start Line,start,59.05833,5.16667,"59.08333,5.16667;59.03333,5.16667"
+tsr2018_1,db_leg,48,poi_line,,Finish Line,finish,54.21667,4.891665,"54.21667,4.83333;54.21667,4.95"
+tsr2019,db_leg,49,course,0,Race Start Area,start,57.866667,10.833333,
+tsr2019,db_leg,49,course,1,Waypoint 1,waypoint,57.716667,8.3,
+tsr2019,db_leg,49,course,2,Waypoint 2,waypoint,58.183333,10.5,
+tsr2019,db_leg,49,course,3,Finish,finish,59.026711,10.604985,
+tsr2019,db_leg,49,poi_line,,Finish,finish,59.02671,10.605425,"59.02663,10.68622;59.02679,10.52463"
+tsr2019_1,cruise_in_company,,course,0,,start,59.165816,10.874665,
+tsr2019_1,cruise_in_company,,course,1,,finish,60.861472,4.677575,
+tsr2019_2,db_leg,50,course,0,Race Start Area,start,60.0,4.525003,
+tsr2019_2,db_leg,50,course,1,Waypoint 1,waypoint,59.3,4.816667,
+tsr2019_2,db_leg,50,course,2,Waypoint 2,waypoint,58.65,5.466667,
+tsr2019_2,db_leg,50,course,3,Waypoint 3,waypoint,57.05,7.466667,
+tsr2019_2,db_leg,50,course,4,Finish,finish,57.896668,10.318328,
+tsr2019_2,db_leg,50,poi_line,,Finish Line,finish,57.896113,10.317777,"57.925,10.26167;57.89667,10.31833;57.86667,10.37333"
+tsr2019_2,db_leg,50,poi_line,,Start Line,start,60.0,4.525,"59.98333,4.55833;60.0,4.525;60.01667,4.49167"
+tsrcustom,duplicate,,course,0,Race Start Area,start,60.0,4.525003,
+tsrcustom,duplicate,,course,1,Waypoint 1,waypoint,59.3,4.816667,
+tsrcustom,duplicate,,course,2,Waypoint 2,waypoint,58.65,5.466667,
+tsrcustom,duplicate,,course,3,Waypoint 3,waypoint,57.05,7.466667,
+tsrcustom,duplicate,,course,4,Finish,finish,57.896668,10.318328,
+tsr2022,db_leg,52,course,0,Start,start,55.41,8.056667,
+tsr2022,db_leg,52,course,1,WP1,waypoint,55.0,7.266667,
+tsr2022,db_leg,52,course,2,WP2,waypoint,55.083333,4.133333,
+tsr2022,db_leg,52,course,3,Finish,finish,54.216667,4.293333,
+tsr2022,db_leg,52,poi_line,,Race 1 Finish Line,finish,54.21667,4.295,"54.21667,4.36667;54.21667,4.22333"
+tsr2022,db_leg,52,poi_line,,Start Line,start,55.41,8.055835,"55.425,8.02167;55.395,8.09"
+tsr2022_2,cruise_in_company,,poi_line,,..,other,51.8,2.2,"51.8,2.2"
+tsr2022_2,cruise_in_company,,poi_line,,.,other,54.21667,4.29333,"54.21667,4.29333"
+tsr2022_1,db_leg,53,course,0,Start,start,54.166621,3.707745,
+tsr2022_1,db_leg,53,course,1,WP1,waypoint,57.233333,8.45,
+tsr2022_1,db_leg,53,course,2,Finish,finish,57.896667,10.32,
+tsr2022_1,db_leg,53,poi_line,,Race 2 - Finish Line,finish,57.895835,10.32,"57.925,10.265;57.86667,10.375"
+tsr2022_1,db_leg,53,poi_line,,Start Line,start,54.16667,3.708335,"54.16667,3.66667;54.16667,3.75"
+tsr2023,db_leg,67,course,0,Start,start,54.166667,3.708333,
+tsr2023,db_leg,67,course,1,Finish,finish,54.716667,-1.016667,
+tsr2023,db_leg,67,poi_line,,Start Gate,start,54.16667,3.708333,"54.16667,3.75;54.16667,3.70833;54.16667,3.66667"
+tsr2023,db_leg,67,poi_line,,Finish Line,finish,54.716667,-1.01667,"54.675,-1.01667;54.71667,-1.01667;54.75833,-1.01667"
+tsr2023_2,db_leg,54,course,0,Start,start,54.726918,-1.050226,
+tsr2023_2,db_leg,54,course,1,WP 1,waypoint,54.716667,4.666667,
+tsr2023_2,db_leg,54,course,2,WP 2,waypoint,57.4,8.25,
+tsr2023_2,db_leg,54,course,3,Finish,finish,58.533333,10.566667,
+tsr2023_2,db_leg,54,poi_line,,Finish Line,finish,58.533333,10.56667,"58.575,10.56667;58.53333,10.56667;58.49167,10.56667"
+tsr2023_2,db_leg,54,poi_line,,Start Line,start,54.72667,-1.049165,"54.72167,-1.02833;54.73167,-1.07"
+tsr2023_3,cruise_in_company,,course,0,Start,start,59.210693,10.909847,
+tsr2023_3,cruise_in_company,,course,1,,finish,60.166616,-1.149995,
+tsr2023_3,cruise_in_company,,poi_line,,Start,start,59.21069,10.90986,"59.21069,10.90986"
+tsr2023_3,cruise_in_company,,poi_line,,Finish,finish,60.16662,-1.14996,"60.16662,-1.14996"
+tsr2023_4,db_leg,55;56,course,0,WP1,waypoint,59.125,1.455,
+tsr2023_4,db_leg,55;56,course,1,WP2,waypoint,57.583333,6.45,
+tsr2023_4,db_leg,55;56,course,2,Finish,finish,57.583333,8.433333,
+tsr2023_4,db_leg,55;56,poi_line,,Finish Line,finish,57.583333,8.43333,"57.625,8.43333;57.58333,8.43333;57.54167,8.43333"
+tsr2023_4,db_leg,55;56,poi_line,,Start line,start,59.097223,1.455,"59.04167,1.455;59.125,1.455;59.125,1.455"
+tsr2024,db_leg,59,course,0,Start,start,55.783333,20.925,
+tsr2024,db_leg,59,course,1,WP2,waypoint,58.383333,21.216667,
+tsr2024,db_leg,59,course,2,WP3,waypoint,59.216667,22.266667,
+tsr2024,db_leg,59,course,3,Finish,finish,59.553455,24.208955,
+tsr2024,db_leg,59,poi_line,,Finish Line,finish,59.55333,24.20917,"59.58333,24.15167;59.52333,24.26667"
+tsr2024,db_leg,59,poi_line,,Start,start,55.78333,20.925,"55.78333,20.925"
+tsr2024_3,db_leg,60,course,0,Start,start,59.483333,24.233333,
+tsr2024_3,db_leg,60,course,1,WP3,waypoint,59.133333,20.208333,
+tsr2024_3,db_leg,60,course,2,Finish,finish,59.691566,21.406451,
+tsr2024_3,db_leg,60,poi_line,,Finish Line,finish,59.69167,21.405835,"59.67667,21.495;59.70667,21.31667"
+tsr2024_3,db_leg,60,poi_line,,Start,start,59.48333,24.23333,"59.48333,24.23333"
+tsr2024_5,db_leg,61,course,0,Start,start,59.408332,19.864993,
+tsr2024_5,db_leg,61,course,1,WP1,waypoint,54.899952,15.800208,
+tsr2024_5,db_leg,61,course,2,Finish,finish,54.201667,14.761667,
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 7,exclusion_zone,56.339722,18.7675,"56.335,18.605;56.23833,18.71333;56.28333,18.86;56.37667,18.95;56.43167,18.77;56.37333,18.70667"
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 1,exclusion_zone,57.45375,17.732915,"57.46,17.61833;57.415,17.81833;57.44167,17.84167;57.49833,17.65333"
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 2,exclusion_zone,56.797083,18.383333,"56.81833,18.245;56.71667,18.375;56.77833,18.52333;56.875,18.39"
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 3,exclusion_zone,56.072502,16.674957,"56.09,16.51667;55.97667,16.64333;56.05667,16.83483;56.16667,16.705"
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 4,exclusion_zone,54.805835,16.627915,"54.85,16.75333;54.785,16.775;54.76167,16.5;54.82667,16.48333"
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 5,exclusion_zone,54.869997,17.150415,"54.87333,16.93333;54.93,17.34;54.86833,17.36833;54.80833,16.96"
+tsr2024_5,db_leg,61,poi_line,,TSS No Go 6,exclusion_zone,55.941665,17.620832,"56.00833,17.66833;55.89833,17.72833;55.875,17.565;55.985,17.52167"
+tsr2024_5,db_leg,61,poi_line,,Finish Line,finish,54.201665,14.761665,"54.22333,14.7;54.18,14.82333"
+tsr2024_5,db_leg,61,poi_line,,Start Line,start,59.40833,19.86583,"59.40833,19.78333;59.40833,19.94833"
+tsr2024_5,db_leg,61,poi_line,,WP1 Gate,waypoint,54.9,15.8,"54.91667,15.73333;54.88333,15.86667"
+tsr2025,db_leg,62,course,0,Start,start,49.666667,-0.058333,
+tsr2025,db_leg,62,course,1,WP1,waypoint,49.55,-0.61,
+tsr2025,db_leg,62,course,2,WP2,waypoint,50.083333,-0.308333,
+tsr2025,db_leg,62,course,3,Finish,finish,50.363333,1.04,
+tsr2025,db_leg,62,poi_line,,Finish line,finish,50.362777,1.039447,"50.32333,1.06167;50.36333,1.04;50.40167,1.01667"
+tsr2025,db_leg,62,poi_line,,Start Line,exclusion_zone,49.666667,-0.05833,"49.65,-0.05833;49.66667,-0.05833;49.68333,-0.05833"
+tsr2025_2,db_leg,63,course,0,Start,start,52.0,2.25,
+tsr2025_2,db_leg,63,course,1,Gate,waypoint,56.541667,-0.575,
+tsr2025_2,db_leg,63,course,2,Finish,finish,57.15,-1.75,
+tsr2025_2,db_leg,63,poi_line,,Start Line,start,52.0,2.249447,"52.0,2.27667;52.0,2.25;52.0,2.22167"
+tsr2025_2,db_leg,63,poi_line,,Finish Line,finish,57.15,-1.75,"57.15,-1.82667;57.15,-1.75;57.15,-1.67333"
+tsr2025_2,db_leg,63,poi_line,,Gate,waypoint,56.54167,-0.575,"56.54167,-0.5;56.54167,-0.575;56.54167,-0.65"
+tsr2025_3,db_leg,64,course,0,Start,start,57.15,-1.9,
+tsr2025_3,db_leg,64,course,1,Way Point 1,waypoint,57.15,-0.666667,
+tsr2025_3,db_leg,64,course,2,Finish,finish,57.791667,5.833324,
+tsr2025_3,db_leg,64,poi_line,,Finish Line,finish,57.794447,5.83333,"57.84167,5.83333;57.79167,5.83333;57.75,5.83333"
+tsr2025_3,db_leg,64,poi_line,,Gate,waypoint,57.9,4.0,"57.85833,4.0;57.94167,4.0"
+tsr2025_3,db_leg,64,poi_line,,Start,start,57.15,-1.9,"57.15,-1.9"
+tsr2025_4,db_leg,65,course,0,Start,start,58.0,8.15,
+tsr2025_4,db_leg,65,course,1,Finish,finish,55.525,7.3,
+tsr2025_4,db_leg,65,poi_line,,Finish Line,finish,55.525,7.30111,"55.525,7.375;55.525,7.3;55.525,7.22833"
+tsr2025_4,db_leg,65,poi_line,,Start,start,58.00001,8.15001,"58.00001,8.15001"
+tsr2026_1,race_not_in_db,,course,0,Start,start,58.0,10.75,
+tsr2026_1,race_not_in_db,,course,1,WP1 (Port),waypoint,58.083333,10.666667,
+tsr2026_1,race_not_in_db,,course,2,WPT2 (to Port) [ no-timing],waypoint,57.35,7.416667,
+tsr2026_1,race_not_in_db,,course,3,Gate,waypoint,54.858333,6.883333,
+tsr2026_1,race_not_in_db,,course,4,Finish,finish,54.341673,4.87499,
+tsr2026_1,race_not_in_db,,poi_line,,Start Line,start,58.0,10.75,"58.0,10.66667;58.0,10.75;58.0,10.83333"
+tsr2026_1,race_not_in_db,,poi_line,,Gate,waypoint,54.858333,6.883333,"54.85,6.91667;54.85833,6.88333;54.86667,6.85"
+tsr2026_1,race_not_in_db,,poi_line,,Finish Line,finish,54.34167,4.875,"54.31667,4.9;54.36667,4.85"
+tsr2026_2,race_not_in_db,,course,0,Start,start,54.466663,1.050005,
+tsr2026_2,race_not_in_db,,course,1,Finish,finish,59.274995,3.5,
+tsr2026_2,race_not_in_db,,poi_line,,Start Line,start,54.466667,1.05,"54.43333,1.0;54.46667,1.05;54.5,1.1"
+tsr2026_2,race_not_in_db,,poi_line,,Finish Line,finish,59.275,3.5,"59.3,3.5;59.275,3.5;59.25,3.5"
+tsr2026,race_not_in_db,,course,0,Start,start,58.999998,5.116672,
+tsr2026,race_not_in_db,,course,1,WP1,waypoint,58.266667,4.933333,
+tsr2026,race_not_in_db,,course,2,WP2,waypoint,56.6,7.166667,
+tsr2026,race_not_in_db,,course,3,WP3,waypoint,57.516667,8.133333,
+tsr2026,race_not_in_db,,course,4,WP4,waypoint,58.2,10.516667,
+tsr2026,race_not_in_db,,course,5,Finish,finish,57.75,11.126667,
+tsr2026,race_not_in_db,,poi_line,,Finish Line,finish,57.75,11.125557,"57.75,11.08333;57.75,11.12667;57.75,11.16667"
+tsr2026,race_not_in_db,,poi_line,,Start LIne,start,59.0,5.11667,"59.0,5.06667;59.0,5.11667;59.0,5.16667"
