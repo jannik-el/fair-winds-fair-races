@@ -1,0 +1,49 @@
+// TCF evaluation, methods. Included from the Methods section of report.typ.
+#import "tcf_common.typ": te, xref, xcite
+
+== Evaluating the TCF <sec-tcf-eval>
+
+In a perfect world, the rule of rating has two jobs. It has to know which ships are fast in any condition, and after the correction it should leave no trace of that knowledge in the results.
+
+To evaluate if the TCF is successful in both, we measured how well the TCF ranks ships, using the concordance index (Harrell's C), the standard measure of ranking quality for survival data #cite.
+// TODO cite Harrell et al. (1982) once refs.bib has the entry
+C is computed against a time $T$, either the elapsed or the corrected time, over the pairs of ships $i, j$ in one leg. A pair is comparable when ship $i$'s time is known to be shorter than ship $j$'s,
+
+$ w_(i j)(T) = delta_i thin bb(1)[T_i < T_j] , $ <eq-comparable>
+
+where $bb(1)[dot]$ is 1 when the condition holds and 0 otherwise, and $delta_i = 1$ when ship $i$'s time is observed and 0 when it is censored (see below). A comparable pair is concordant when the faster ship $i$ also has the higher TCF.
+
+$ n_"comparable" (T) &= sum_(i, j) w_(i j)(T) , \
+  n_"concordant" (T) &= sum_(i, j) w_(i j)(T) thin bb(1)["TCF"_i > "TCF"_j] , \
+  n_"tied" (T) &= sum_(i, j) w_(i j)(T) thin bb(1)["TCF"_i = "TCF"_j] . $
+
+C is then the share of comparable pairs that the TCF puts in the right order, with a tie in TCF counting half:
+
+$ C(T) = (n_"concordant" (T) + 1/2 thin n_"tied" (T)) / (n_"comparable" (T)) . $ <eq-concordance>
+
+To pool over legs, the counts are summed over all legs before dividing.
+
+In order to evaluate the claim if the TCF knows which ships are fast, we compute $C("elapsed time")$. A perfect speed ranking gives $C = 1$, and a TCF unrelated to speed gives $C = 0.5$.
+
+We also use this metric to evaluate the claim, if the correction is fair, $C("corrected time")$. A fair TCF leaves no ordering behind, so the target is $C = 0.5$. Below 0.5, ships with a low TCF finish ahead on corrected time and the correction is too strong (over-correction), and above 0.5 it is too weak.
+
+=== Censoring <sec-tcf-censoring>
+
+About a third of the finishes were stopped at the time limit (see #xref(<sec-race-times>, [Data section])). For these ships we do not know the elapsed time, only that it is at least the time to the limit. Rather than dropping them, which would remove mostly slow ships, we treat them as right-censored. A censored ship can be the slower ship of a pair but never the faster one, and two censored ships are never compared. For corrected time a stopped ship is censored at TCF $times$ its elapsed time, the lowest corrected time it could have reached. Its official corrected time is distance-based #xcite(<sti-rules-2025>, [rule 20.3], [(STI racing rule 20.3)]) and is not used. In total the concordance uses #te.n-clean clean and #te.n-censored censored finishes with a TCF, on #te.n-legs legs of #te.n-events events. C is computed per leg and pooled by summing pairs over legs. The 95% intervals come from a bootstrap that resamples whole events (2,000 resamples), since the legs of one event share ships and ratings.
+
+=== Calibration slope
+Using $C("corrected time")$ we can evaluate if the TCF over- or under-corrects a vessels performance, however in order to evaluate by how much, we use a calibration slope method. This method looks at how elapsed time scales with the TCF. Since corrected time is TCF $times$ elapsed time, an exact TCF would give every ship in a leg the same corrected time apart from noise, so the elapsed time would be inversely proportional to the TCF. Within a leg $r$ we therefore fit
+
+$ log("elapsed"_(i r)) = alpha_r + b log("TCF"_i) + epsilon_(i r) , $ <eq-slope>
+
+where an exact TCF gives $b = -1$. A slope between $-1$ and 0 means the TCF spreads the ships further apart than their speeds differ, i.e. over-correction and a slope below $-1$ means it does not spread them far enough, i.e. under-correction (@fig-tcf-eval-slope-explainer). We fit $b$ by least squares with a fixed effect $alpha_r$ per leg, on clean finishes, with standard errors clustered by event. We further extend this model into two variants: one with a fixed effect per leg and class, which compares ships only within the class, and a censored (Tobit) regression that keeps the stopped ships as right-censored. This allows us to evaluate the correction between classes, and what an effect missing data (DNF ships) has on the model. 
+
+#figure(
+  image("../generated/tcf_eval_slope_explainer.svg", width: 100%),
+  placement: top,
+  scope: "parent",
+  caption: [The Calbiration Slope. Each grey dot is a clean finish, with log TCF and log time relative to the average of its leg. (a) Log elapsed time: an exact TCF ($b = -1$,dashed) would put the ships on the line where a 10% higher TCF means 10% less time. Our fitted slope ($b = #te.b$) is flatter, so high-TCF ships are not as much faster as their TCF assumes: over-correction. A steeper slope ($b = -1.5$, illustrative) would be under-correction. (b) The same on log corrected time, which adds log TCF to log elapsed, so each slope becomes $b + 1$.],
+) <fig-tcf-eval-slope-explainer>
+
+=== Advantaged and Disadvantaged vessels
+We repeat the slope per class and per period, within leg and class. To see which ships gain, we regress the log corrected time on rig family (square-rigged, gaff or topsail, Bermudan as reference; from the annotated rig types) and log LOA, with a fixed effect per leg. The regression is run once without and once with log TCF: if an advantage disappears once the TCF is in the model, it is the over-correction showing through that group's low TCFs. Finally we add an interaction between log TCF and the conditions on a leg: mean wind and wave height (ERA5 at the start and finish points, averaged over the hours of the leg) and leg length. Its coefficient is the change in $b$ per standard deviation of the condition.

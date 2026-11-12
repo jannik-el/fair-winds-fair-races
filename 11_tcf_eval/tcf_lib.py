@@ -31,10 +31,17 @@ def _quarter_hour(ts: pd.Series) -> pd.Series:
     return (t.dt.second == 0) & (t.dt.minute % 15 == 0)
 
 
-def load_legs(db: Path = DB) -> pd.DataFrame:
+def load_legs(db: Path = DB, method: str = "leg") -> pd.DataFrame:
     """All leg entries (every status), with the TCF and censoring decided.
 
-    Added columns
+    method="leg"    : the exploration definition used by the notebooks
+                      (described below).
+    method="report" : the definition of the report's Methods section,
+                      07_report/scripts/tcf_method.py on report-writing. See
+                      _report_tcf(). Used by 07_report/scripts/tcf_eval.py so
+                      the report has a single TCF definition.
+
+    Added columns (method="leg")
     -------------
     limit_inferred : finished, not flagged by the loader, but shares its finish
         timestamp with another ship of the same race + class on a quarter hour.
@@ -57,6 +64,10 @@ def load_legs(db: Path = DB) -> pd.DataFrame:
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     legs = pd.read_sql("SELECT * FROM v_entries WHERE race_kind = 'leg'", con)
     con.close()
+    if method == "report":
+        return _report_tcf(legs)
+    if method != "leg":
+        raise ValueError(method)
 
     fin = legs.status == "finished"
     key = ["race_id", "class"]
@@ -107,6 +118,71 @@ def load_legs(db: Path = DB) -> pd.DataFrame:
         fill = legs.tcf.isna() & legs[col].notna()
         legs.loc[fill, "tcf"] = legs.loc[fill, col]
         legs.loc[fill, "tcf_source"] = src
+    return legs
+
+
+# The report's thresholds (07_report/scripts/tcf_method.py). Keep in sync.
+REPORT_STOPPED_RATIO = 1.05
+REPORT_STOPPED_MIN = 5
+REPORT_RESCORED = 1.5
+REPORT_PLAUSIBLE = (0.3, 2.0)
+
+
+def _report_tcf(legs: pd.DataFrame) -> pd.DataFrame:
+    """The report's cleaning and TCF, on the same columns as method="leg".
+
+    A finish is clean when it has both times, a plausible factor (0.3-2.0),
+    is not flagged for review, and none of these hold:
+      - scored at the time limit (flagged);
+      - unflagged time limit: a whole-hour elapsed time shared by >= 2
+        finishers of the leg;
+      - stopped race: >= 5 non-limit finishers, all within 5% on elapsed;
+      - rescored race: >= 5 non-limit factors with a median above 1.5
+        (2010 Garibaldi).
+    One TCF per ship and event: the printed rating if any, else the lowest
+    clean factor in that event (penalties only add time).
+
+    For the concordance analysis, the finishes removed by the first three
+    rules (and rescored races) are kept as right-censored on elapsed time:
+    the ship was stopped, so its real elapsed time is at least the recorded
+    one. Review rows and implausible factors are left out.
+    """
+    fin = (legs.status == "finished") & legs.elapsed_s.notna()
+    lim = legs.finished_at_time_limit == 1
+    el = legs.elapsed_s.where(fin)
+
+    whole = el.where(el % 3600 == 0)
+    n_whole = whole.groupby([legs.race_id, whole]).transform("size")
+    legs["unflagged"] = fin & ~lim & (el % 3600 == 0) & (n_whole >= 2)
+
+    sailed = el.where(~lim)
+    g = sailed.groupby(legs.race_id)
+    legs["stopped"] = fin & (g.transform("count") >= REPORT_STOPPED_MIN) & (
+        g.transform("max") / g.transform("min") < REPORT_STOPPED_RATIO)
+
+    factor = (legs.corrected_s / legs.elapsed_s).where(fin & legs.corrected_s.notna())
+    fs = factor.where(~lim).groupby(legs.race_id)
+    legs["rescored"] = fin & (fs.transform("count") >= REPORT_STOPPED_MIN) & (
+        fs.transform("median") > REPORT_RESCORED)
+
+    review = legs.needs_review == 1
+    plausible = factor.between(*REPORT_PLAUSIBLE, inclusive="neither")
+    stopped_any = lim | legs.unflagged | legs.stopped | legs.rescored
+    legs["clean"] = fin & ~stopped_any & ~review & plausible
+    legs["censored"] = fin & stopped_any & ~review
+    legs["limit_inferred"] = legs.unflagged | legs.stopped | legs.rescored
+    legs["cf_implausible"] = fin & ~stopped_any & ~review & ~plausible
+
+    legs["tcf_leg"] = factor.where(legs.clean)
+    lowest = legs.groupby(["event_slug", "vessel_id"]).tcf_leg.transform("min")
+    # printed rating: from finished rows only, the last one in entry order
+    # (tcf_method.py overwrites a dict while iterating the finishes)
+    rated = legs[(legs.status == "finished") & legs.rating.notna()].sort_values("entry_id")
+    last = rated.groupby(["event_slug", "vessel_id"]).rating.last().rename("_printed")
+    printed = legs.join(last, on=["event_slug", "vessel_id"])["_printed"]
+    legs["tcf"] = printed.fillna(lowest)
+    legs["tcf_source"] = np.where(printed.notna(), "rating",
+                                  np.where(lowest.notna(), "event_min", None))
     return legs
 
 

@@ -7,6 +7,7 @@
 #show heading: set block(above: 0.9em, below: 0.45em)
 #show figure.caption: set text(size: 8.5pt)
 #set figure(gap: 0.5em)
+#set math.equation(numbering: "(1)")
 
 // Title block spans both columns: a parent-scoped float sits above the column flow.
 #place(top + center, scope: "parent", float: true)[
@@ -71,10 +72,15 @@ Annotation tasks, guidelines and inter-annotator agreement.
 = Methods
 
 Entity resolution, schema, models.
+#include "sections/tcf_methods.typ"
+
 
 = Results
 
 See @fig-banner and @tab-agreement.
+
+#include "sections/tcf_results.typ"
+
 
 = Discussion
 
