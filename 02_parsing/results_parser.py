@@ -16,8 +16,8 @@ OCR rows are noisy: classes read as look-alike glyphs (日 for B, 了 for C),
 digits as letters (ε for 3, Z for 2), and digits get dropped from times. The
 parser repairs what it can unambiguously and sets ``needs_review`` with a note
 on anything it could not, instead of guessing. ``finalize`` then adds the
-cross-row checks (class inferred from the vessel's other races, elapsed time
-recomputed from the class start, corrected time out of order with position).
+cross-row checks (class inferred from the vessel's other races, corrected time
+out of order with position).
 
 Usage (from the repo root):
     uv run python 02_parsing/results_parser.py      # prints a per-race summary
@@ -33,6 +33,8 @@ from pathlib import Path
 
 import pandas as pd
 import pdfplumber
+
+from ocr_review import apply_reviews, settle_reviews
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "__data_store"
@@ -250,6 +252,8 @@ STATUS_CODES = {"retired": "retired", "dnf": "dnf", "dns": "dns", "did not start
 STATUS_RE = re.compile(
     r"^(?P<head>.+?)\s+(?P<status>retired(?:\s+race\s+\d+)?|did not start|didnotstart|dns|dnf|disqualified"
     r"|accompanying)$", re.I)
+IMPOSSIBLE_DIVISIONS = {"B/D"}
+COMBINED_CLASS = re.compile(r"(?<!\S)([A-D])\s?/\s?([A-D])(?!\S)")
 NOT_A_ROW = re.compile(r"^(vessel|pos\b|report|page\b|class\b|notes?:|final|the tall|tall ships|race\b|leg\b)", re.I)
 
 
@@ -399,6 +403,21 @@ def parse_vessel_first_line(line: str, src: Source) -> dict | None:
     if NOT_A_ROW.match(line) or re.search(r"\b(RESULTS|REPORT)\b", line, re.I):
         return None
 
+    # Classes raced together print as one class, "C/D" (2019 R2). Like the CSV
+    # tables, that is the division; the single class is unknown. Taken out of the
+    # line first: its slash would otherwise be read as the finish date.
+    division = None
+    if m := COMBINED_CLASS.search(line):
+        division = f"{m[1]}/{m[2]}"
+        line = (line[:m.start()] + line[m.end():]).strip()
+    row = _parse_vessel_first_line(line, src)
+    if row is not None and division:
+        row["division"] = division
+    return row
+
+
+def _parse_vessel_first_line(line: str, src: Source) -> dict | None:
+    cols = src.columns
     if m := STATUS_RE.match(line):
         # 2023 R3 prints the time limit before the status: "RUPEL B 01/08/2023 02:00:00 Retired"
         head = re.sub(r"(\s+\d{2}/\d{2}/\d{4})?(\s+\d{1,2}:\d{2}(:\d{2})?)?$", "", m["head"])
@@ -528,17 +547,25 @@ FAR_EAST = re.compile(r"^(?P<vessel>.+?)\s+(?P<pos>\d+)\s+Class\s+(?P<cls>\S+)\s
 
 
 def parse_far_east(src: Source) -> list[dict]:
+    """One table: name, position in class, class, TCF, and a single time column.
+
+    The time column is headed 'ELAPSED TIME CORRECTED'; it is read as the elapsed
+    time (decided by hand, 2026-11-10). Its "2d 3h 30m 11s" is stored as the usual
+    "02 03 30 11". No corrected time is derived from it, so the rows stay flagged.
+    """
     rows, seen = [], set()
     for page, line in iter_lines(src):
         if (m := FAR_EAST.match(line)) and m["vessel"] not in seen:
             seen.add(m["vessel"])
             single = m["cls"] if m["cls"] in "ABCD" else None
+            d, h, mi, s = map(int, re.findall(r"\d+", m["t"]))
             rows.append(dict(vessel_raw=m["vessel"].upper(), cls=single,
                              division=None if single else m["cls"], pos_in_class=int(m["pos"]),
-                             status="finished", corrected_raw=m["t"], source_page=page,
+                             status="finished", elapsed_raw=f"{d:02d} {h:02d} {mi:02d} {s:02d}",
+                             elapsed_s=to_seconds(d, h, mi, s), source_page=page,
                              race_number=None, rating=float(m["rating"]), needs_review=1,
-                             review_note=f"single time column headed 'ELAPSED TIME CORRECTED' (unclear which); "
-                                         f"rating {m['rating']}"))
+                             review_note=f"TCF {m['rating']} as printed; elapsed time from the single column "
+                                         f"headed 'ELAPSED TIME CORRECTED'; no corrected time printed"))
     return rows
 
 
@@ -695,24 +722,18 @@ def finalize(df: pd.DataFrame) -> pd.DataFrame:
     df.loc[fill, "cls"] = list(inferred)
     _add_note(df, fill & df["cls"].notna() & (df["extraction"] == "ocr"), "class inferred from other races")
     _add_note(df, df["cls"].isna() & df["division"].isna() & (df["status"] == "finished"), "class unknown")
+    # B and D never race as one class (2018 Far East prints "Class B/D"); kept as
+    # printed but flagged, so a person decides the class from the vessel and page
+    _add_note(df, df["division"].isin(IMPOSSIBLE_DIVISIONS),
+              "combined class " + df["division"].fillna("") + " is not possible; check the class")
 
     df["finish_utc"] = pd.to_datetime(df["finish_date"] + " " + df["finish_time"].fillna(""),
                                       errors="coerce", format="mixed")
     df.loc[df["finish_time"].isna(), "finish_utc"] = pd.NaT
 
-    # elapsed = finish - class start; the start is one instant per race+class, so
-    # recover it from the rows that agree and use it to fill unreadable elapsed times
-    start = df["finish_utc"] - pd.to_timedelta(df["elapsed_s"], unit="s")
-    df["_start"] = start
-    modal = (df.dropna(subset=["_start"]).groupby(["race_key", "cls"])["_start"]
-             .agg(lambda s: s.mode().iloc[0] if s.value_counts().iloc[0] >= 3 else pd.NaT))
-    df["_class_start"] = [modal.get((r, c), pd.NaT) for r, c in zip(df["race_key"], df["cls"])]
-    redo = df["elapsed_s"].isna() & df["finish_utc"].notna() & df["_class_start"].notna() & (df["status"] == "finished")
-    df.loc[redo, "elapsed_s"] = ((df.loc[redo, "finish_utc"] - df.loc[redo, "_class_start"]).dt.total_seconds()).astype(int)
-    _add_note(df, redo, "elapsed recomputed from finish time and class start")
-    bad = (df["extraction"] == "ocr") & df["_start"].notna() & df["_class_start"].notna() & \
-          ((df["_start"] - df["_class_start"]).abs() > pd.Timedelta(minutes=1))
-    _add_note(df, bad, "finish time - elapsed disagrees with class start")
+    # No check or repair against a shared class start: vessels in one class do not
+    # always start at the same moment, so finish - elapsed can differ legitimately,
+    # and an unreadable elapsed time is left for a person to read off the page.
 
     # corrected must rise with overall position. Rows that share a position are
     # sorted by corrected time, highest first, with a stable sort. Highest first
@@ -752,10 +773,13 @@ def finalize(df: pd.DataFrame) -> pd.DataFrame:
         if top.iloc[0] >= 3 and top.index[0] == g["finish_utc"].max():
             df.loc[g.index[g["finish_utc"] == top.index[0]], "finished_at_time_limit"] = 1
 
-    return df.drop(columns=["_start", "_class_start"])
+    return df
 
 
-def load_results(sources: list[Source] = SOURCES) -> pd.DataFrame:
+def load_results(sources: list[Source] = SOURCES, reviews: bool = True) -> pd.DataFrame:
+    """Every parsed row. With reviews=True (the default), the hand corrections from
+    __data_store/__ocr_review/ are applied (see ocr_review.py); the review app
+    passes False to see the rows as parsed."""
     frames = [parse_source(s) for s in sources]
     df = pd.concat([f for f in frames if not f.empty], ignore_index=True)
     for src in sources:
@@ -763,7 +787,9 @@ def load_results(sources: list[Source] = SOURCES) -> pd.DataFrame:
             m = df["source_path"] == src.path
             df.loc[m, "review_note"] = df.loc[m, "review_note"].fillna("").str.cat(
                 pd.Series(src.note, index=df.index)[m], sep="; ").str.strip("; ")
-    return finalize(df)
+    if not reviews:
+        return finalize(df)
+    return settle_reviews(finalize(apply_reviews(df)))
 
 
 if __name__ == "__main__":
