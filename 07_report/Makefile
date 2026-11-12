@@ -1,17 +1,23 @@
 TYPST = typst
 FLAGS = --root ..
 
-.PHONY: all watch clean tables
+.PHONY: all watch clean tables plots generated
 
 all: report.pdf
 
-report.pdf: report.typ tables
+report.pdf: report.typ generated
 	$(TYPST) compile $(FLAGS) report.typ
 
-# regenerate the tables and charts from the database
+# regenerate everything the report pulls from the database
+generated: tables plots
+
+# tables only (no figures)
 tables:
 	cd .. && uv run python 07_report/scripts/annotation_table.py
 	cd .. && uv run python 07_report/scripts/annotation_stats.py
+
+# figures (each script also writes its .typ numbers next to the svg)
+plots:
 	cd .. && uv run python 07_report/scripts/rig_distribution.py
 	cd .. && uv run python 07_report/scripts/scaling_fits.py
 	cd .. && uv run python 07_report/scripts/class_competitors.py
@@ -19,6 +25,7 @@ tables:
 	cd .. && uv run python 07_report/scripts/time_limit_by_class.py
 	cd .. && uv run python 07_report/scripts/vessel_events.py
 	cd .. && uv run python 07_report/scripts/tcf_method.py
+	cd .. && uv run --project 05_annotation python 05_annotation/plot_rig_tree.py
 
 watch:
 	$(TYPST) watch $(FLAGS) report.typ

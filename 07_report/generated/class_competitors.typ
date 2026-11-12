@@ -8,8 +8,8 @@
   main-since-min: 35, main-since-max: 64,
   other-min: 6, other-max: 22,
   share-main: (A: 29, B: 26, C: 25, D: 19),
-  share-other: (A: 39, B: 28, C: 18, D: 9),
+  share-other: (A: 39, B: 34, C: 18, D: 9),
   fin-median: 90,
-  fin-min: 72, fin-min-event: "2019",
+  fin-min: 74, fin-min-event: "2019",
   fin-all: 3,
 )

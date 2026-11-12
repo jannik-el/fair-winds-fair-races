@@ -2,6 +2,6 @@
 // limit: % of finishers scored at the time limit; retired: % of all entries that retired.
 
 #let time-limit = (
-  limit: (A: 45, B: 45, C: 25, D: 21),
-  retired: (A: 13, B: 21, C: 11, D: 7),
+  limit: (A: 45, B: 46, C: 26, D: 22),
+  retired: (A: 13, B: 21, C: 12, D: 7),
 )
