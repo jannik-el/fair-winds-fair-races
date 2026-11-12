@@ -143,7 +143,7 @@ def plain_log(axis, subs: tuple = (1, 2, 5)) -> None:
 
 
 def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: str,
-          guide_power: float, title: str) -> Fit:
+          guide_power: float, title: str, also: dict[str, tuple[float, float]] | None = None) -> Fit:
     """One log-log scatter with its power-law fit, reference slope and labelled outlier."""
     pts = [v for v in vessels if v[xcol] and v[ycol]]  # both present and positive
     x = np.array([v[xcol] for v in pts], float)
@@ -181,6 +181,15 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
                 linespacing=1.1,
                 bbox=dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none"),
                 arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=1, shrinkB=4), zorder=5)
+    # further vessels worth naming, each with its label at a given (x, y) in axes fraction
+    for name, corner in (also or {}).items():
+        j = next(i for i, v in enumerate(pts) if v["name"] == name)
+        ax.scatter(x[j], y[j], s=55, facecolor="none", edgecolor=INK, linewidth=0.7, zorder=4)
+        ax.annotate(f"{name}\n{np.exp(resid[j]):.1f}× the fit", (x[j], y[j]),
+                    xytext=corner, textcoords="axes fraction", ha="left", va="top", fontsize=7,
+                    color=INK, linespacing=1.1,
+                    bbox=dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none"),
+                    arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=1, shrinkB=4), zorder=5)
     ax.set_ylim(y.min() / 1.4, y.max() * 2.2)
 
     # a range of more than two decades gets ticks at 1 and 5 only, so the labels do not collide
@@ -219,7 +228,7 @@ def main() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.35), layout="constrained")
     fits = {
         "sail-area": panel(axes[0], vessels, "loa_m", "sail_area_m2", "LOA (m)", "sail area (m²)",
-                           2, "(a)"),
+                           2, "(a)", also={"Europa": (0.52, 0.97)}),
         "displacement": panel(axes[1], vessels, "loa_m", "displacement_t", "LOA (m)", "displacement (t)",
                               3, "(b)"),
         "gt": panel(axes[2], vessels, "displacement_t", "gt", "displacement (t)", "gross tonnage",

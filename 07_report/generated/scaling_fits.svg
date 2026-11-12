@@ -1025,6 +1025,20 @@ L 105.89207 73.084621
 z
 " clip-path="url(#p02349a307f)" style="fill: none; stroke: #0b0b0b; stroke-width: 0.7"/>
    </g>
+   <g id="PathCollection_6">
+    <path d="M 134.717409 55.921795 
+C 135.700808 55.921795 136.644062 55.531087 137.339431 54.835718 
+C 138.034799 54.14035 138.425508 53.197096 138.425508 52.213696 
+C 138.425508 51.230297 138.034799 50.287042 137.339431 49.591674 
+C 136.644062 48.896306 135.700808 48.505597 134.717409 48.505597 
+C 133.734009 48.505597 132.790755 48.896306 132.095387 49.591674 
+C 131.400018 50.287042 131.00931 51.230297 131.00931 52.213696 
+C 131.00931 53.197096 131.400018 54.14035 132.095387 54.835718 
+C 132.790755 55.531087 133.734009 55.921795 134.717409 55.921795 
+L 134.717409 55.921795 
+z
+" clip-path="url(#p02349a307f)" style="fill: none; stroke: #0b0b0b; stroke-width: 0.7"/>
+   </g>
    <g id="patch_5">
     <path d="M 100.132928 34.192121 
 Q 102.689461 49.810782 105.245994 65.429444 
@@ -1042,9 +1056,26 @@ z
     <text style="font-size: 7px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(68.28396 22.540886)">Anne Margaretha</text>
     <text style="font-size: 7px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(68.28396 30.919011)">2.2× the fit</text>
    </g>
+   <g id="patch_7">
+    <path d="M 145.133407 34.075747 
+Q 140.921616 41.40997 136.709824 48.744193 
+" style="fill: none; stroke: #52514e; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <g id="patch_8">
+     <path d="M 129.561725 33.209324 
+L 171.74985 33.209324 
+L 171.74985 15.709324 
+L 129.561725 15.709324 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(130.611725 22.433152)">Europa</text>
+    <text style="font-size: 7px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(130.611725 30.919011)">2.1× the fit</text>
+   </g>
   </g>
   <g id="axes_2">
-   <g id="patch_7">
+   <g id="patch_9">
     <path d="M 235.437349 121.537868 
 L 362.636869 121.537868 
 L 362.636869 13.51875 
@@ -1065,7 +1096,7 @@ L 266.829131 13.51875
        <use xlink:href="#mf128707dc2" x="266.829131" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_16">
+     <g id="text_17">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="266.829131" y="132.356228" transform="rotate(-0 266.829131 132.356228)">20</text>
      </g>
     </g>
@@ -1080,7 +1111,7 @@ L 314.224443 13.51875
        <use xlink:href="#mf128707dc2" x="314.224443" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_17">
+     <g id="text_18">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="314.224443" y="132.356228" transform="rotate(-0 314.224443 132.356228)">50</text>
      </g>
     </g>
@@ -1095,7 +1126,7 @@ L 350.077611 13.51875
        <use xlink:href="#mf128707dc2" x="350.077611" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_18">
+     <g id="text_19">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="350.077611" y="132.356228" transform="rotate(-0 350.077611 132.356228)">100</text>
      </g>
     </g>
@@ -1141,7 +1172,7 @@ L 350.077611 13.51875
       </g>
      </g>
     </g>
-    <g id="text_19">
+    <g id="text_20">
      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="299.037109" y="144.115993" transform="rotate(-0 299.037109 144.115993)">LOA (m)</text>
     </g>
    </g>
@@ -1157,7 +1188,7 @@ L 362.636869 112.488834
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="112.488834" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_20">
+     <g id="text_21">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="115.148013" transform="rotate(-0 229.937349 115.148013)">10</text>
      </g>
     </g>
@@ -1172,7 +1203,7 @@ L 362.636869 103.212318
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="103.212318" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_21">
+     <g id="text_22">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="105.871497" transform="rotate(-0 229.937349 105.871497)">20</text>
      </g>
     </g>
@@ -1187,7 +1218,7 @@ L 362.636869 90.94943
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="90.94943" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_22">
+     <g id="text_23">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="93.60861" transform="rotate(-0 229.937349 93.60861)">50</text>
      </g>
     </g>
@@ -1202,7 +1233,7 @@ L 362.636869 81.672914
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="81.672914" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_23">
+     <g id="text_24">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="84.332094" transform="rotate(-0 229.937349 84.332094)">100</text>
      </g>
     </g>
@@ -1217,7 +1248,7 @@ L 362.636869 72.396398
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="72.396398" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
+     <g id="text_25">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="75.055578" transform="rotate(-0 229.937349 75.055578)">200</text>
      </g>
     </g>
@@ -1232,7 +1263,7 @@ L 362.636869 60.133511
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="60.133511" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_25">
+     <g id="text_26">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="62.79269" transform="rotate(-0 229.937349 62.79269)">500</text>
      </g>
     </g>
@@ -1247,7 +1278,7 @@ L 362.636869 50.856995
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="50.856995" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
+     <g id="text_27">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="53.516174" transform="rotate(-0 229.937349 53.516174)">1000</text>
      </g>
     </g>
@@ -1262,7 +1293,7 @@ L 362.636869 41.580478
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="41.580478" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_27">
+     <g id="text_28">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="44.239658" transform="rotate(-0 229.937349 44.239658)">2000</text>
      </g>
     </g>
@@ -1277,7 +1308,7 @@ L 362.636869 29.317591
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="29.317591" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
+     <g id="text_29">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="31.976771" transform="rotate(-0 229.937349 31.976771)">5000</text>
      </g>
     </g>
@@ -1292,7 +1323,7 @@ L 362.636869 20.041075
        <use xlink:href="#mf7e62d1e8f" x="235.437349" y="20.041075" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
+     <g id="text_30">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="229.937349" y="22.700255" transform="rotate(-0 229.937349 22.700255)">10000</text>
      </g>
     </g>
@@ -1450,7 +1481,7 @@ L 362.636869 20.041075
       </g>
      </g>
     </g>
-    <g id="text_30">
+    <g id="text_31">
      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="203.746724" y="67.528309" transform="rotate(-90 203.746724 67.528309)">displacement (t)</text>
     </g>
    </g>
@@ -1871,17 +1902,17 @@ L 355.687033 33.214827
 L 356.855073 32.39881 
 " clip-path="url(#p958d376491)" style="fill: none; stroke: #0b0b0b; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
-   <g id="patch_8">
+   <g id="patch_10">
     <path d="M 235.437349 121.537868 
 L 235.437349 13.51875 
 " style="fill: none; stroke: #8a8984; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_9">
+   <g id="patch_11">
     <path d="M 235.437349 121.537868 
 L 362.636869 121.537868 
 " style="fill: none; stroke: #8a8984; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="PathCollection_6">
+   <g id="PathCollection_7">
     <g clip-path="url(#p958d376491)">
      <use xlink:href="#m902f6efb69" x="325.807949" y="53.366812" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
      <use xlink:href="#m902f6efb69" x="327.835057" y="50.964491" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
@@ -1906,7 +1937,7 @@ L 362.636869 121.537868
      <use xlink:href="#m902f6efb69" x="327.795284" y="55.365419" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="PathCollection_7">
+   <g id="PathCollection_8">
     <g clip-path="url(#p958d376491)">
      <use xlink:href="#m35dc9d78b7" x="289.49795" y="81.541072" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
      <use xlink:href="#m35dc9d78b7" x="321.901495" y="53.079334" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
@@ -1919,7 +1950,7 @@ L 362.636869 121.537868
      <use xlink:href="#m35dc9d78b7" x="318.205267" y="59.789995" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="PathCollection_8">
+   <g id="PathCollection_9">
     <g clip-path="url(#p958d376491)">
      <use xlink:href="#m50154ebd87" x="254.962692" y="104.622377" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
      <use xlink:href="#m50154ebd87" x="244.546804" y="117.034798" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
@@ -1975,15 +2006,15 @@ L 362.636869 121.537868
      <use xlink:href="#m50154ebd87" x="286.048327" y="77.55779" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="PathCollection_9">
+   <g id="PathCollection_10">
     <g clip-path="url(#p958d376491)">
      <use xlink:href="#m194497ad33" x="308.77465" y="64.163255" style="fill: #ececec; stroke: #888888; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="text_31">
+   <g id="text_32">
     <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="235.437349" y="7.51875" transform="rotate(-0 235.437349 7.51875)">(b)   n = 83, exponent 2.70</text>
    </g>
-   <g id="PathCollection_10">
+   <g id="PathCollection_11">
     <path d="M 284.029615 76.790965 
 C 285.013015 76.790965 285.956269 76.400256 286.651637 75.704888 
 C 287.347006 75.009519 287.737714 74.066265 287.737714 73.082866 
@@ -1997,13 +2028,13 @@ L 284.029615 76.790965
 z
 " clip-path="url(#p958d376491)" style="fill: none; stroke: #0b0b0b; stroke-width: 0.7"/>
    </g>
-   <g id="patch_10">
+   <g id="patch_12">
     <path d="M 264.203299 34.104326 
 Q 273.209485 51.81049 282.215672 69.516653 
 " style="fill: none; stroke: #52514e; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
-   <g id="text_32">
-    <g id="patch_11">
+   <g id="text_33">
+    <g id="patch_13">
      <path d="M 238.203335 33.209324 
 L 280.39146 33.209324 
 L 280.39146 15.709324 
@@ -2016,7 +2047,7 @@ z
    </g>
   </g>
   <g id="axes_3">
-   <g id="patch_12">
+   <g id="patch_14">
     <path d="M 401.952349 121.537868 
 L 529.151869 121.537868 
 L 529.151869 13.51875 
@@ -2037,7 +2068,7 @@ L 423.286389 13.51875
        <use xlink:href="#mf128707dc2" x="423.286389" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_33">
+     <g id="text_34">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="423.286389" y="132.356228" transform="rotate(-0 423.286389 132.356228)">50</text>
      </g>
     </g>
@@ -2052,7 +2083,7 @@ L 437.168674 13.51875
        <use xlink:href="#mf128707dc2" x="437.168674" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_34">
+     <g id="text_35">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="437.168674" y="132.356228" transform="rotate(-0 437.168674 132.356228)">100</text>
      </g>
     </g>
@@ -2067,7 +2098,7 @@ L 469.402341 13.51875
        <use xlink:href="#mf128707dc2" x="469.402341" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_35">
+     <g id="text_36">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="469.402341" y="132.356228" transform="rotate(-0 469.402341 132.356228)">500</text>
      </g>
     </g>
@@ -2082,7 +2113,7 @@ L 483.284625 13.51875
        <use xlink:href="#mf128707dc2" x="483.284625" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_36">
+     <g id="text_37">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="483.284625" y="132.356228" transform="rotate(-0 483.284625 132.356228)">1000</text>
      </g>
     </g>
@@ -2097,7 +2128,7 @@ L 515.518292 13.51875
        <use xlink:href="#mf128707dc2" x="515.518292" y="121.537868" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_37">
+     <g id="text_38">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="515.518292" y="132.356228" transform="rotate(-0 515.518292 132.356228)">5000</text>
      </g>
     </g>
@@ -2248,7 +2279,7 @@ L 515.518292 13.51875
       </g>
      </g>
     </g>
-    <g id="text_38">
+    <g id="text_39">
      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="465.552109" y="144.116618" transform="rotate(-0 465.552109 144.116618)">displacement (t)</text>
     </g>
    </g>
@@ -2264,7 +2295,7 @@ L 529.151869 116.558612
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="116.558612" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_39">
+     <g id="text_40">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="119.217792" transform="rotate(-0 396.452349 119.217792)">20</text>
      </g>
     </g>
@@ -2279,7 +2310,7 @@ L 529.151869 100.699279
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="100.699279" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_40">
+     <g id="text_41">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="103.358459" transform="rotate(-0 396.452349 103.358459)">50</text>
      </g>
     </g>
@@ -2294,7 +2325,7 @@ L 529.151869 88.702156
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="88.702156" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_41">
+     <g id="text_42">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="91.361336" transform="rotate(-0 396.452349 91.361336)">100</text>
      </g>
     </g>
@@ -2309,7 +2340,7 @@ L 529.151869 76.705034
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="76.705034" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_42">
+     <g id="text_43">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="79.364213" transform="rotate(-0 396.452349 79.364213)">200</text>
      </g>
     </g>
@@ -2324,7 +2355,7 @@ L 529.151869 60.8457
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="60.8457" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_43">
+     <g id="text_44">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="63.50488" transform="rotate(-0 396.452349 63.50488)">500</text>
      </g>
     </g>
@@ -2339,7 +2370,7 @@ L 529.151869 48.848578
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="48.848578" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_44">
+     <g id="text_45">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="51.507757" transform="rotate(-0 396.452349 51.507757)">1000</text>
      </g>
     </g>
@@ -2354,7 +2385,7 @@ L 529.151869 36.851455
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="36.851455" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_45">
+     <g id="text_46">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="39.510635" transform="rotate(-0 396.452349 39.510635)">2000</text>
      </g>
     </g>
@@ -2369,7 +2400,7 @@ L 529.151869 20.992122
        <use xlink:href="#mf7e62d1e8f" x="401.952349" y="20.992122" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_46">
+     <g id="text_47">
       <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="396.452349" y="23.651301" transform="rotate(-0 396.452349 23.651301)">5000</text>
      </g>
     </g>
@@ -2485,7 +2516,7 @@ L 529.151869 20.992122
       </g>
      </g>
     </g>
-    <g id="text_47">
+    <g id="text_48">
      <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="374.715474" y="67.528309" transform="rotate(-90 374.715474 67.528309)">gross tonnage</text>
     </g>
    </g>
@@ -2906,17 +2937,17 @@ L 522.202033 24.299522
 L 523.370073 23.352678 
 " clip-path="url(#p80c0fcc9f6)" style="fill: none; stroke: #0b0b0b; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
-   <g id="patch_13">
+   <g id="patch_15">
     <path d="M 401.952349 121.537868 
 L 401.952349 13.51875 
 " style="fill: none; stroke: #8a8984; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_14">
+   <g id="patch_16">
     <path d="M 401.952349 121.537868 
 L 529.151869 121.537868 
 " style="fill: none; stroke: #8a8984; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="PathCollection_11">
+   <g id="PathCollection_12">
     <g clip-path="url(#p80c0fcc9f6)">
      <use xlink:href="#m902f6efb69" x="479.52869" y="64.881864" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
      <use xlink:href="#m902f6efb69" x="483.123758" y="53.530395" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
@@ -2940,7 +2971,7 @@ L 529.151869 121.537868
      <use xlink:href="#m902f6efb69" x="476.537779" y="58.098688" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="PathCollection_12">
+   <g id="PathCollection_13">
     <g clip-path="url(#p80c0fcc9f6)">
      <use xlink:href="#m35dc9d78b7" x="476.141174" y="61.301667" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
      <use xlink:href="#m35dc9d78b7" x="464.528625" y="73.051777" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
@@ -2950,7 +2981,7 @@ L 529.151869 121.537868
      <use xlink:href="#m35dc9d78b7" x="469.916412" y="66.531511" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="PathCollection_13">
+   <g id="PathCollection_14">
     <g clip-path="url(#p80c0fcc9f6)">
      <use xlink:href="#m50154ebd87" x="435.279829" y="98.431417" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
      <use xlink:href="#m50154ebd87" x="457.718136" y="74.136152" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
@@ -2969,15 +3000,15 @@ L 529.151869 121.537868
      <use xlink:href="#m50154ebd87" x="426.601296" y="103.390441" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="PathCollection_14">
+   <g id="PathCollection_15">
     <g clip-path="url(#p80c0fcc9f6)">
      <use xlink:href="#m194497ad33" x="463.371837" y="74.589668" style="fill: #ececec; stroke: #888888; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="text_48">
+   <g id="text_49">
     <text style="font-size: 8px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="401.952349" y="7.51875" transform="rotate(-0 401.952349 7.51875)">(c)   n = 42, exponent 0.94</text>
    </g>
-   <g id="PathCollection_15">
+   <g id="PathCollection_16">
     <path d="M 452.312212 74.527703 
 C 453.295611 74.527703 454.238865 74.136994 454.934234 73.441626 
 C 455.629602 72.746258 456.020311 71.803003 456.020311 70.819604 
@@ -2991,13 +3022,13 @@ L 452.312212 74.527703
 z
 " clip-path="url(#p80c0fcc9f6)" style="fill: none; stroke: #0b0b0b; stroke-width: 0.7"/>
    </g>
-   <g id="patch_15">
+   <g id="patch_17">
     <path d="M 432.737693 34.095038 
 Q 441.5841 50.692148 450.430506 67.289258 
 " style="fill: none; stroke: #52514e; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
-   <g id="text_49">
-    <g id="patch_16">
+   <g id="text_50">
+    <g id="patch_18">
      <path d="M 404.718335 33.209324 
 L 450.48521 33.209324 
 L 450.48521 15.709324 
@@ -3016,10 +3047,10 @@ L 9.84 155.148119
 L 15.44 155.148119 
 " style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #8a8984; stroke-width: 0.8"/>
    </g>
-   <g id="text_50">
+   <g id="text_51">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="21.04" y="157.598119" transform="rotate(-0 21.04 157.598119)">reference slope</text>
    </g>
-   <g id="patch_17">
+   <g id="patch_19">
     <path d="M 85.115156 157.598119 
 L 96.315156 157.598119 
 L 96.315156 152.698119 
@@ -3027,7 +3058,7 @@ L 85.115156 152.698119
 z
 " style="fill: #0b0b0b; fill-opacity: 0.1"/>
    </g>
-   <g id="text_51">
+   <g id="text_52">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="101.915156" y="157.598119" transform="rotate(-0 101.915156 157.598119)">95% prediction band</text>
    </g>
    <g id="line2d_170">
@@ -3036,39 +3067,39 @@ L 190.057188 155.148119
 L 195.657188 155.148119 
 " style="fill: none; stroke: #0b0b0b; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
-   <g id="text_52">
+   <g id="text_53">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="201.257188" y="157.598119" transform="rotate(-0 201.257188 157.598119)">power-law fit</text>
    </g>
-   <g id="PathCollection_16">
+   <g id="PathCollection_17">
     <g>
      <use xlink:href="#m902f6efb69" x="261.70875" y="155.760619" style="fill: #dbe7f5; stroke: #4a6f9c; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="text_53">
+   <g id="text_54">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="272.90875" y="157.598119" transform="rotate(-0 272.90875 157.598119)">Mostly square sails</text>
    </g>
-   <g id="PathCollection_17">
+   <g id="PathCollection_18">
     <g>
      <use xlink:href="#m35dc9d78b7" x="354.87875" y="155.760619" style="fill: #f6e6c8; stroke: #a07a2e; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="text_54">
+   <g id="text_55">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="366.07875" y="157.598119" transform="rotate(-0 366.07875 157.598119)">Some square sails</text>
    </g>
-   <g id="PathCollection_18">
+   <g id="PathCollection_19">
     <g>
      <use xlink:href="#m50154ebd87" x="445.1" y="155.760619" style="fill: #dcefdc; stroke: #4f8a4f; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="text_55">
+   <g id="text_56">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="456.3" y="157.598119" transform="rotate(-0 456.3 157.598119)">No square sails</text>
    </g>
-   <g id="PathCollection_19">
+   <g id="PathCollection_20">
     <g>
      <use xlink:href="#m194497ad33" x="524.988594" y="155.760619" style="fill: #ececec; stroke: #888888; stroke-width: 0.7"/>
     </g>
    </g>
-   <g id="text_56">
+   <g id="text_57">
     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="536.188594" y="157.598119" transform="rotate(-0 536.188594 157.598119)">Other</text>
    </g>
   </g>
