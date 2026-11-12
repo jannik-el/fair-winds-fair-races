@@ -16,10 +16,10 @@ Writes, under 07_report/generated/:
 
     uv run python 07_report/scripts/scaling_fits.py
 
-Each fit is least squares on log x and log y, i.e. y = a * x^b. The band is a 95 %
-bootstrap confidence band of the fitted line (vessels resampled with replacement, 2,000
-refits, percentile band); the wider, lighter band is the 95 % bootstrap prediction band,
-where a single vessel is expected to fall. The exponent's interval
+Each fit is least squares on log x and log y, i.e. y = a * x^b. The band is the 95 %
+bootstrap prediction band (vessels resampled with replacement, 2,000 refits, each with a
+resampled residual), where a single vessel is expected to fall. The line's own confidence
+band is computed but not drawn: it is too narrow to see. The exponent's interval
 comes from the same refits.
 The vessel furthest from the line (largest residual in log space) is labelled.
 """
@@ -148,7 +148,7 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
     pts = [v for v in vessels if v[xcol] and v[ycol]]  # both present and positive
     x = np.array([v[xcol] for v in pts], float)
     y = np.array([v[ycol] for v in pts], float)
-    fit, gx, mid, (lo, hi), (p_lo, p_hi) = power_fit(x, y)
+    fit, gx, mid, _, (p_lo, p_hi) = power_fit(x, y)  # the line's confidence band is not drawn
     resid = np.log(y) - np.log(fit.a * x ** fit.b)
     i_out = int(np.argmax(np.abs(resid)))
     fit.outlier, fit.ratio = pts[i_out]["name"], float(np.exp(resid[i_out]))
@@ -160,9 +160,8 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
 
     ratio = np.median(y / x ** guide_power)  # the reference slope goes through the median vessel
     ax.plot(gx, ratio * gx ** guide_power, ls="--", lw=0.8, color=GUIDE, label="reference slope", zorder=2)
-    ax.fill_between(gx, p_lo, p_hi, color=INK, alpha=0.07, lw=0,
+    ax.fill_between(gx, p_lo, p_hi, color=INK, alpha=0.1, lw=0,
                     label=f"{LEVEL:.0%} prediction band", zorder=1)
-    ax.fill_between(gx, lo, hi, color=INK, alpha=0.2, lw=0, label=f"{LEVEL:.0%} confidence band", zorder=1)
     ax.plot(gx, mid, color=INK, lw=1.2, label="power-law fit", zorder=2)
 
     groups = [(name, fill, edge) for name, fill, edge, _ in FAMILIES] + [OTHER]
