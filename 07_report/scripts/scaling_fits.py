@@ -100,9 +100,9 @@ def power_fit(x: np.ndarray, y: np.ndarray) -> tuple[Fit, np.ndarray, np.ndarray
     return fit, np.exp(grid), np.exp(mid), np.exp(mid - half), np.exp(mid + half)
 
 
-def plain_log(axis) -> None:
+def plain_log(axis, subs: tuple = (1, 2, 5)) -> None:
     """Log scale labelled 20, 50, 100 instead of 2×10¹."""
-    axis.set_major_locator(LogLocator(subs=(1, 2, 5)))
+    axis.set_major_locator(LogLocator(subs=subs))
     axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     axis.set_minor_formatter(NullFormatter())
 
@@ -134,22 +134,22 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
         if idx:
             ax.scatter(x[idx], y[idx], s=16, color=fill, edgecolor=edge, linewidth=0.7, label=name, zorder=3)
 
-    # name the outlier, centred above the point if it lies above the line (the empty side of the
-    # diagonal) and below it otherwise. A point near the top of the plot gets its label to the
-    # left instead, so it does not run into the panel title.
+    # name the outlier in the empty corner on its side of the line (top left if it lies above
+    # the line, bottom right if below), with a thin leader to the ringed point, so the label
+    # never sits on the data
     above = resid[i_out] > 0
-    ly = np.log(y)
-    near_top = (ly[i_out] - ly.min()) / (ly.max() - ly.min()) > 0.85
-    if near_top:
-        offset, ha, va = (-10, 0), "right", "center"
-    else:
-        offset, ha, va = (0, 12 if above else -12), "center", "bottom" if above else "top"
-    ax.annotate(f"{fit.outlier} ({fit.ratio:.1f}× fit)", (x[i_out], y[i_out]),
-                xytext=offset, textcoords="offset points", ha=ha, va=va, fontsize=6.5, color=INK,
-                arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=0, shrinkB=3), zorder=4)
+    corner, ha, va = ((0.03, 0.97), "left", "top") if above else ((0.97, 0.03), "right", "bottom")
+    ax.scatter(x[i_out], y[i_out], s=55, facecolor="none", edgecolor=INK, linewidth=0.7, zorder=4)
+    ax.annotate(f"{fit.outlier}\n{fit.ratio:.1f}× the fit", (x[i_out], y[i_out]),
+                xytext=corner, textcoords="axes fraction", ha=ha, va=va, fontsize=7, color=INK,
+                linespacing=1.1,
+                bbox=dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none"),
+                arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=1, shrinkB=4), zorder=5)
     ax.set_ylim(y.min() / 1.4, y.max() * 2.2)
 
-    plain_log(ax.xaxis)
+    # a range of more than two decades gets ticks at 1 and 5 only, so the labels do not collide
+    wide = np.log10(x.max() / x.min()) > 2
+    plain_log(ax.xaxis, (1, 5) if wide else (1, 2, 5))
     plain_log(ax.yaxis)
     ax.set_xlabel(xlabel, color=INK_2)
     ax.set_ylabel(ylabel, color=INK_2, labelpad=2)
