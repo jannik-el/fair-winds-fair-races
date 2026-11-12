@@ -1,32 +1,32 @@
 race_id,year,event,leg,start_port,start_port_lat,start_port_lon,finish_port,finish_port_lat,finish_port_lon,yb_race,gps_ships,gps_points,course_start_lat,course_start_lon,course_finish_lat,course_finish_lon,course_waypoints,course_source,official_nm,best_data,note
-1,2004,The Tall Ships Races 2004,Race 1 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,,,,,,,,0,,,ports_only,
-2,2004,The Tall Ships Races 2004,Race 2 - Stavanger to Cuxhaven,Stavanger,58.97,5.73,Cuxhaven,53.87,8.71,,,,,,,,0,,,ports_only,Aalborg->Stavanger was cruise-in-company
-3,2005,The Tall Ships Races 2005,Race 1 - Waterford to Cherbourg-Octeville,Waterford,52.26,-7.11,Cherbourg,49.65,-1.62,,,,,,,,0,,,ports_only,Cherbourg-Octeville
+1,2004,The Tall Ships Races 2004,Race 1 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,,,,51.42,2.75,57.75,10.75,1,document,,course_marks,
+2,2004,The Tall Ships Races 2004,Race 2 - Stavanger to Cuxhaven,Stavanger,58.97,5.73,Cuxhaven,53.87,8.71,,,,59.00,5.55,54.00,8.10,0,document,,course_marks,Aalborg->Stavanger was cruise-in-company
+3,2005,The Tall Ships Races 2005,Race 1 - Waterford to Cherbourg-Octeville,Waterford,52.26,-7.11,Cherbourg,49.65,-1.62,,,,51.34,-5.68,49.70,-1.62,0,document,,course_marks,Cherbourg-Octeville
 4,2005,The Tall Ships Races 2005,Race 2 - NewcastleGateshead to Fredrikstad,Newcastle,54.97,-1.6,Fredrikstad,59.21,10.93,,,,,,,,0,,,ports_only,Host port branded NewcastleGateshead (River Tyne)
-5,2006,The 50th Anniversary Tall Ships Races 2006,Race 1 - Saint-Malo to Lisbon,Saint-Malo,48.65,-2.02,Lisbon,38.7,-9.15,,,,,,,,0,,,ports_only,
-6,2006,The 50th Anniversary Tall Ships Races 2006,Race 2 - La Coruña to Antwerp,A Coruna,43.37,-8.4,Antwerp,51.23,4.4,,,,,,,,0,,,ports_only,Lisbon->Cadiz->A Coruna not raced in this results series
-7,2007,The Tall Ships Races Baltic 2007,Race 1 - Århus to Kotka,Aarhus,56.15,10.22,Kotka,60.46,26.95,,,,,,,,0,,,ports_only,
-8,2007,The Tall Ships Races Baltic 2007,Race 2 - Stockholm to Szczecin,Stockholm,59.32,18.08,Szczecin,53.43,14.56,,,,,,,,0,,,ports_only,
-9,2007,The Tall Ships Races Mediterranean 2007,Race 1 - Alicante to Barcelona,Alicante,38.34,-0.48,Barcelona,41.37,2.18,,,,,,,,0,,,ports_only,Wikipedia lists the Med ports in a different order; results PDF is authoritative
+5,2006,The 50th Anniversary Tall Ships Races 2006,Race 1 - Saint-Malo to Lisbon,Saint-Malo,48.65,-2.02,Lisbon,38.7,-9.15,,,,50.3333,-3.3833,38.7143,-9.5335,4,document,793,course_marks,
+6,2006,The 50th Anniversary Tall Ships Races 2006,Race 2 - La Coruña to Antwerp,A Coruna,43.37,-8.4,Antwerp,51.23,4.4,,,,43.45,-8.5333,49.7667,0.1667,3,document,590,course_marks,Lisbon->Cadiz->A Coruna not raced in this results series
+7,2007,The Tall Ships Races Baltic 2007,Race 1 - Århus to Kotka,Aarhus,56.15,10.22,Kotka,60.46,26.95,,,,55.10,12.70,,,1,document,,course_marks,
+8,2007,The Tall Ships Races Baltic 2007,Race 2 - Stockholm to Szczecin,Stockholm,59.32,18.08,Szczecin,53.43,14.56,,,,59.15,19.13,,,0,document,,course_marks,
+9,2007,The Tall Ships Races Mediterranean 2007,Race 1 - Alicante to Barcelona,Alicante,38.34,-0.48,Barcelona,41.37,2.18,,,,38.30,-0.45,41.33,2.20,0,document,,course_marks,Wikipedia lists the Med ports in a different order; results PDF is authoritative
 10,2007,The Tall Ships Races Mediterranean 2007,Race 2 - Toulon to GENOA,Toulon,43.12,5.93,Genoa,44.41,8.92,,,,,,,,0,,,ports_only,
-11,2008,Funchal 500 Tall Ships Regatta 2008,Race 1 - Falmouth to Ilhavo,Falmouth,50.15,-5.06,Ilhavo,40.64,-8.7,,,,,,,,0,,,ports_only,Ilhavo = port of Aveiro / Gafanha da Nazare
-12,2008,Funchal 500 Tall Ships Regatta 2008,Race 2 - ILHAVO TO FUNCHAL,Ilhavo,40.64,-8.7,Funchal,32.64,-16.91,,,,,,,,0,,,ports_only,
-13,2008,The Tall Ships Races 2008,Race 1 - Liverpool to Måløy,Liverpool,53.4,-3.0,Maloy,61.94,5.11,,,,,,,,0,,,ports_only,Maloy = Måløy
+11,2008,Funchal 500 Tall Ships Regatta 2008,Race 1 - Falmouth to Ilhavo,Falmouth,50.15,-5.06,Ilhavo,40.64,-8.7,,,,50.07,-4.95,,,0,document,600,course_marks,Ilhavo = port of Aveiro / Gafanha da Nazare
+12,2008,Funchal 500 Tall Ships Regatta 2008,Race 2 - ILHAVO TO FUNCHAL,Ilhavo,40.64,-8.7,Funchal,32.64,-16.91,,,,37.5333,-11.5833,32.63,-16.90,1,document,,course_marks,
+13,2008,The Tall Ships Races 2008,Race 1 - Liverpool to Måløy,Liverpool,53.4,-3.0,Maloy,61.94,5.11,,,,55.30,-7.00,,,1,document,,course_marks,Maloy = Måløy
 14,2008,The Tall Ships Races 2008,Race 2 - Bergen to Den Helder,Bergen,60.4,5.32,Den Helder,52.96,4.78,,,,,,,,0,,,ports_only,
-15,2009,Tall Ships Atlantic Challenge 2009,Race 1 - Vigo to Tenerife,Vigo,42.24,-8.72,Tenerife,28.47,-16.24,,,,,,,,0,,,ports_only,Santa Cruz de Tenerife
-16,2009,Tall Ships Atlantic Challenge 2009,Race 2 - Tenerife to Bermuda,Tenerife,28.47,-16.24,Bermuda,32.29,-64.78,,,,,,,,0,,,ports_only,"Coordinates = Hamilton, Bermuda"
-17,2009,Tall Ships Atlantic Challenge 2009,Race 3 - Bermuda to Charleston,Bermuda,32.29,-64.78,Charleston,32.78,-79.92,,,,,,,,0,,,ports_only,
-18,2009,Tall Ships Atlantic Challenge 2009,Race 4 - Charleston to Boston,Charleston,32.78,-79.92,Boston,42.36,-71.04,,,,,,,,0,,,ports_only,
-19,2009,Tall Ships Atlantic Challenge 2009,Race 5 - Halifax to Belfast,Halifax,44.65,-63.57,Belfast,54.61,-5.91,,,,,,,,0,,,ports_only,Boston->Halifax not raced
+15,2009,Tall Ships Atlantic Challenge 2009,Race 1 - Vigo to Tenerife,Vigo,42.24,-8.72,Tenerife,28.47,-16.24,,,,42.2000,-9.0000,28.5683,-16.0517,0,document,920,course_marks,Santa Cruz de Tenerife
+16,2009,Tall Ships Atlantic Challenge 2009,Race 2 - Tenerife to Bermuda,Tenerife,28.47,-16.24,Bermuda,32.29,-64.78,,,,28.3833,-16.2000,32.3783,-64.5833,1,document,2600,course_marks,"Coordinates = Hamilton, Bermuda"
+17,2009,Tall Ships Atlantic Challenge 2009,Race 3 - Bermuda to Charleston,Bermuda,32.29,-64.78,Charleston,32.78,-79.92,,,,32.3833,-64.5833,32.6167,-79.5883,0,document,780,course_marks,
+18,2009,Tall Ships Atlantic Challenge 2009,Race 4 - Charleston to Boston,Charleston,32.78,-79.92,Boston,42.36,-71.04,,,,32.62,-79.59,42.35,-70.80,0,document,820,course_marks,
+19,2009,Tall Ships Atlantic Challenge 2009,Race 5 - Halifax to Belfast,Halifax,44.65,-63.57,Belfast,54.61,-5.91,,,,44.5333,-63.4333,55.2833,-8.2500,2,document,2350,course_marks,Boston->Halifax not raced
 20,2009,The Tall Ships Races Baltic 2009,Race 1 - Gdynia to St Petersburg,Gdynia,54.52,18.55,St Petersburg,59.93,30.27,,,,,,,,0,,,ports_only,
 21,2009,The Tall Ships Races Baltic 2009,Race 2 - Turku to Klaipeda,Turku,60.44,22.23,Klaipeda,55.71,21.13,,,,,,,,0,,,ports_only,
-22,2010,Garibaldi Tall Ships Regatta 2010,Race,Genoa,44.41,8.92,Trapani,38.02,12.51,,,,,,,,0,,,ports_only,"Single race. Race was stopped at sea (09:00, 14 April) for lack of wind; ships then motored to Trapani (prize 'Vessel closest to Trapani at the conclusion of the Race')"
-23,2010,Historical Seas Tall Ships Regatta 2010,Race 1 - Volos to Varna,Volos,39.36,22.94,Varna,43.2,27.92,,,,,,,,0,,,ports_only,Raced in two legs (split by transit of Dardanelles/Bosphorus); combined times
-24,2010,Historical Seas Tall Ships Regatta 2010,Race 2 - Varna to Istanbul,Varna,43.2,27.92,Istanbul,41.02,28.98,,,,,,,,0,,,ports_only,
+22,2010,Garibaldi Tall Ships Regatta 2010,Race,Genoa,44.41,8.92,Trapani,38.02,12.51,,,,43.45,9.30,38.03,12.45,0,document,,course_marks,"Single race. Race was stopped at sea (09:00, 14 April) for lack of wind; ships then motored to Trapani (prize 'Vessel closest to Trapani at the conclusion of the Race')"
+23,2010,Historical Seas Tall Ships Regatta 2010,Race 1 - Volos to Varna,Volos,39.36,22.94,Varna,43.2,27.92,,,,39.20,23.55,43.18,28.00,2,document,,course_marks,Raced in two legs (split by transit of Dardanelles/Bosphorus); combined times
+24,2010,Historical Seas Tall Ships Regatta 2010,Race 2 - Varna to Istanbul,Varna,43.2,27.92,Istanbul,41.02,28.98,,,,43.15,28.05,41.35,28.69,0,document,140,course_marks,
 25,2010,Historical Seas Tall Ships Regatta 2010,Race 3 - Istanbul to Lavrion,Istanbul,41.02,28.98,Lavrion,37.71,24.06,,,,,,,,0,,,ports_only,Prizes PDF: 'RACE 3 – ISTANBUL to LAVRION'
-26,2010,The Tall Ships Races 2010,Race 1 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,,,,,,,,0,,,ports_only,
-27,2010,The Tall Ships Races 2010,Race 2 - Kristiansand to Hartlepool,Kristiansand,58.14,7.99,Hartlepool,54.69,-1.2,,,,,,,,0,,,ports_only,Aalborg->Kristiansand was cruise-in-company
-28,2011,The Tall Ships Races 2011,Race,,,,,,,,,,,,,,0,,,none,results table does not say which of the three 2011 legs it is
+26,2010,The Tall Ships Races 2010,Race 1 - Antwerp to Aalborg,Antwerp,51.23,4.4,Aalborg,57.05,9.92,tallships2010r1,62,17681,51.5,2.833333,57.75,10.593333,2,yb_setup,,gps_tracks,
+27,2010,The Tall Ships Races 2010,Race 2 - Kristiansand to Hartlepool,Kristiansand,58.14,7.99,Hartlepool,54.69,-1.2,tallships2010r2,47,7691,57.95,7.916667,54.696667,-1.176667,1,yb_setup,,gps_tracks,Aalborg->Kristiansand was cruise-in-company
+28,2011,The Tall Ships Races 2011,Race,Waterford,52.26,-7.11,Greenock,55.95,-4.76,,,,52.05,-6.93,55.85,-4.95,1,document,,course_marks,"Inferred, not stated in the results PDF. Elapsed times 5.3-6.9 days fit Race 1 Waterford-Greenock (3-9 July). Race 2 Lerwick-Stavanger lasted at most 4 days, and YB tracks (ts_4) show Race 3 Stavanger-Skagen took 3.6-5.3 days for the same ships."
 29,2012,The Tall Ships Races 2012,Race 1,Saint-Malo,48.65,-2.02,Lisbon,38.7,-9.15,tallshipsleg0,39,8855,48.749547,-6.289513,38.710595,-9.573184,0,yb_setup,,gps_tracks,
 30,2012,The Tall Ships Races 2012,Race 2,Lisbon,38.7,-9.15,Cadiz,36.53,-6.29,tallshipsleg1,41,5349,38.6,-9.483333,36.583333,-6.583333,0,yb_setup,,gps_tracks,
 31,2012,The Tall Ships Races 2012,Race 3,A Coruna,43.37,-8.4,Dublin,53.35,-6.22,tallshipsleg4,35,9021,43.45,-8.533333,51.883333,-6.166667,1,yb_setup,,gps_tracks,Cadiz->A Coruna was cruise-in-company. Race 3 finish line reportedly off Tuskar Rock (SE Ireland); ships then proceeded to Dublin

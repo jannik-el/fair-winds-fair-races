@@ -1,4 +1,9 @@
 yb_race,kind,db_race_id,viewer_url,title,race_start_utc,race_stop_utc,ships_in_setup,ships_with_points,gps_points,first_fix_utc,last_fix_utc,min_lat,max_lat,min_lon,max_lon,setup_http,positions_http
+tallships2010r1,db_leg,26,https://yb.tl/tallships2010r1,Tall Ships 2010 - Race 1,2010-07-08T14:13:00Z,2010-08-13T14:13:00Z,62,62,17681,2010-07-08T17:00:00Z,2010-08-13T14:00:04Z,51.04006,59.10793,-6.49344,12.85622,200,200
+tallships2010r2,db_leg,27,https://yb.tl/tallships2010r2,Tall Ships 2010 - Race 2,2010-07-31T08:00:00Z,2010-08-20T14:13:00Z,55,47,7691,2010-07-31T08:00:03Z,2010-08-20T06:00:04Z,52.09782,58.97262,-2.47007,9.54127,200,200
+ts_2,cruise_in_company,,https://yb.tl/ts_2,Tall Ships Races 2011 - Leg 2 CinC,2011-07-11T11:00:00Z,2011-07-22T23:59:00Z,44,43,10431,2011-07-11T11:00:01Z,2011-07-22T23:00:44Z,55.19481,60.88848,-9.1066,0.43719,200,200
+ts_3,race_not_in_db,,https://yb.tl/ts_3,Tall Ships Races 2011 - Leg 3,2011-07-22T09:00:00Z,2011-07-28T23:59:00Z,49,48,7276,2011-07-22T09:00:01Z,2011-07-28T23:01:08Z,55.75329,63.19389,-1.20521,12.73031,200,200
+ts_4,race_not_in_db,,https://yb.tl/ts_4,Tall Ships Races 2011 - Leg 4,2011-07-30T14:00:00Z,2011-08-05T23:59:00Z,63,62,8252,2011-07-30T14:00:01Z,2011-08-05T23:00:23Z,56.38427,61.07438,2.87991,12.91649,200,200
 tallshipsleg0,db_leg,29,https://yb.tl/tallshipsleg0,St. Malo - Lisbon - Multiple start time,2012-07-07T06:00:00Z,2012-07-19T18:59:00Z,41,39,8855,2012-07-07T06:00:11Z,2012-07-19T18:00:48Z,38.33957,49.97623,-13.8826,-2.01155,200,200
 tallshipsleg1,db_leg,30,https://yb.tl/tallshipsleg1,Lisbon - Cadiz,2012-07-19T06:00:00Z,2012-07-26T10:59:00Z,42,41,5349,2012-07-19T06:00:12Z,2012-07-26T10:04:25Z,36.00457,38.78738,-10.68944,-6.13174,200,200
 tallshipsleg3,cruise_in_company,,https://yb.tl/tallshipsleg3,Cadiz - A Coruna,2012-07-27T06:00:00Z,2012-08-11T06:59:00Z,32,32,6621,2012-07-27T06:00:16Z,2012-08-11T06:07:12Z,35.51562,43.61659,-14.04107,-3.50592,200,200

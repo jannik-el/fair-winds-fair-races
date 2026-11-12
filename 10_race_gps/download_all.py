@@ -13,6 +13,8 @@ UA = {"User-Agent": "Mozilla/5.0"}
 # kind: db_leg = a leg in tallships.db; race_not_in_db; cruise_in_company; port_programme;
 #       duplicate = same race under a second ID; fleet_tracking = not a race; empty = no positions published
 RACES = {
+ "tallships2010r1": ("db_leg", "26"), "tallships2010r2": ("db_leg", "27"),
+ "ts_2": ("cruise_in_company", ""), "ts_3": ("race_not_in_db", ""), "ts_4": ("race_not_in_db", ""),
  "tallshipsleg0": ("db_leg", "29"), "tallshipsleg1": ("db_leg", "30"),
  "tallshipsleg3": ("cruise_in_company", ""), "tallshipsleg4": ("db_leg", "31"), "tallships2013leg1": ("empty", ""), "tallshipsmed_2013": ("empty", ""),
  "blacksea2014": ("db_leg", "34"), "blacksea2014-cc": ("cruise_in_company", ""),

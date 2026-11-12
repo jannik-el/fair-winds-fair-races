@@ -5,6 +5,7 @@ This folder collects the position data for each race leg in `tallships.db`:
 - GPS tracks of the ships, from YB Tracking (2012 to 2025).
 - Course marks: start, waypoints and finish, from the YB race setups and from STI documents.
 - Start and finish ports, for every leg.
+- Course marks from documents for legs without GPS (2004 to 2011). Many are from draft courses or news text. The `evidence` column says which.
 
 Status of the 62 legs: see the table in [Coverage](#coverage).
 
@@ -95,6 +96,9 @@ Values of `best_data` in `leg_geometry.csv`:
 - The YB tracker sends about one point each hour. The interval can change between races and ships.
 - Races 55 and 56 are the same leg (2023 Lerwick → Arendal, Endurance and Sprint rankings). They use the same YB race.
 - In 2016 Race 3 and 2025 Race 3 the race finished at sea. The ships then sailed in company to the next host port. The finish mark is the correct end of the race, not the port.
+- `tallships2010r1` has points from 8 July to 13 August 2010, but the race started on 14 July. Cut it to the race before you use it.
+- In 2010 the YB ship names have a country suffix and are cut at 16 characters, for example `ALEXANDER VON HU... (GER)`.
+- Race 28 (2011) is not named in the results PDF. The elapsed times fit only 2011 Race 1 (Waterford → Greenock), so `leg_ports.csv` uses that leg with confidence `medium`. YB has 2011 Race 2 and Race 3 (`ts_3`, `ts_4`), but not Race 1.
 - Some ship names in YB are spelled differently from our database. Match on a normalised name, and check the misses by hand.
 
 ## How the binary file is decoded
@@ -108,9 +112,28 @@ Lat and lon are stored in units of 1/100,000 degree.
 
 - The STI tracking page and the Wayback Machine list of archived `yb.tl` links gave most IDs.
 - The 2012 IDs follow the pattern `tallshipsleg<n>`. `tallshipsleg0` (Race 1), `tallshipsleg3` (cruise in company) and `tallshipsleg4` (Race 3) were found on 2026-11-12 by testing that pattern.
+- The 2010 and 2011 IDs come from Wayback copies of the STI tracking pages (`tallships2010r1`, `ts_2`), and then from testing nearby IDs: `tallships2010r2`, `ts_3`, `ts_4`. 2011 Race 1 (`ts_1`) does not exist on YB.
+- Before July 2010 STI used its own tracker (`tallshipsraces.com/Mapping/MapForm.aspx`). The Wayback copies of it are map images only, with no positions.
   The YB server returns HTTP 500 for an ID that does not exist, and sometimes HTTP 503 for an ID that exists. Retry a 503.
 - The tracks of the new 2012 legs start and end at the correct ports (median first and last point of the fleet).
 
 ## Coverage
 
-See `leg_geometry.csv`. The summary is in the pull request description.
+Checked on 2026-11-12. Details for each leg are in `leg_geometry.csv`.
+
+| best_data | Legs | race_id |
+|---|---|---|
+| `gps_tracks` | 36 | 26, 27, 29 to 45, 47 to 50, 52 to 56, 59 to 65, 67 |
+| `course_marks` | 20 | 1 to 3, 5 to 9, 11 to 13, 15 to 19, 22 to 24, 28 |
+| `ports_only` | 6 | 4 (2005 Newcastle → Fredrikstad), 10 (2007 Toulon → Genoa), 14 (2008 Bergen → Den Helder), 20 and 21 (2009 Baltic), 25 (2010 Istanbul → Lavrion) |
+
+Quality of the document marks (column `confidence` in `document_marks.csv`):
+
+- `high`: coordinates quoted from an STI document or news text.
+- `high_draft`: quoted from a draft course in an advance notice (2006, 2009 Atlantic, 2010). The final course can be different.
+- `medium`: estimated from a description, for example "15 miles off Ostend".
+- `low`: a guess. No source gives the position.
+- `none`: the mark is mentioned, but no position is known.
+
+Legs with a start mark but no finish mark: 7, 8, 11, 13.
+Before July 2010 STI tracked the fleet from radio position reports twice a day. No archived copy of those positions was found.
