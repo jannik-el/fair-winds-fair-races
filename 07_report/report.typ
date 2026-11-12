@@ -215,8 +215,12 @@ The annotation changed the scraped data considerably. Of the #ann.n-loa-prefille
     exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$). (b) Displacement
     $prop "LOA"^#fit-displacement.b$ (#fit-displacement.b-lo–#fit-displacement.b-hi,
     $R^2 = #fit-displacement.r2$). (c) Gross tonnage $prop "displacement"^#fit-gt.b$
-    (#fit-gt.b-lo–#fit-gt.b-hi, $R^2 = #fit-gt.r2$). The band is the 95% bootstrap confidence band of the fit (vessels resampled with replacement,
-    2,000 refits), and the exponent intervals come from the same refits. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
+    (#fit-gt.b-lo–#fit-gt.b-hi, $R^2 = #fit-gt.r2$). Both bands come from a bootstrap (vessels resampled with replacement, 2,000 refits), as do the
+    exponent intervals. The dark band is the 95% confidence band of the fitted line; the light band
+    is the 95% prediction band for a single vessel, which spans a factor of about
+    #fit-sail-area.spread, #fit-displacement.spread and #fit-gt.spread either side of the fit in
+    (a)–(c) and holds #fit-sail-area.covered of #fit-sail-area.n, #fit-displacement.covered of
+    #fit-displacement.n and #fit-gt.covered of #fit-gt.n vessels. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
     for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. The vessel
     furthest from each fit is named. Colours as in @fig-rig-tree.],
 ) <fig-scaling-fits>

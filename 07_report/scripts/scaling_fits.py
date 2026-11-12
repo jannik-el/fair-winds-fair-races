@@ -18,7 +18,8 @@ Writes, under 07_report/generated/:
 
 Each fit is least squares on log x and log y, i.e. y = a * x^b. The band is a 95 %
 bootstrap confidence band of the fitted line (vessels resampled with replacement, 2,000
-refits, percentile band), not the spread of individual vessels. The exponent's interval
+refits, percentile band); the wider, lighter band is the 95 % bootstrap prediction band,
+where a single vessel is expected to fall. The exponent's interval
 comes from the same refits.
 The vessel furthest from the line (largest residual in log space) is labelled.
 """
@@ -63,6 +64,8 @@ class Fit:
     r2: float
     n: int
     outlier: str = ""   # the vessel furthest from the line (largest log residual)
+    spread: float = 1.0  # half-width of the prediction band, as a factor: a vessel lies within ×/÷ spread
+    covered: int = 0     # vessels inside the prediction band
     ratio: float = 1.0  # its value divided by what the fit predicts
 
 
@@ -89,14 +92,20 @@ def family(rig: str | None) -> tuple[str, str, str]:
     raise AssertionError(rig)
 
 
-def power_fit(x: np.ndarray, y: np.ndarray) -> tuple[Fit, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """The fit, and the fitted line with its bootstrap confidence band on a grid of x.
+def power_fit(x: np.ndarray, y: np.ndarray) -> tuple[Fit, np.ndarray, np.ndarray, tuple, tuple]:
+    """The fit, the fitted line on a grid of x, and two bootstrap bands on that grid:
+    the confidence band of the line and the prediction band for a single vessel.
 
     The band and the exponent's interval come from a case bootstrap: the vessels are resampled
     with replacement N_BOOT times, the line is refitted on each resample, and the band is the
     central LEVEL share of the refitted lines at every x (percentile method). Resampling whole
     vessels makes no assumption about the residuals, so a few far-off vessels widen the band
-    instead of being averaged away."""
+    instead of being averaged away.
+
+    The prediction band adds the scatter of individual vessels: each refitted line gets one
+    residual drawn from that resample's own residuals (inflated by sqrt(n / (n - 2)) for the two
+    fitted parameters), and the band is the central LEVEL share of those predicted values. This
+    is the range a missing value estimated from the fit can be expected to fall in."""
     lx, ly = np.log(x), np.log(y)
     n = len(lx)
     res = stats.linregress(lx, ly)
@@ -114,8 +123,16 @@ def power_fit(x: np.ndarray, y: np.ndarray) -> tuple[Fit, np.ndarray, np.ndarray
     lo, hi = np.percentile(lines, [tail, 100 - tail], axis=0)
     b_lo, b_hi = np.percentile(slopes, [tail, 100 - tail])
 
+    resid = by - (intercepts[:, None] + slopes[:, None] * bx)  # each resample's own residuals
+    pick = resid[np.arange(N_BOOT), rng.integers(0, n, size=N_BOOT)] * np.sqrt(n / (n - 2))
+    pred = lines + pick[:, None]
+    p_lo, p_hi = np.percentile(pred, [tail, 100 - tail], axis=0)
+
     fit = Fit(np.exp(res.intercept), res.slope, b_lo, b_hi, res.rvalue ** 2, n)
-    return fit, np.exp(grid), np.exp(mid), np.exp(lo), np.exp(hi)
+    fit.spread = float(np.exp(np.median((p_hi - p_lo) / 2)))
+    at = np.interp(lx, grid, p_lo), np.interp(lx, grid, p_hi)
+    fit.covered = int(((ly >= at[0]) & (ly <= at[1])).sum())
+    return fit, np.exp(grid), np.exp(mid), (np.exp(lo), np.exp(hi)), (np.exp(p_lo), np.exp(p_hi))
 
 
 def plain_log(axis, subs: tuple = (1, 2, 5)) -> None:
@@ -131,7 +148,7 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
     pts = [v for v in vessels if v[xcol] and v[ycol]]  # both present and positive
     x = np.array([v[xcol] for v in pts], float)
     y = np.array([v[ycol] for v in pts], float)
-    fit, gx, mid, lo, hi = power_fit(x, y)
+    fit, gx, mid, (lo, hi), (p_lo, p_hi) = power_fit(x, y)
     resid = np.log(y) - np.log(fit.a * x ** fit.b)
     i_out = int(np.argmax(np.abs(resid)))
     fit.outlier, fit.ratio = pts[i_out]["name"], float(np.exp(resid[i_out]))
@@ -143,7 +160,9 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
 
     ratio = np.median(y / x ** guide_power)  # the reference slope goes through the median vessel
     ax.plot(gx, ratio * gx ** guide_power, ls="--", lw=0.8, color=GUIDE, label="reference slope", zorder=2)
-    ax.fill_between(gx, lo, hi, color=INK, alpha=0.1, lw=0, label=f"{LEVEL:.0%} bootstrap band", zorder=1)
+    ax.fill_between(gx, p_lo, p_hi, color=INK, alpha=0.07, lw=0,
+                    label=f"{LEVEL:.0%} prediction band", zorder=1)
+    ax.fill_between(gx, lo, hi, color=INK, alpha=0.2, lw=0, label=f"{LEVEL:.0%} confidence band", zorder=1)
     ax.plot(gx, mid, color=INK, lw=1.2, label="power-law fit", zorder=2)
 
     groups = [(name, fill, edge) for name, fill, edge, _ in FAMILIES] + [OTHER]
@@ -179,13 +198,14 @@ def panel(ax, vessels: list[dict], xcol: str, ycol: str, xlabel: str, ylabel: st
         ax.spines[side].set_color(GUIDE)
         ax.spines[side].set_linewidth(0.6)
     print(f"  {title}: n = {fit.n}, exponent {fit.b:.2f} [{fit.b_lo:.2f}, {fit.b_hi:.2f}], "
-          f"R² = {fit.r2:.2f}, outlier {fit.outlier} ({fit.ratio:.2f}× fit)")
+          f"R² = {fit.r2:.2f}, ×/÷ {fit.spread:.2f}, {fit.covered}/{fit.n} inside, outlier {fit.outlier} ({fit.ratio:.2f}× fit)")
     return fit
 
 
 def typst_dict(fit: Fit) -> str:
-    return (f"(a: {fit.a:.4g}, b: {fit.b:.2f}, b-lo: {fit.b_lo:.2f}, b-hi: {fit.b_hi:.2f}, "
-            f"r2: {fit.r2:.2f}, n: {fit.n}, outlier: \"{fit.outlier}\", ratio: {fit.ratio:.1f})")
+    # decimals as strings, so Typst prints 2.70 and 1.00 rather than 2.7 and 1
+    return (f"(a: {fit.a:.4g}, b: \"{fit.b:.2f}\", b-lo: \"{fit.b_lo:.2f}\", b-hi: \"{fit.b_hi:.2f}\", "
+            f"r2: \"{fit.r2:.2f}\", n: {fit.n}, spread: \"{fit.spread:.1f}\", covered: {fit.covered}, outlier: \"{fit.outlier}\", ratio: {fit.ratio:.1f})")
 
 
 def main() -> None:
