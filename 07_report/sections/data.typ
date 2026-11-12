@@ -1,0 +1,71 @@
+// Data section. Included from report.typ.
+
+#import "../generated/data_overview.typ": data-overview as dov, data-overview-rows, data-overview-total
+
+All race results were collected from the result PDFs published by Sail Training International (STI), scraped from the sailonboard.com prize archive and STI's own website. In total we collected #dov.n-docs documents, covering #dov.n-events events from #dov.first-year to #dov.last-year. For 2013 only a prize list exists, so that year has no results.
+
+The PDFs were not uniform. Most had a text layer that could be read directly, but some were scanned images, so each page was checked and the scanned ones were sent to OCR (RapidOCR). A parser then extracted one row per vessel per race. Because the OCR output was noisy (for example "Z" read for "2"), rows the parser could not repair were flagged for review instead of being guessed. The flagged rows were then checked by hand against the page: #dov.n-checked were confirmed and #dov.n-corrected corrected, so no race entry is left flagged.
+
+The same vessel was often spelled differently across years, so all spellings were merged into one vessel, automatically where the names matched and by hand otherwise. This gave the #dov.n-vessels vessels used in the annotation step. @tab-vessels gives an overview by class.
+
+#figure(
+  text(size: 8.5pt, table(
+    columns: 5,
+    align: (left, right, right, right, right),
+    stroke: none,
+    table.vline(x: 2, stroke: 0.5pt),
+    table.hline(),
+    table.header([*Class*], [*Vessels*], [*Entries*], [*Text*], [*OCR*]),
+    table.hline(stroke: 0.5pt),
+    ..data-overview-rows,
+    table.hline(stroke: 0.5pt),
+    ..data-overview-total,
+    table.hline(),
+  )),
+  caption: [Vessels in the results by class (the class a vessel raced in most often). Race entries
+    are split by whether they were read from the PDF text layer or by OCR. "?" is no class printed. OCR includes the rows corrected by hand. #dov.n-prize-only vessel that appears only in the 2023 prize list is not counted.],
+) <tab-vessels>
+
+== Participation
+
+ Following the data extraction we compile all results in the following figures. 
+ In @fig-class-competitors we show the total participants for each race distributed by class, and the proportion of vessels which finished in at least one leg of the race.
+
+#import "../generated/class_competitors.typ": competitors
+#import "../generated/vessel_events.typ": vessel-events
+
+We have results for #competitors.n-events events: #competitors.n-main editions of The Tall Ships Races and #competitors.n-other smaller regattas. Before 2020 the main races drew up to #competitors.main-before-max vessels (#competitors.biggest); 2011 shows only 24 because we have the results of just one of its races. Since 2022 the fleets have been smaller, #competitors.main-since-min to #competitors.main-since-max vessels, and the smaller regattas drew #competitors.other-min to #competitors.other-max each. In the main races the classes are fairly balanced (A #competitors.share-main.A%, B #competitors.share-main.B%, C #competitors.share-main.C%, D #competitors.share-main.D% of the vessels), while the smaller regattas lean towards the large ships (A and B together #(competitors.share-other.A + competitors.share-other.B)%). Most vessels complete their race: in the median event #competitors.fin-median% of the fleet finished at least one leg, the lowest share being #competitors.fin-min% in #competitors.fin-min-event, and in #competitors.fin-all events every vessel finished.
+
+The fleet consists of a small core of regular participants and many one-off entrants (@fig-vessel-events). Of the #vessel-events.n vessels, #vessel-events.n-one (#vessel-events.pct-one%) took part in a single event only, while #vessel-events.n-ten-plus took part in ten or more; #vessel-events.top-vessel did so most often, in #vessel-events.top-events events and #vessel-events.top-races races. This is why the annotation concentrates on the vessels with at least five races. 
+
+#figure(
+  image("../generated/class_competitors.svg", width: 100%),
+  caption: [Competing vessels per class at every event. Each vessel is counted once per event, in
+    the class it raced in most often there; "?" is no class printed. The number after a bar is the
+    event's total; the black tick marks the vessels that finished at least one leg, and "% fin." their share of the fleet. The main Tall Ships Races are labelled by year alone.],
+) <fig-class-competitors>
+
+#figure(
+  image("../generated/vessel_events.svg", width: 100%),
+  caption: [Number of events each of the #vessel-events.n vessels took part in. A vessel counts
+    for an event when it entered at least one of its races, whether it finished or not. Logarithmic count axis.],
+) <fig-vessel-events>
+
+== Race Times and the Time Correction Factor <sec-race-times>
+
+#import "../generated/elapsed_distribution.typ": elapsed
+#import "../generated/tcf_method.typ": tcf-method as tm
+#import "../generated/time_limit_by_class.typ": time-limit
+
+@fig-elapsed shows how long the races take. Only #elapsed.n-entries finishes have a real elapsed time: another #elapsed.n-time-limit finishers, about a third, were still at sea when they exceeded the time limit and were scored at the limit, so their elapsed time says nothing about their speed. Of the finishers in classes A and B, #time-limit.limit.A% and #time-limit.limit.B% were scored at the time limit, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D, so the real times over-represent the smaller boats. Class B also retires most often, in #time-limit.retired.B% of its entries. To describe the races rather than the entries, each leg is summarised by the median real elapsed time of its finishers, which gives #elapsed.n-legs legs. A typical leg takes #elapsed.median-days days, and 80% of the legs take between #elapsed.p10-days and #elapsed.p90-days days. Only #elapsed.n-over-7-days legs take longer than a week, among them the two ocean crossings of the 2009 Atlantic Challenge; the longest is #elapsed.longest-leg at #elapsed.longest-days days, on which #elapsed.record-vessel sailed the longest single time in the data, #elapsed.record-days days. Since the length of the leg dominates the elapsed time, ships can only be compared within the same leg, which is what the corrected time and the TCF do.
+
+Before computing the TCF (@sec-tcf), we clean the finishes whose corrected time is not the elapsed time multiplied by the TCF: the #tm.n-limit-flagged scored at the time limit, whose corrected time includes the distance still to sail @sti-rules-2025[rule 20.3]; #tm.n-limit-unflagged unflagged time limits, an elapsed time of a whole number of hours shared by several ships of a leg; and the #tm.n-rescored finishes of the 2010 Garibaldi regatta, where every ship finished on the same day and the corrected times run from 1.2 to 2.4 times the elapsed time, so the race was evidently scored some other way. This leaves #tm.n-clean clean finishes. The TCF itself is printed for only #tm.n-printed finishes, all from the 2025 Tall Ships Races and the 2018 Far East regatta, so nearly all TCFs in this report are computed.
+
+#figure(
+  image("../generated/elapsed_distribution.svg", width: 100%),
+  caption: [Duration of the #elapsed.n-legs race legs: the median real elapsed (uncorrected) time of
+    each leg's finishers, in one-day bins, with a kernel density estimate and the median. Finishers
+    scored at the time limit and rows flagged for review are left out, as are legs with fewer than
+    #elapsed.min-finishers real times. Where part of a fleet hit the time limit, only its faster
+    ships have real times, so that leg's median is on the short side.],
+) <fig-elapsed>

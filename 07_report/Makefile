@@ -5,7 +5,7 @@ FLAGS = --root ..
 
 all: report.pdf
 
-report.pdf: report.typ generated
+report.pdf: report.typ $(wildcard sections/*.typ) generated
 	$(TYPST) compile $(FLAGS) report.typ
 
 # regenerate everything the report pulls from the database
