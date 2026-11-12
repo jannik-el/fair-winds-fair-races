@@ -15,6 +15,7 @@ generated: tables plots
 tables:
 	cd .. && uv run python 07_report/scripts/annotation_table.py
 	cd .. && uv run python 07_report/scripts/annotation_stats.py
+	cd .. && uv run python 07_report/scripts/data_overview.py
 
 # figures (each script also writes its .typ numbers next to the svg)
 plots:

@@ -9,6 +9,8 @@ times, and none of these hold (the cleaning described in the Data section):
   - an unflagged time limit: an elapsed time of a whole number of hours shared by two or more
     ships of the leg;
   - a stopped race: five or more ships within 5 % of each other on elapsed time;
+  - a rescored race: five or more finishes, whose median corrected / elapsed is above 1.5, so its corrected times
+    are not elapsed x TCF at all (Garibaldi 2010: every ship finished on one day, factors 1.2-2.4);
   - flagged for review (OCR rows whose times did not parse cleanly).
 
 A ship sails all races of an event on one rating certificate (rule 2), so its event TCF is the
@@ -44,6 +46,7 @@ OUT = ROOT / "07_report" / "generated"
 TOL = 0.005  # two factors within 0.5 % count as the same (minute rounding moves it < 0.1 %)
 STOPPED_RATIO = 1.05
 STOPPED_MIN = 5
+RESCORED = 1.5  # real TCFs are 0.45-1.3; normal legs have a median factor of at most ~1.1
 PLAUSIBLE = (0.3, 2.0)  # a factor outside this is a parse error, not a rating
 
 INK, INK_2, GRID, AXIS = "#0b0b0b", "#52514e", "#e6e5e1", "#8a8984"
@@ -79,13 +82,18 @@ def load_finishes(con: sqlite3.Connection) -> list[dict]:
         whole = Counter(r["elapsed"] for r in leg if r["elapsed"] and r["elapsed"] % 3600 == 0)
         sailed = [r["elapsed"] for r in leg if r["elapsed"] and not r["limit"]]
         stopped = len(sailed) >= STOPPED_MIN and max(sailed) / min(sailed) < STOPPED_RATIO
+        factors = [r["corrected"] / r["elapsed"] for r in leg
+                   if r["elapsed"] and r["corrected"] and not r["limit"]]
+        rescored = len(factors) >= STOPPED_MIN and float(np.median(factors)) > RESCORED
         for r in leg:
             r["unflagged"] = bool(r["elapsed"] and not r["limit"] and whole[r["elapsed"]] >= 2)
             r["stopped"] = stopped
+            r["rescored"] = rescored
 
     for r in rows:
         r["factor"] = r["corrected"] / r["elapsed"] if r["elapsed"] and r["corrected"] else None
-        r["clean"] = (not (r["limit"] or r["unflagged"] or r["stopped"] or r["review"])
+        r["clean"] = (not (r["limit"] or r["unflagged"] or r["stopped"] or r["rescored"]
+                            or r["review"])
                       and r["factor"] is not None and PLAUSIBLE[0] < r["factor"] < PLAUSIBLE[1])
     return rows
 
@@ -204,6 +212,7 @@ def main() -> None:
         "n-limit-flagged": sum(bool(r["limit"]) for r in rows),
         "n-limit-unflagged": sum(r["unflagged"] for r in rows),
         "n-stopped": sum(r["stopped"] for r in rows),
+        "n-rescored": sum(r["rescored"] for r in rows),
         "n-review": sum(bool(r["review"]) for r in rows),
         "n-printed": sum(bool(r["rating"]) for r in rows),
         "n-events": len(event_tcf),
