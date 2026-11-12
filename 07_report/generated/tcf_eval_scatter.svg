@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="215.415506pt" height="170.024547pt" viewBox="0 0 215.415506 170.024547" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="223.810391pt" height="170.024547pt" viewBox="0 0 223.810391 170.024547" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 170.024547 
-L 215.415506 170.024547 
-L 215.415506 0 
+L 223.810391 170.024547 
+L 223.810391 0 
 L 0 0 
 L 0 170.024547 
 z
@@ -148,7 +148,7 @@ L 208.80699 1.44
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="120.347578" y="166.902906" transform="rotate(-0 120.347578 166.902906)">C, TCF vs elapsed time</text>
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="120.347578" y="166.902906" transform="rotate(-0 120.347578 166.902906)">C, TCF vs elapsed time  (higher = better speed ranking →)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -248,7 +248,7 @@ L 212.417578 4.212
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="6.758906" y="73.512" transform="rotate(-90 6.758906 73.512)">C, TCF vs corrected time</text>
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="6.758906" y="73.512" transform="rotate(-90 6.758906 73.512)">C, TCF vs corrected time  (0.5 = fair)</text>
     </g>
    </g>
    <g id="PathCollection_4">
@@ -859,11 +859,31 @@ z
    <g id="text_15">
     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="208.80699" y="70.070594" transform="rotate(-0 208.80699 70.070594)">fair</text>
    </g>
+   <g id="patch_5">
+    <path d="M 167.238441 42.467004 
+Q 168.116534 47.99935 168.994626 53.531696 
+" style="fill: none; stroke: #52514e; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
    <g id="text_16">
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(137.998161 30.235289)">Tallinn–Turku 2024</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(147.319254 37.436929)">(1184 pairs)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #52514e" x="120.542284" y="8.771062" transform="rotate(-0 120.542284 8.771062)">chance</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 5.5px; font-family: 'New Computer Modern'; fill: #52514e" transform="translate(31.888166 61.542156)">↑ high-TCF ships favoured</text>
+    <text style="font-size: 5.5px; font-family: 'New Computer Modern'; fill: #52514e" transform="translate(31.888166 68.076414)">   (under-correction)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 5.5px; font-family: 'New Computer Modern'; fill: #52514e" transform="translate(31.888166 82.192156)">↓ low-TCF ships favoured</text>
+    <text style="font-size: 5.5px; font-family: 'New Computer Modern'; fill: #52514e" transform="translate(31.888166 88.726414)">   (over-correction)</text>
+   </g>
+   <g id="text_20">
     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="150.222495" y="109.833577" transform="rotate(-0 150.222495 109.833577)">pooled (0.71, 0.31)</text>
    </g>
    <g id="legend_1">
-    <g id="text_17">
+    <g id="text_21">
      <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="31.877578" y="9.599062" transform="rotate(-0 31.877578 9.599062)">comparable pairs</text>
     </g>
     <g id="PathCollection_6">
@@ -884,7 +904,7 @@ z
       <use xlink:href="#md35e06dc62" x="49.474453" y="19.424531" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
      </g>
     </g>
-    <g id="text_18">
+    <g id="text_22">
      <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="57.274453" y="20.999531" transform="rotate(-0 57.274453 20.999531)">100</text>
     </g>
     <g id="PathCollection_7">
@@ -905,7 +925,7 @@ z
       <use xlink:href="#m52137e4005" x="49.474453" y="30.825" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
      </g>
     </g>
-    <g id="text_19">
+    <g id="text_23">
      <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="57.274453" y="32.4" transform="rotate(-0 57.274453 32.4)">1000</text>
     </g>
     <g id="PathCollection_8">
@@ -926,7 +946,7 @@ z
       <use xlink:href="#m614b29976d" x="49.474453" y="42.225469" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
      </g>
     </g>
-    <g id="text_20">
+    <g id="text_24">
      <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="57.274453" y="43.800469" transform="rotate(-0 57.274453 43.800469)">2500</text>
     </g>
    </g>

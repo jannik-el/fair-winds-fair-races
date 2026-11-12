@@ -187,8 +187,12 @@ def conditions(clean):
 
 
 # -------------------------------------------------------------------- figures
-def fig_scatter(pr, cx, cy):
+def fig_scatter(pr, cx, cy, race_names):
     d = pr.dropna(subset=["C_elapsed", "C_corrected"])
+    # label the largest leg on the unfair side above 0.5 (high-TCF ships favoured)
+    top = d[d.C_corrected > 0.5].nlargest(1, "pairs_elapsed").iloc[0]
+    route = race_names[top.race_id].split(" - ", 1)[-1].replace(" to ", "–")
+    ax_label = f"{route} {top.year}\n({top.pairs_elapsed:.0f} pairs)"
     fig, ax = plt.subplots(figsize=(3.3, 2.6))
     ax.axhline(0.5, color=AXIS, lw=0.6, ls="--", zorder=1)
     ax.axvline(0.5, color=AXIS, lw=0.6, ls="--", zorder=1)
@@ -199,13 +203,25 @@ def fig_scatter(pr, cx, cy):
                 textcoords="offset points", ha="right", fontsize=6, color=INK, zorder=4)
     ax.annotate("fair", (1.0, 0.5), xytext=(0, 2), textcoords="offset points", ha="right",
                 va="bottom", fontsize=6, color=INK_2)
+    ax.annotate(ax_label, (top.C_elapsed, top.C_corrected), xytext=(-4, 18),
+                textcoords="offset points", ha="center", va="bottom", fontsize=6, color=INK,
+                arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=1, shrinkB=4))
+    ax.annotate("chance", (0.5, 1.0), xytext=(2, 0), textcoords="offset points", ha="left",
+                va="top", fontsize=6, color=INK_2)
+    # what the regions above and below the fair line mean
+    note = dict(fontsize=5.5, color=INK_2, ha="left", linespacing=1.15)
+    ax.annotate("↑ high-TCF ships favoured\n   (under-correction)", (0.02, 0.5), xytext=(0, 4),
+                textcoords="offset points", va="bottom", **note)
+    ax.annotate("↓ low-TCF ships favoured\n   (over-correction)", (0.02, 0.5), xytext=(0, -4),
+                textcoords="offset points", va="top", **note)
     for n in (100, 1000, 2500):
         ax.scatter([], [], s=4 + n / 40, color=SERIES, alpha=0.55, label=f"{n}")
     ax.legend(title="comparable pairs", title_fontsize=6, loc="upper left", frameon=False,
               fontsize=6, labelspacing=0.9, handletextpad=0.3, borderaxespad=0.2)
     ax.set(xlim=(0, 1.02), ylim=(-0.02, 1.02))
-    ax.set_xlabel("C, TCF vs elapsed time", color=INK_2, fontsize=7)
-    ax.set_ylabel("C, TCF vs corrected time", color=INK_2, fontsize=7)
+    ax.set_xlabel("C, TCF vs elapsed time  (higher = better speed ranking →)", color=INK_2,
+                  fontsize=7)
+    ax.set_ylabel("C, TCF vs corrected time  (0.5 = fair)", color=INK_2, fontsize=7)
     ax.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_scatter.svg")
@@ -371,7 +387,8 @@ def main() -> None:
     plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "seal-team", "font.family": FONT,
                          "font.size": 8, "mathtext.fontset": "cm"})
     OUT.mkdir(parents=True, exist_ok=True)
-    fig_scatter(pr, res["B"]["elapsed"][0], res["B"]["corrected"][0])
+    race_names = legs.drop_duplicates("race_id").set_index("race_id").race_name
+    fig_scatter(pr, res["B"]["elapsed"][0], res["B"]["corrected"][0], race_names)
     fig_robustness(res)
     fig_slopes(per, b_r.coef)
     fig_slope_explainer(clean, b_r.coef)
