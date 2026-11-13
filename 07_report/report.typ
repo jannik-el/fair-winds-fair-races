@@ -45,6 +45,8 @@
 = Data
 #include "sections/data.typ"
 
+#include "sections/leg_distances.typ"
+
 = Annotation
 #include "sections/annotation.typ"
 
@@ -53,7 +55,6 @@
 
 Entity resolution, schema, models.
 #include "sections/tcf_methods.typ"
-
 
 = Results
 #include "sections/results.typ"
