@@ -228,10 +228,12 @@ def fig_scatter(pr, cx, cy, race_names):
 
 
 def fig_robustness(res):
-    # variants shown, with the letter they carry in the figure and caption
+    # variants shown, named in the figure; B is the main specification
     # (D, text-layer rows only, is computed but not shown)
     keys = ["A", "B", "C", "E", "F"]
-    shown = dict(zip(keys, "ABCDE"))
+    names = {"A": "stopped finishes dropped", "B": "main method",
+             "C": "retirements censored", "E": "within-class pairs",
+             "F": "between-class pairs"}
     fig, ax = plt.subplots(figsize=(3.3, 1.7))
     y = np.arange(len(keys))[::-1]
     ax.axvline(0.5, color=AXIS, lw=0.6, ls="--", zorder=1)
@@ -242,9 +244,12 @@ def fig_robustness(res):
         ax.scatter([c], [yi], s=14, color=color, edgecolor="white", linewidth=0.6, zorder=3)
         ax.annotate(f"{c:.2f}", (hi, yi), xytext=(3, 0), textcoords="offset points",
                     va="center", fontsize=6, color=INK)
-    ax.set_yticks(y, [f"{shown[k]}  {res[k]['label']}" for k in keys])
+    ax.set_yticks(y, [names[k] for k in keys])
+    for t, k in zip(ax.get_yticklabels(), keys):
+        if k == "B":
+            t.set_fontweight("bold")
     ax.set_xlim(0.15, 0.6)
-    ax.set_xlabel("pooled C, TCF vs corrected time (fair = 0.5)", color=INK_2, fontsize=7)
+    ax.set_xlabel("pooled C(corrected)  (fair = 0.5)", color=INK_2, fontsize=7)
     ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_robustness.svg")
