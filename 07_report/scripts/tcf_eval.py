@@ -341,7 +341,7 @@ def fig_groups(gs, b_rc):
                 annotation_clip=False)
     ax.annotate("pooled", (b_rc, 8.6), ha="center", va="bottom", fontsize=6, color=INK,
                 annotation_clip=False)
-    ax.set_xlabel("slope $b$ within race and class", color=INK_2, fontsize=7)
+    ax.set_xlabel("slope $b$ within leg and class", color=INK_2, fontsize=7)
     ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_groups.svg")

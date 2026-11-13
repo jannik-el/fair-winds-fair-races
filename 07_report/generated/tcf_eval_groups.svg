@@ -160,8 +160,8 @@ L 219.14375 9.960469
      </g>
     </g>
     <g id="text_8">
-     <!-- slope $b$ within race and class -->
-     <g style="fill: #52514e" transform="translate(77.12875 142.160469)">
+     <!-- slope $b$ within leg and class -->
+     <g style="fill: #52514e" transform="translate(79.43875 142.160469)">
       <text>
        <tspan x="0" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">s</tspan>
        <tspan x="3.646973" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">l</tspan>
@@ -177,20 +177,19 @@ L 219.14375 9.960469
        <tspan x="40.930176" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">i</tspan>
        <tspan x="42.875" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">n</tspan>
        <tspan x="47.311523" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e"> </tspan>
-       <tspan x="49.536621" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">r</tspan>
-       <tspan x="52.414551" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">a</tspan>
-       <tspan x="56.704102" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">c</tspan>
-       <tspan x="60.552734" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">e</tspan>
-       <tspan x="64.859375" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e"> </tspan>
-       <tspan x="67.084473" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">a</tspan>
-       <tspan x="71.374023" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">n</tspan>
-       <tspan x="75.810547" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">d</tspan>
-       <tspan x="80.253906" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e"> </tspan>
-       <tspan x="82.479004" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">c</tspan>
-       <tspan x="86.327637" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">l</tspan>
-       <tspan x="88.272461" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">a</tspan>
-       <tspan x="92.562012" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">s</tspan>
-       <tspan x="96.208984" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">s</tspan>
+       <tspan x="49.536621" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">l</tspan>
+       <tspan x="51.481445" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">e</tspan>
+       <tspan x="55.788086" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">g</tspan>
+       <tspan x="60.231445" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e"> </tspan>
+       <tspan x="62.456543" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">a</tspan>
+       <tspan x="66.746094" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">n</tspan>
+       <tspan x="71.182617" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">d</tspan>
+       <tspan x="75.625977" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e"> </tspan>
+       <tspan x="77.851074" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">c</tspan>
+       <tspan x="81.699707" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">l</tspan>
+       <tspan x="83.644531" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">a</tspan>
+       <tspan x="87.934082" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">s</tspan>
+       <tspan x="91.581055" y="-0.6875" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #52514e">s</tspan>
        <tspan x="20.849609" y="-0.6875" style="font-size: 7px; font-family: 'cmmi10'; fill: #52514e">b</tspan>
       </text>
      </g>

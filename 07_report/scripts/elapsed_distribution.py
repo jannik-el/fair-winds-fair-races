@@ -103,7 +103,7 @@ def main() -> None:
     ax.set_xlim(0, bins[-1])
     ax.set_xticks(range(0, int(bins[-1]) + 1, 2))
     ax.set_xlabel("median elapsed time of the leg (days)", color=INK_2, fontsize=7)
-    ax.set_ylabel("race legs", color=INK_2, fontsize=7)
+    ax.set_ylabel("legs", color=INK_2, fontsize=7)
     ax.yaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     ax.tick_params(colors=INK_2, length=2, labelsize=6.5)
     for side in ("top", "right"):

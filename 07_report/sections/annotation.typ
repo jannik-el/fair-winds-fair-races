@@ -13,7 +13,7 @@ It also included a decision tree style questioning on the rigging type. We defin
 
 #import "../generated/annotation_table.typ": annotation-table, n-annotated, n-selected
 
-For the data annotation, we selected #n-selected vessels from the total pool of #dov.n-vessels vessels, collected during the data scraping step of downloading all the result information. We selected these vessels because they had 5 or more race entries.
+For the data annotation, we selected #n-selected vessels from the total pool of #dov.n-vessels vessels, collected during the data scraping step of downloading all the result information. We selected these vessels because they had 5 or more entries.
 
 At the time of writing, #n-annotated of the #n-selected vessels have an annotation. @tab-annotation shows, per class, how many of them have a value for each characteristic. The app required LOA, rig and an image, so these are complete. The annotators found beam and draught for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are #ann.rig-1 (#ann.rig-1-n), #ann.rig-2 (#ann.rig-2-n) and #ann.rig-3 (#ann.rig-3-n) (@fig-rigs).
 #figure(
