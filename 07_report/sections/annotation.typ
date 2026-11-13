@@ -1,4 +1,5 @@
 // Annotation section. Included from report.typ.
+#import "../generated/annotation_stats.typ": annotation-stats as ann
 #import "../generated/data_overview.typ": data-overview as dov
 
 In order to establish a dataset to perform our analyses, we created a annotation task to collect and annotate data on each vessels characteristics. 
@@ -14,7 +15,7 @@ It also included a decision tree style questioning on the rigging type. The majo
 
 For the data annotation, we selected #n-selected vessels from the total pool of #dov.n-vessels vessels, collected during the data scraping step of downloading all the result information. These vessels were selected specifically, because they had 5 or more race entries/results.
 
-At the time of writing, #n-annotated of the #n-selected vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are ketch (20), Bermuda sloop (16) and barque (11) (@fig-rigs).
+At the time of writing, #n-annotated of the #n-selected vessels have been annotated. @tab-annotation shows, per class, how many of them have a value for each characteristic. LOA, rig and an image were required and are complete. Beam and draught are found for most vessels. Gross tonnage is mostly available for the large class A ships, and almost never for the smaller class C and D yachts. The most common rigs are #ann.rig-1 (#ann.rig-1-n), #ann.rig-2 (#ann.rig-2-n) and #ann.rig-3 (#ann.rig-3-n) (@fig-rigs).
 #figure(
   text(size: 8.5pt, annotation-table),
   caption: [Annotation results by class. "Count" is the number of vessels chosen
@@ -28,7 +29,6 @@ At the time of writing, #n-annotated of the #n-selected vessels have been annota
   caption: [Rig types of the #n-annotated annotated vessels.],
 ) <fig-rigs>
 
-#import "../generated/annotation_stats.typ": annotation-stats as ann
 
 The pool was split evenly between the #ann.n-annotators annotators, so every vessel was annotated by one person only. Class A and B vessels were drawn first, with the same number of them in every annotator's share. This was due to data being much more available in general, for A and B class vessels, than the rest. For each vessel the app pre-filled the values found while scraping, and the annotator had to check every value against a source and enter that source's URL. The #ann.n-values values of the latest annotations come from #ann.n-domains different websites. Wikipedia, in several languages, provides #ann.pct-wikipedia% of them; the rest come from charter sites such as Windseeker, the STI vessel pages, and the vessels' own websites. #ann.n-notes annotations carry a free-text note, mostly about conflicting sources or how a rig was decided. The rig tree was used for #ann.n-tree vessels, and its suggestion was accepted for #ann.n-tree-accepted of them.
 

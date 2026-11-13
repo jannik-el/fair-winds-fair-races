@@ -18,4 +18,10 @@
   n-loa-longer: 51,
   loa-median-increase: 23,
   loa-max-increase: 46,
+  rig-1: "ketch",
+  rig-1-n: 29,
+  rig-2: "Bermuda sloop",
+  rig-2-n: 18,
+  rig-3: "barque",
+  rig-3-n: 14,
 )

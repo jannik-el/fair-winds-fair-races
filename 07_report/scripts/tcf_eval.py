@@ -8,7 +8,8 @@ Main specification: the concordance of TCF vs elapsed and vs corrected time per 
 stopped at a time limit kept as right-censored. Robustness variants, the log-log calibration slope,
 a recalibration counterfactual, and breakdowns by class, era, rig and conditions.
 
-Weather and leg distances come from 11_tcf_eval/_external/ (snapshots of unmerged branches).
+Weather from 10_race_weather/point_weather.csv, leg lengths are the course distances
+(course_nm) in __data_store/__race_courses/leg_geometry.csv (Data section, leg distances).
 
 Writes 07_report/generated/tcf_eval_scatter.svg, tcf_eval_robustness.svg, tcf_eval_slopes.svg,
 tcf_eval_groups.svg, tcf_eval_rig.svg and tcf_eval.typ.
@@ -36,7 +37,8 @@ sys.path.insert(0, str(ROOT / "11_tcf_eval"))
 import tcf_lib as T  # noqa: E402
 
 OUT = ROOT / "07_report" / "generated"
-EXTERNAL = ROOT / "11_tcf_eval" / "_external"
+WEATHER = ROOT / "10_race_weather" / "point_weather.csv"
+GEOMETRY = ROOT / "__data_store" / "__race_courses" / "leg_geometry.csv"
 
 INK, INK_2, GRID, AXIS = "#0b0b0b", "#52514e", "#e6e5e1", "#8a8984"
 FONT = "New Computer Modern"
@@ -171,11 +173,11 @@ def rig_models(clean, con):
 
 
 def conditions(clean):
-    w = pd.read_csv(EXTERNAL / "point_weather.csv")
+    w = pd.read_csv(WEATHER)
     wx = w.groupby("race_id").agg(wind=("wind_kn", "mean"), wave=("wave_hs_m", "mean"))
-    dist = pd.read_csv(EXTERNAL / "leg_distances.csv").set_index("race_id")[["race_nm"]]
+    dist = pd.read_csv(GEOMETRY).set_index("race_id")[["course_nm"]]
     cw = clean.join(wx, on="race_id").join(dist, on="race_id")
-    cw["dist"] = np.log(cw.race_nm)
+    cw["dist"] = np.log(cw.course_nm)
     out = {}
     for cond in ("wind", "wave", "dist"):
         d = cw.dropna(subset=[cond]).copy()

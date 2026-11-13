@@ -70,6 +70,10 @@ def main() -> None:
         "n-loa-longer": sum(r > 1 for r in ratios),
         "loa-median-increase": round(100 * (statistics.median(ratios) - 1)),
         "loa-max-increase": round(100 * (max(ratios) - 1)),
+        # the three most common rigs (fig-rigs), lower case for running text except proper names
+        **{k: v for i, (rig, n) in enumerate(Counter(s["rig"] for s in done).most_common(3), 1)
+           for k, v in ((f"rig-{i}", f'"{rig if rig.startswith("Bermuda") else rig.lower()}"'),
+                        (f"rig-{i}-n", n))},
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "annotation_stats.typ").write_text(
