@@ -19,7 +19,7 @@
   #v(0.2em)
   #text(9pt)[Data in the Wild · Group *seal-team* · Adam Rosenørn, Cosmin Spânu, Jannik Elsäßer, João Pedro Maia, Martin Andreassen]
   #v(0.2em)
-  #text(9pt, style: "italic")[Final report, DD Month 2026]
+  #text(9pt, style: "italic")[Draft 1.0. November 2026]
 
   #v(0.4em)
   #block(width: 85%)[
@@ -46,6 +46,8 @@
 #include "sections/data.typ"
 
 #include "sections/leg_distances.typ"
+
+#include "sections/weather.typ"
 
 = Annotation
 #include "sections/annotation.typ"
