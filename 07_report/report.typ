@@ -58,10 +58,14 @@
 Entity resolution, schema, models.
 #include "sections/tcf_methods.typ"
 
+#include "sections/time_prediction_methods.typ"
+
 = Results
 #include "sections/results.typ"
 
 #include "sections/tcf_results.typ"
+
+#include "sections/time_prediction_results.typ"
 
 
 = Discussion

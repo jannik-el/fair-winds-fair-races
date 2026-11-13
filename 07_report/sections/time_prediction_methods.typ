@@ -1,0 +1,24 @@
+// Time prediction, methods. Included from the Methods section of report.typ.
+#import "tp_common.typ": tp, xref
+
+== Predicting Elapsed Time <sec-time-prediction>
+
+The TCF is STI's estimate of how fast a ship is, so a natural question is how much of that speed we can predict ourselves, from the ship characteristics we collected in the annotation. In order to answer this, we built a model that predicts a ship's elapsed time on a leg, and then compared its predictions with the TCF on exactly the same ships and legs. The TCF is never used as a feature in the model itself, since it is derived from the same race times, and only serves as a benchmark.
+
+We only use the clean finishes defined in #xref(<sec-tcf>, [the Methods]), i.e. the finishes with a real sailed time, and the TCF of each ship and event as defined there. The #tp.n-stopped finishes that were stopped at a time limit or in a shortened race only give a lower bound on the elapsed time. The TCF evaluation keeps these as censored (#xref(<sec-tcf-censoring>, [TCF evaluation])), but a least-squares model cannot, so we leave them out, together with legs with fewer than two clean finishes. Since the stopped ships are mostly from class A and B, the model is fitted on the faster part of each fleet. Restricted to the annotated vessels, this leaves #tp.n-finishes finishes by #tp.n-vessels vessels on #tp.n-legs legs.
+
+As features we use the race class, the length overall (LOA), the displacement and the rig type. LOA and displacement enter as logarithms, and the displacement is known for #tp.n-real-disp of the annotated vessels, so for the rest we fill it in from the power law on LOA (#xref(<fig-scaling-fits>, [Methods])). The rig type is the annotated rig, with one indicator per type and the ketch as reference, where types with fewer than three vessels are pooled. We then fit by least squares
+
+$ log T_(i r) = alpha_r + bold(x)_i^top bold(beta) + epsilon_(i r) , $ <eq-time-prediction>
+
+where $T_(i r)$ is the elapsed time of ship $i$ on leg $r$, $alpha_r$ is a baseline per leg, $bold(x)_i$ are the ship's features and $epsilon_(i r)$ is the error term. The baseline absorbs everything that is the same for all ships on a leg, i.e. its length and its weather, so the features only have to explain how much faster or slower a ship is than the others on the same leg. As a consequence, the model can only predict a ship's time on a leg where the times of other ships are known.
+
+To make sure we score the model on ships it has not seen, we use 5-fold cross-validation grouped by vessel, so a ship's own past results never help to predict it. Since there are only about #tp.n-vessels vessels, a single random split into folds can move the scores noticeably, so we repeat the cross-validation over #tp.n-splits different splits and report the mean with the 2.5% and 97.5% quantiles over the splits. Every model sees the same splits, which allows us to compare two models split by split. We score each model with the concordance $C$ within legs, the same measure we use to evaluate the TCF (#xref(<sec-tcf-eval>, [TCF evaluation])): the share of pairs of ships on the same leg that the model puts in the right order, where 0.5 is a coin flip. Since the baseline is the same for both ships of a pair, $C$ scores the ship features alone. We also report the median relative error of the predicted elapsed time.
+
+In order to compare with the TCF, we rank the same held-out pairs by the TCF instead, where a higher TCF means a faster ship. We further look at whether the size of the correction is right, using the calibration slope of the TCF evaluation: the within-leg slope of log elapsed time on the predictor, which is $-1$ for an exact TCF, and 1 for an exact predicted log time. For both we also compute $C("corrected")$, where the model's prediction is used as the correction, so that 0.5 is fair and values below 0.5 mean over-correction. Finally, we add the ship features to the TCF in @eq-time-prediction. If this improves the ranking of held-out ships, the features carry information about speed that the TCF does not.
+
+The leg baseline means that the model cannot say anything about a leg that has not been sailed yet. With the course distances (#xref(<sec-leg-distances>, [Data section])) and the weather (#xref(<sec-weather>, [Data section])) we can however replace it by leg features,
+
+$ log T_(i r) = a + gamma log d_r + delta w_r + bold(x)_i^top bold(beta) + epsilon_(i r) , $ <eq-time-prediction-legs>
+
+where $d_r$ is the course distance of leg $r$ and $w_r$ is the mean wind in the first 24 hours at the start point, standardised over the legs. If the elapsed time were proportional to the distance, $gamma$ would be 1. This model is scored with cross-validation grouped by leg, so every leg is predicted from a model fitted on the other legs only, and the intervals of $gamma$ and $delta$ come from a bootstrap over legs (#tp.n-boot resamples).
