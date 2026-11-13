@@ -2,6 +2,6 @@
 
 #figure(
   image("../../__assets/annotation-app.png", width: 100%),
-  caption: [The annotation app. Each value is entered with its source URL; the rig is
-    chosen directly or by answering the decision tree (@fig-rig-tree).],
+  caption: [The annotation app. The annotator enters each value with its source URL; they choose the rig
+    directly or by answering the decision tree (@fig-rig-tree).],
 ) <fig-app>

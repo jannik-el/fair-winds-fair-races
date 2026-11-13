@@ -2,11 +2,11 @@
 
 #import "../generated/data_overview.typ": data-overview as dov, data-overview-rows, data-overview-total
 
-All race results were collected from the result PDFs published by Sail Training International (STI), scraped from the sailonboard.com prize archive and STI's own website. In total we collected #dov.n-docs documents, covering #dov.n-events events from #dov.first-year to #dov.last-year. For 2013 only a prize list exists, so that year has no results.
+We collected all race results from the result PDFs that STI publishes, scraping them from the sailonboard.com prize archive and STI's own website. In total we collected #dov.n-docs documents, covering #dov.n-events events from #dov.first-year to #dov.last-year. For 2013 only a prize list exists, so that year has no results.
 
-The PDFs were not uniform. Most had a text layer that could be read directly, but some were scanned images, so each page was checked and the scanned ones were sent to OCR (RapidOCR). A parser then extracted one row per vessel per race. Because the OCR output was noisy (for example "Z" read for "2"), rows the parser could not repair were flagged for review instead of being guessed. The flagged rows were then checked by hand against the page: #dov.n-checked were confirmed and #dov.n-corrected corrected, so no race entry is left flagged.
+The PDFs were not uniform. Most had a text layer that we could read directly, but some were scanned images, so we checked each page and sent the scanned ones to OCR (RapidOCR). A parser then extracted one row per vessel per race. Because the OCR output was noisy (for example "Z" read for "2"), the parser flagged the rows it could not repair for review instead of guessing them. We then checked the flagged rows by hand against the page, confirming #dov.n-checked and correcting #dov.n-corrected, so no race entry is still flagged.
 
-The same vessel was often spelled differently across years, so all spellings were merged into one vessel, automatically where the names matched and by hand otherwise. This gave #dov.n-vessels vessels, the pool for the annotation step. #dov.n-racing-vessels of them have race results, and #dov.n-prize-only appears only in the 2023 prize list. @tab-vessels gives an overview by class.
+The results often spell the same vessel differently across years, so we merged all spellings into one vessel, automatically where the names matched and by hand otherwise. This gave #dov.n-vessels vessels, the pool for the annotation step. #dov.n-racing-vessels of them have race results, and #dov.n-prize-only appears only in the 2023 prize list. @tab-vessels gives an overview by class.
 
 #figure(
   text(size: 8.5pt, table(
@@ -22,8 +22,8 @@ The same vessel was often spelled differently across years, so all spellings wer
     ..data-overview-total,
     table.hline(),
   )),
-  caption: [Vessels in the results by class (the class a vessel raced in most often). Race entries
-    are split by whether they were read from the PDF text layer or by OCR. "?" is no class printed. OCR includes the rows corrected by hand. #dov.n-prize-only vessel that appears only in the 2023 prize list is not counted.],
+  caption: [Vessels in the results by class (the class a vessel raced in most often). We split the race
+    entries by whether we read them from the PDF text layer or by OCR. "?" is no class printed. OCR includes the rows corrected by hand. The table leaves out the #dov.n-prize-only vessel that appears only in the 2023 prize list.],
 ) <tab-vessels>
 
 == Participation
@@ -40,9 +40,9 @@ The fleet consists of a small core of regular participants and many one-off entr
 
 #figure(
   image("../generated/class_competitors.svg", width: 100%),
-  caption: [Competing vessels per class at every event. Each vessel is counted once per event, in
+  caption: [Competing vessels per class at every event. We count each vessel once per event, in
     the class it raced in most often there; "?" is no class printed. The number after a bar is the
-    event's total; the black tick marks the vessels that finished at least one leg, and "% fin." their share of the fleet. The main Tall Ships Races are labelled by year alone.],
+    event's total; the black tick marks the vessels that finished at least one leg, and "% fin." their share of the fleet. We label the main Tall Ships Races by year alone.],
 ) <fig-class-competitors>
 
 #figure(
@@ -57,15 +57,15 @@ The fleet consists of a small core of regular participants and many one-off entr
 #import "../generated/tcf_method.typ": tcf-method as tm
 #import "../generated/time_limit_by_class.typ": time-limit
 
-The database holds #dov.n-races races, but two of them are not separate legs. The 2011 Race 28 is the result of the whole 2011 Race Series, the combined times of three races, which the database stores as a race. The 2023 leg from Lerwick to Arendal is ranked twice, once over the whole course and once as a sprint, from the same sailing. This leaves #(dov.n-races - 2) legs, but not every analysis has the data it needs on every leg, so the number of legs differs between the sections, and we state it each time. @fig-elapsed shows how long the races take. Only #elapsed.n-entries finishes have a real elapsed time: another #elapsed.n-time-limit finishers, about a third, were still at sea when they exceeded the time limit and were scored at the limit, so their elapsed time says nothing about their speed. Of the finishers in classes A and B, #time-limit.limit.A% and #time-limit.limit.B% were scored at the time limit, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D, so the real times over-represent the smaller boats. Class B also retires most often, in #time-limit.retired.B% of its entries. To describe the races rather than the entries, each leg is summarised by the median real elapsed time of its finishers, which gives #elapsed.n-legs legs. A typical leg takes #elapsed.median-days days, and 80% of the legs take between #elapsed.p10-days and #elapsed.p90-days days. Only #elapsed.n-over-7-days legs take longer than a week, among them the two ocean crossings of the 2009 Atlantic Challenge; the longest is #elapsed.longest-leg at #elapsed.longest-days days, on which #elapsed.record-vessel sailed the longest single time in the data, #elapsed.record-days days. Since the length of the leg dominates the elapsed time, ships can only be compared within the same leg, which is what the corrected time and the TCF do.
+The database holds #dov.n-races races, but two of them are not separate legs. The 2011 Race 28 is the result of the whole 2011 Race Series, the combined times of three races, which the database stores as a race. The results rank the 2023 leg from Lerwick to Arendal twice, once over the whole course and once as a sprint, from the same sailing. This leaves #(dov.n-races - 2) legs, but not every analysis has the data it needs on every leg, so the number of legs differs between the sections, and we state it each time. @fig-elapsed shows how long the races take. Only #elapsed.n-entries finishes have a real elapsed time: another #elapsed.n-time-limit finishers, about a third, were still at sea when they reached the time limit, and the results score them at the limit, so their elapsed time says nothing about their speed. Of the finishers in classes A and B, #time-limit.limit.A% and #time-limit.limit.B% finished at the time limit, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D, so the real times over-represent the smaller boats. Class B also retires most often, in #time-limit.retired.B% of its entries. To describe the races rather than the entries, we summarise each leg by the median real elapsed time of its finishers, which gives #elapsed.n-legs legs. A typical leg takes #elapsed.median-days days, and 80% of the legs take between #elapsed.p10-days and #elapsed.p90-days days. Only #elapsed.n-over-7-days legs take longer than a week, among them the two ocean crossings of the 2009 Atlantic Challenge; the longest is #elapsed.longest-leg at #elapsed.longest-days days, on which #elapsed.record-vessel sailed the longest single time in the data, #elapsed.record-days days. Since the length of the leg dominates the elapsed time, we can only compare ships within the same leg, which is what the corrected time and the TCF do.
 
-Before computing the TCF (@sec-tcf), we clean the finishes whose corrected time is not the elapsed time multiplied by the TCF: the #tm.n-limit-flagged scored at the time limit, whose corrected time includes the distance still to sail @sti-rules-2025[rule 20.3]; #tm.n-limit-unflagged unflagged time limits, an elapsed time of a whole number of hours shared by several ships of a leg; and the #tm.n-rescored finishes of the 2010 Garibaldi regatta, where every ship finished on the same day and the corrected times run from 1.2 to 2.4 times the elapsed time, so the race was evidently scored some other way. We further leave out #(tm.n-finished - tm.n-limit-flagged - tm.n-limit-unflagged - tm.n-rescored - tm.n-clean) finishes that miss one of the two times or whose corrected / elapsed lies outside 0.3–2.0, which cannot be a TCF. This leaves #tm.n-clean clean finishes. The TCF itself is printed for only #tm.n-printed finishes (#tm.n-events-printed ships in an event), all from the 2025 Tall Ships Races and the 2018 Far East regatta, so nearly all TCFs in this report are computed.
+Before computing the TCF (@sec-tcf), we clean the finishes whose corrected time is not the elapsed time multiplied by the TCF: the #tm.n-limit-flagged scored at the time limit, whose corrected time includes the distance still to sail @sti-rules-2025[rule 20.3]; #tm.n-limit-unflagged unflagged time limits, an elapsed time of a whole number of hours shared by several ships of a leg; and the #tm.n-rescored finishes of the 2010 Garibaldi regatta, where every ship finished on the same day and the corrected times run from 1.2 to 2.4 times the elapsed time, so STI evidently scored the race some other way. We further leave out #(tm.n-finished - tm.n-limit-flagged - tm.n-limit-unflagged - tm.n-rescored - tm.n-clean) finishes that miss one of the two times or whose corrected / elapsed lies outside 0.3–2.0, which cannot be a TCF. This leaves #tm.n-clean clean finishes. The results print the TCF itself for only #tm.n-printed finishes (#tm.n-events-printed ships in an event), all from the 2025 Tall Ships Races and the 2018 Far East regatta, so we compute nearly all TCFs in this report ourselves.
 
 #figure(
   image("../generated/elapsed_distribution.svg", width: 100%),
   caption: [Duration of the #elapsed.n-legs race legs: the median real elapsed (uncorrected) time of
-    each leg's finishers, in one-day bins, with a kernel density estimate and the median. Finishers
-    scored at the time limit and rows flagged for review are left out, as are legs with fewer than
+    each leg's finishers, in one-day bins, with a kernel density estimate and the median. We leave
+    out the finishers at the time limit, the rows flagged for review and the legs with fewer than
     #elapsed.min-finishers real times. Where part of a fleet hit the time limit, only its faster
     ships have real times, so that leg's median is on the short side.],
 ) <fig-elapsed>

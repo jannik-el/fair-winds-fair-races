@@ -3,8 +3,8 @@
 
  == Missing Ship Characteristics
 
- For many of the ship characteristics, data was not publicly available. Therefore, we sought to establish an estimation method for each characteristic, using other characteristic information, the thinking being many characterstics are based on physical dimensions. In other words, the longer the ship, the more sail area.
- Using the LOA (which we have for all annotated vessels), we use a power-law fit to estimate a vessel's sail area and displacement, regardless of the vessel's rig type or class. The gross tonnage follows the displacement closely, which supports the fits, but it is known for less than half of the annotated vessels (@tab-annotation), so we do not use it to fill in values. We plot the power-law fits in @fig-scaling-fits. 
+ For many of the ship characteristics, no public source gives a value. Therefore, we sought to establish an estimation method for each characteristic from the others, since many characteristics follow from the physical dimensions of the ship. In other words, the longer the ship, the more sail area.
+ Using the LOA (which we have for all annotated vessels), we use a power-law fit to estimate a vessel's sail area and displacement, regardless of the vessel's rig type or class. The gross tonnage follows the displacement closely, which supports the fits, but we know it for less than half of the annotated vessels (@tab-annotation), so we do not use it to fill in values. We plot the power-law fits in @fig-scaling-fits. 
 
 #import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
 
@@ -22,8 +22,8 @@
     #fit-sail-area.spread, #fit-displacement.spread and #fit-gt.spread either side of the fit in
     (a)–(c) and holds #fit-sail-area.covered of #fit-sail-area.n, #fit-displacement.covered of
     #fit-displacement.n and #fit-gt.covered of #fit-gt.n vessels. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
-    for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. The vessel
-    furthest from each fit is named, and in (a) also Europa, the one square-rigged ship above the
+    for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. We name the vessel
+    furthest from each fit, and in (a) also Europa, the one square-rigged ship above the
     band, with about twice the sail area the fit gives for her length. Colours as in @fig-rig-tree.],
 ) <fig-scaling-fits>
 
@@ -33,11 +33,11 @@ Since STI applies the TCF as corrected time $=$ TCF $times$ elapsed time @sti-ru
 
 #figure(
   image("../generated/tcf_method.svg", width: 100%),
-  caption: [Distribution of the TCF, one per ship and event, stacked by whether it is printed in
-    the results or computed from the elapsed and corrected times. The line is a kernel density
+  caption: [Distribution of the TCF, one per ship and event, stacked by whether the results print
+    it or we compute it from the elapsed and corrected times. The line is a kernel density
     estimate of all of them, scaled to ship-events per bin, and the dashed line their mean
-    (#tm.mean). The lowest and highest TCF are named. #tm.n-computed-out computed value outside
-    the axis is drawn in the edge bin.],
+    (#tm.mean). We name the lowest and highest TCF, and draw the #tm.n-computed-out computed value outside
+    the axis in the edge bin.],
 ) <fig-tcf-method>
 
 The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors.
