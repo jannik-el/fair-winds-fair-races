@@ -40,6 +40,8 @@ it produces. A secondary question is predictive: given ship attributes and condi
 
 Sources, collection and parsing.
 
+#include "sections/leg_distances.typ"
+
 // Full-width figure: use scope: "parent" so it spans both columns.
 #figure(
   image("../__assets/ships-racing.jpg", width: 100%, height: 4.5cm, fit: "cover"),
