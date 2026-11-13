@@ -5,7 +5,7 @@
   n-vessels: 492, n-racing-vessels: 491, n-prize-only: 1,
   n-entries: [2,660], n-entries-ocr: 795,
   n-reviewed: 105, n-corrected: 38, n-checked: 67,
-  n-flagged: 0,
+  n-flagged: 0, n-races: 62,
 )
 
 // rows of tab-vessels: class, vessels, entries, text layer, OCR

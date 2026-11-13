@@ -34,6 +34,7 @@ def main() -> None:
     (n_docs,), = q("SELECT COUNT(*) FROM source_document")
     n_events, first_year, last_year = q("SELECT COUNT(*), MIN(year), MAX(year) FROM event")[0]
     (n_vessels,), = q("SELECT COUNT(*) FROM vessel")
+    (n_races,), = q("SELECT COUNT(*) FROM race WHERE kind = 'leg'")
     (n_prize_only,), = q("SELECT COUNT(*) FROM vessel WHERE vessel_id NOT IN (SELECT vessel_id FROM race_entry)")
     corrected, checked, still_flagged = q(
         """SELECT SUM(review_note LIKE 'corrected from the page%'),
@@ -67,7 +68,7 @@ def main() -> None:
         f"  n-vessels: {n_vessels}, n-racing-vessels: {len(vessel_class)}, n-prize-only: {n_prize_only},",
         f"  n-entries: {fmt(len(entries))}, n-entries-ocr: {total['ocr']},",
         f"  n-reviewed: {corrected + checked}, n-corrected: {corrected}, n-checked: {checked},",
-        f"  n-flagged: {still_flagged},",
+        f"  n-flagged: {still_flagged}, n-races: {n_races},",
         ")",
         "",
         "// rows of tab-vessels: class, vessels, entries, text layer, OCR",
