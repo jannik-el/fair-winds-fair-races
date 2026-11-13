@@ -1,6 +1,12 @@
 // no build date in the PDF, so it only changes when the content does
 #set document(date: none)
-#set page(paper: "a4", margin: (x: 1.6cm, y: 1.6cm), columns: 2, numbering: "1")
+#set page(paper: "a4", margin: (x: 1.6cm, y: 1.6cm), columns: 2, numbering: "1",
+  footer: context [
+    #set text(8pt)
+    _Fair Winds, Fair Races? A Data-Driven Review of the Tall Ships Races Rating_
+    #h(1fr)
+    #counter(page).display("1")
+  ])
 #set columns(gutter: 0.6cm)
 #set text(font: "New Computer Modern", size: 9.5pt)
 #set par(justify: true, leading: 0.55em)
@@ -11,13 +17,21 @@
 #set figure(gap: 0.5em)
 #set math.equation(numbering: "(1)")
 
+// numbers for the abstract
+#import "sections/tcf_common.typ": te
+#import "sections/tp_common.typ": tp
+#import "generated/data_overview.typ": data-overview as dov
+#import "generated/annotation_table.typ": n-annotated
+
 // Title block spans both columns: a parent-scoped float sits above the column flow.
 #place(top + center, scope: "parent", float: true)[
-  #text(14pt, weight: "bold")[Does the handicap sail fair?]
+  #text(14pt, weight: "bold")[Fair Winds, Fair Races?]
   #v(-0.4em)
-  #text(11pt)[A fairness review in 20 years of Tall Ships Races results]
+  #text(11pt)[A Data-Driven Review of the Tall Ships Races Rating]
   #v(0.2em)
-  #text(9pt)[Data in the Wild · Group *seal-team* · Adam Rosenørn, Cosmin Spânu, Jannik Elsäßer, João Pedro Maia, Martin Andreassen]
+  #text(9pt)[Adam Rosenørn · Cosmin Spânu · Jannik Elsäßer · João Pedro Maia · Martin Andreassen]
+  #v(-0.2em)
+  #text(9pt)[MSc Data Science · IT University of Copenhagen]
   #v(0.2em)
   #text(9pt, style: "italic")[Draft 1.0. November 2026]
 
@@ -25,19 +39,24 @@
   #block(width: 85%)[
     #set par(justify: true)
     #set align(left)
-    *Abstract.* One paragraph: the question, the data we assembled, the method, and the
-    headline finding.
+    *Abstract.* The Tall Ships Races rank very different ships on corrected time, the elapsed time multiplied by a secret time correction factor (TCF). We test whether this correction is fair. We scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. The TCF orders the ships by speed well (concordance $C = #te.c-elapsed$), but over-corrects: on corrected time the lower-rated ship finishes ahead in two of every three pairs ($C = #te.c-corrected$), as the TCF scale is about twice as wide as the differences in speed. Rescaling the TCF makes the results close to fair ($C = #te.c-recal$). A model that predicts elapsed time from the annotated characteristics ranks the ships nearly as well as the TCF and over-corrects much less, and shows that the TCF does not fully capture the rig.
   ]
   #v(0.4em)
 ]
 
-// Full-width figure: use scope: "parent" so it spans both columns.
 #figure(
-  image("../__assets/ships-racing.jpg", width: 100%, height: 6cm, fit: "cover"),
+  image("generated/cover.jpg", width: 100%, height: 6cm, fit: "cover"),
   placement: top,
   scope: "parent",
-  caption: [Full-width figure spanning both columns.],
+  caption: [The top-sail schooner Wylde Swan and the barque Alexander von Humboldt II racing in the same fleet in the 2026 STI Tallships Race.],
 ) <fig-banner>
+
+// Journal-style note at the bottom of the first column of the first page.
+#place(bottom + left, float: true, clearance: 0.8em)[
+  #line(length: 30%, stroke: 0.4pt)
+  #v(-0.3em)
+  #text(7.5pt)[Report for the course _Data in the Wild_, Group *seal-team*.]
+]
 
 = Introduction
 #include "sections/introduction.typ"
@@ -57,7 +76,6 @@
 = Methods
 #include "sections/methods.typ"
 
-Entity resolution, schema, models.
 #include "sections/tcf_methods.typ"
 
 #include "sections/time_prediction_methods.typ"

@@ -1,31 +1,12 @@
 // Methods section. Included from report.typ.
 #import "../generated/tcf_method.typ": tcf-method as tm
+#import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
 
  == Missing Ship Characteristics
 
  For many of the ship characteristics, no public source gives a value. Therefore, we sought to establish an estimation method for each characteristic from the others, since many characteristics follow from the physical dimensions of the ship. In other words, the longer the ship, the more sail area.
- Using the LOA (which we have for all annotated vessels), we use a power-law fit to estimate a vessel's sail area and displacement, regardless of the vessel's rig type or class. The gross tonnage follows the displacement closely, which supports the fits, but we know it for less than half of the annotated vessels (@tab-annotation), so we do not use it to fill in values. We plot the power-law fits in @fig-scaling-fits. 
+ Using the LOA (which we have for all annotated vessels), we use a power-law fit to estimate a vessel's sail area and displacement, regardless of the vessel's rig type or class. The gross tonnage follows the displacement closely, which supports the fits, but we know it for less than half of the annotated vessels (@tab-annotation), so we do not use it to fill in values. We plot the power-law fits in @fig-scaling-fits. The fits are close: sail area grows with LOA#super[#fit-sail-area.b] (95% CI of the exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$), displacement with LOA#super[#fit-displacement.b] (#fit-displacement.b-lo–#fit-displacement.b-hi, $R^2 = #fit-displacement.r2$), and gross tonnage with displacement#super[#fit-gt.b] ($R^2 = #fit-gt.r2$). The 95% prediction band holds #fit-sail-area.covered of #fit-sail-area.n vessels for sail area and #fit-displacement.covered of #fit-displacement.n for displacement.
 
-#import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
-
-#figure(
-  image("../generated/scaling_fits.svg", width: 100%),
-  placement: top,
-  scope: "parent",
-  caption: [Power-law fits used to estimate missing dimensions, on log–log axes, for the annotated
-    vessels that have both values. (a) Sail area $prop "LOA"^#fit-sail-area.b$ (95% bootstrap CI of the
-    exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$). (b) Displacement
-    $prop "LOA"^#fit-displacement.b$ (#fit-displacement.b-lo–#fit-displacement.b-hi,
-    $R^2 = #fit-displacement.r2$). (c) Gross tonnage $prop "displacement"^#fit-gt.b$
-    (#fit-gt.b-lo–#fit-gt.b-hi, $R^2 = #fit-gt.r2$). The band is the 95% prediction band for a single vessel, from a bootstrap (vessels resampled
-    with replacement, 2,000 refits) that also gives the exponent intervals. It spans a factor of about
-    #fit-sail-area.spread, #fit-displacement.spread and #fit-gt.spread either side of the fit in
-    (a)–(c) and holds #fit-sail-area.covered of #fit-sail-area.n, #fit-displacement.covered of
-    #fit-displacement.n and #fit-gt.covered of #fit-gt.n vessels. The dashed reference slope is what geometrically similar ships would follow: $"LOA"^2$
-    for an area, $"LOA"^3$ for a weight, and a constant GT/displacement ratio. We name the vessel
-    furthest from each fit, and in (a) also Europa, the one square-rigged ship above the
-    band, with about twice the sail area the fit gives for her length. Colours as in @fig-rig-tree.],
-) <fig-scaling-fits>
 
 == Computing TCF and Performance Metrics <sec-tcf>
 
@@ -40,6 +21,14 @@ Since STI applies the TCF as corrected time $=$ TCF $times$ elapsed time @sti-ru
     the axis in the edge bin.],
 ) <fig-tcf-method>
 
+#figure(
+  image("../generated/scaling_fits.svg", width: 100%),
+  placement: top,
+  scope: "parent",
+  caption: [Power-law fits used to fill in missing values, on log–log axes. The band is the 95%
+    prediction band, the dashed line the slope of geometrically similar ships.],
+) <fig-scaling-fits>
+
 The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors.
 
 #figure(
@@ -52,4 +41,3 @@ The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-med
 
 
 
-// Entity resolution, schema, models.

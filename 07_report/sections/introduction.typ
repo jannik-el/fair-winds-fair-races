@@ -1,13 +1,14 @@
 // Introduction section. Included from report.typ.
 
-//TODO Rewrite
-The Tall Ships Races put vessels that have nothing in common (a 100 m square-rigged barque and an 12 m ketch) on the same start line, and decide the winner on _corrected time_: elapsed time rescaled by a handicap rating that Sail Training International assigns per vessel and per class. STI does not publish the rating formula, and the results exist only as one PDF per year. Nobody has, as far as we can tell, assembled them into a dataset. So a basic question about a 70-year-old international event is open: *is the correction neutral?* We want to know whether the handicap systematically favours
-some group of ships (a class, a rig type, a nationality, the host nation's fleet) and, in the other direction, how much of the rating we can reverse-engineer from the outcomes
-it produces. A secondary question is predictive: given ship attributes and conditions on a leg, can we predict the finishing order at all?
+#import "../generated/data_overview.typ": data-overview as dov
+
+The Tall Ships Races put very different ships on the same start line, from 100 m square-rigged barques to 12 m yachts. To make them comparable, Sail Training International (STI) does not rank the ships on the time they sail, but on their _corrected time_, the elapsed time multiplied by a rating, the _time correction factor_ (TCF). STI keeps the formula behind the TCF secret and publishes the results only as PDFs. As far as we know, nobody has collected these results into a dataset, so whether the TCF is fair is an open question.
+
+In this report we collect the results of #dov.n-events events from #dov.first-year to #dov.last-year and annotate the characteristics of the vessels that raced most often. With this data we ask two questions. First, does the TCF correct fairly? We test whether it orders the ships correctly, whether its scale matches the differences in speed, and whether it favours a class or rig type. Second, how well can we predict a ship's elapsed time on a leg from its characteristics, and what do these characteristics add to the TCF?
 
 == Terminology
 
-Sail Training International (STI) organises the Tall Ships Races as yearly events. Throughout this report, a race or _event_ is one edition of the Tall Ships Races or one smaller STI regatta, a _leg_ is one individual race between two ports within an event, and an _entry_ is one ship racing in one leg, the unit of most of our data. The results score each entry as finished, or as retired, did not start or disqualified.
+STI organises the Tall Ships Races as yearly events. Throughout this report, a race or _event_ is one edition of the Tall Ships Races or one smaller STI regatta, a _leg_ is one individual race between two ports within an event, and an _entry_ is one ship racing in one leg, the unit of most of our data. The results score each entry as finished, or as retired, did not start or disqualified.
 
 *Classes.* Every entry races in one of four classes, defined by rig and size @sti-rules-2025[rules B.1–B.4]:
 
@@ -21,7 +22,7 @@ A ship can change class between years, for example when its sail plan changes, s
 *Times and rating.* Each entry has an _elapsed time_, the time the ship actually took from start to finish, and a _corrected time_, which decides the leg:
 $ "corrected time" = "TCF" times "elapsed time" $
 
-The _time correction factor_ (TCF) comes from STI's _rule of rating_. STI describes it as a formula that turns a vessel's measured dimensions and other data into a single factor @sti-rule-of-rating. According to STI, it has refined the formula since the first event and keeps it secret. Every vessel needs a rating certificate stating its TCF before it starts, valid for one calendar year @sti-rules-2025[rule 2]. According to STI, in round terms the slowest ships have a TCF of about 0.5 and the fastest yachts just over 1.0, so a higher TCF means that STI expects the ship to be faster @sti-rule-of-rating. A few ships in our data lie above this range (@fig-tcf-method).
+The TCF comes from STI's _rule of rating_. STI describes it as a formula that turns a vessel's measured dimensions and other data into a single factor @sti-rule-of-rating. According to STI, it has refined the formula since the first event and keeps it secret. Every vessel needs a rating certificate stating its TCF before it starts, valid for one calendar year @sti-rules-2025[rule 2]. According to STI, in round terms the slowest ships have a TCF of about 0.5 and the fastest yachts just over 1.0, so a higher TCF means that STI expects the ship to be faster @sti-rule-of-rating. A few ships in our data lie above this range (@fig-tcf-method).
 
 STI stresses that a rule of rating is not a handicap @sti-rule-of-rating. A handicap system takes a vessel's recorded performance, its "form", into account and involves human judgement; a rule of rating uses only the vessel's dimensions. A ship that keeps winning therefore does not get a worse TCF for it, which is what makes it meaningful to ask whether the rating treats some groups of ships better than others.
 
