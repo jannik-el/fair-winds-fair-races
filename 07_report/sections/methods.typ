@@ -4,7 +4,7 @@
  == Missing Ship Characteristics
 
  For many of the ship characteristics, data was not publicly available. Therefore, we sought to establish an estimation method for each characteristic, using other characteristic information, the thinking being many characterstics are based on physical dimensions. In other words, the longer the ship, the more sail area.
- Using the LOA (which we have for all vessels), we use a power-law fit to estimate a vessels sail area and displacement, nevermind the vessels rig type or class. We also estimate a vessels displacement, using it's gross tonnage which we have for most vessels. We plot the power-law fits in @fig-scaling-fits. 
+ Using the LOA (which we have for all annotated vessels), we use a power-law fit to estimate a vessel's sail area and displacement, regardless of the vessel's rig type or class. The gross tonnage follows the displacement closely, which supports the fits, but it is known for less than half of the annotated vessels (@tab-annotation), so we do not use it to fill in values. We plot the power-law fits in @fig-scaling-fits. 
 
 #import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
 
