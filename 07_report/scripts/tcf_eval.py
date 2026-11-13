@@ -432,6 +432,8 @@ def main() -> None:
         "b-class": f2(b_rc.coef), "b-class-lo": f2(b_rc.ci_low), "b-class-hi": f2(b_rc.ci_high),
         "b-tobit": f2(b_t), "n-tobit": n_t, "n-tobit-censored": n_t_cens,
         "speedup": f'"{100 * (1 - 1.1 ** b_r.coef):.1f}"',
+        # rating a correct slope implies: TCF^(-b); e.g. a ship now rated 0.80 against 1.00
+        "b-neg": f2(-b_r.coef), "tcf80-recal": f2(0.8 ** -b_r.coef),
         "n-legs-slope": int(len(per)), "n-legs-over": int((per.b > -1).sum()),
         "b-median": f2(per.b.median()),
         "b-median-early": f2(early.median()), "b-median-late": f2(late.median()),

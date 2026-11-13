@@ -46,6 +46,8 @@
   n-tobit: 1474,
   n-tobit-censored: 205,
   speedup: "4.4",
+  b-neg: "0.47",
+  tcf80-recal: "0.90",
   n-legs-slope: 42,
   n-legs-over: 40,
   b-median: "−0.45",
