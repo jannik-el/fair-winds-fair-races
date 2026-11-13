@@ -52,6 +52,8 @@
 = Annotation
 #include "sections/annotation.typ"
 
+#include "sections/annotation_quality.typ"
+
 = Methods
 #include "sections/methods.typ"
 

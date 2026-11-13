@@ -29,7 +29,7 @@ Another unique aspect of the STI races is that every race has a _time limit_. A 
 
 *Ship attributes.* The attributes we collected for each vessel (@tab-annotation) are:
 
-/ LOA: length overall, the length of the hull from stem (front of ship including bowsprit) to stern (end of ship). STI's definition excludes the bowsprit @sti-rules-2025[class notes], however we do not.
+/ LOA: length overall, the full length of the ship from the tip of the bowsprit to the stern. STI's rules leave out the bowsprit @sti-rules-2025[class notes], which gives the length of the hull rather than the length overall, so we use the full length throughout.
 / Sail area: the total area of the sails in m².
 / Beam: the greatest width of the hull.
 / Draught: how deep the hull reaches below the waterline.

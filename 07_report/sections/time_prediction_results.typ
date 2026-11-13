@@ -3,6 +3,8 @@
 
 == Time Prediction Results <sec-time-prediction-results>
 
+=== Ship Features
+
 The race class alone already orders the held-out ships better than chance, with $C = #tp.c-class$ (#tp.c-class-lo–#tp.c-class-hi), and adding the LOA raises this to #tp.c-loa (#tp.c-loa-lo–#tp.c-loa-hi). Of the further features, only the displacement gives a consistent gain, to #tp.c-disp, beating class and LOA alone in #tp.c-disp-better% of the splits, while the rig type does so in only #tp.c-rig-better%. Our best model, with class, LOA, displacement and rig type, reaches $C = #tp.c-best$ (#tp.c-best-lo–#tp.c-best-hi). The median error of the predicted elapsed time stays at about #tp.err-best% for every feature set, so the features mainly help with the order of the ships, not with the size of the gaps between them.
 
 #figure(
