@@ -1,0 +1,61 @@
+race_id,year,race_name,start_port,finish_port,start_utc,end_utc,start_point_lat,start_point_lon,finish_point_lat,finish_point_lon,coastal_start,coastal_finish,first_finish_utc
+1,2004,Race 1 - Antwerp to Aalborg,Antwerp,Aalborg,2004-07-25 09:00:00,2004-07-28 17:00:00,51.6917,3.2667,56.95,10.625,False,False,2004-07-27 20:00:00
+2,2004,Race 2 - Stavanger to Cuxhaven,Stavanger,Cuxhaven,2004-08-10 16:00:00,2004-08-14 13:00:00,58.9167,5.1833,54.1333,8.3583,False,False,2004-08-13 04:00:00
+3,2005,Race 1 - Waterford to Cherbourg-Octeville,Waterford,Cherbourg,2005-07-10 11:00:00,2005-07-12 05:00:00,51.9667,-6.9583,49.85,-1.6167,False,False,2005-07-12 04:00:00
+4,2005,Race 2 - NewcastleGateshead to Fredrikstad,Newcastle,Fredrikstad,2005-07-28 15:00:00,2005-08-01 16:00:00,55.1208,-1.1625,58.9375,10.6708,False,False,2005-07-31 08:00:00
+5,2006,Race 1 - Saint-Malo to Lisbon,Saint-Malo,Lisbon,2006-07-10 14:00:00,2006-07-19 17:00:00,48.8208,-2.1375,38.5208,-9.4375,False,False,2006-07-15 19:00:00
+6,2006,Race 2 - La Coruña to Antwerp,A Coruna,Antwerp,2006-08-10 15:00:00,2006-08-15 06:00:00,43.5208,-8.5708,51.5208,3.1958,False,False,2006-08-14 02:00:00
+7,2007,Race 1 - Århus to Kotka,Aarhus,Kotka,2007-07-10 09:00:00,2007-07-15 16:00:00,56.0792,11.0042,60.1958,26.6208,False,False,2007-07-13 04:00:00
+8,2007,Race 2 - Stockholm to Szczecin,Stockholm,Szczecin,2007-07-31 10:00:00,2007-08-03 07:00:00,59.2208,19.1125,54.2042,14.6958,False,False,2007-08-02 08:00:00
+9,2007,Race 1 - Alicante to Barcelona,Alicante,Barcelona,2007-07-07 14:00:00,2007-07-11 11:00:00,38.2333,-0.2583,41.225,2.325,False,False,2007-07-09 18:00:00
+10,2007,Race 2 - Toulon to GENOA,Toulon,Genoa,2007-07-25 11:00:00,2007-07-27 06:00:00,42.9083,5.95,44.2417,8.85,False,False,2007-07-27 05:00:00
+11,2008,Race 1 - Falmouth to Ilhavo,Falmouth,Ilhavo,2008-09-13 16:00:00,2008-09-18 06:00:00,50.0208,-4.8375,40.7375,-8.9875,False,False,2008-09-18 05:00:00
+12,2008,Race 2 - ILHAVO TO FUNCHAL,Ilhavo,Funchal,2008-09-26 12:00:00,2008-09-30 05:00:00,40.6542,-8.9542,32.4875,-16.7208,False,False,2008-09-29 03:00:00
+13,2008,Race 1 - Liverpool to Måløy,Liverpool,Maloy,2008-07-23 14:00:00,2008-07-30 13:00:00,53.5292,-3.4375,61.9792,4.5958,False,False,2008-07-27 03:00:00
+14,2008,Race 2 - Bergen to Den Helder,Bergen,Den Helder,2008-08-12 19:00:00,2008-08-18 13:00:00,60.4,4.6,53.1417,4.4417,False,False,2008-08-16 19:00:00
+15,2009,Race 1 - Vigo to Tenerife,Vigo,Tenerife,2009-05-03 15:00:00,2009-05-09 20:00:00,42.2375,-9.0708,28.3542,-16.0875,False,False,2009-05-08 18:00:00
+16,2009,Race 2 - Tenerife to Bermuda,Tenerife,Bermuda,2009-05-17 15:00:00,2009-06-02 14:00:00,28.3458,-16.1292,32.2958,-64.7792,False,False,2009-06-02 14:00:00
+17,2009,Race 3 - Bermuda to Charleston,Bermuda,Charleston,2009-06-15 16:00:00,2009-06-25 01:00:00,32.4708,-64.8958,32.6375,-79.6958,False,False,2009-06-21 14:00:00
+18,2009,Race 4 - Charleston to Boston,Charleston,Boston,2009-06-29 23:00:00,2009-07-07 01:00:00,32.6375,-79.6792,42.3875,-70.6625,False,False,2009-07-05 00:00:00
+19,2009,Race 5 - Halifax to Belfast,Halifax,Belfast,2009-07-20 20:00:00,2009-08-09 07:00:00,44.5167,-63.2917,54.8417,-5.5417,False,False,2009-08-04 20:00:00
+20,2009,Race 1 - Gdynia to St Petersburg,Gdynia,St Petersburg,2009-07-05 14:00:00,2009-07-10 06:00:00,54.5125,19.0542,60.0792,28.7875,False,False,2009-07-07 19:00:00
+21,2009,Race 2 - Turku to Klaipeda,Turku,Klaipeda,2009-07-27 09:00:00,2009-07-30 14:00:00,59.7667,21.9333,55.7083,20.7667,False,False,2009-07-28 23:00:00
+22,2010,Race,Genoa,Trapani,,,44.225,8.9167,38.1917,12.3917,False,False,
+23,2010,Race 1 - Volos to Varna,Volos,Varna,,,39.3833,23.4833,43.1,28.1583,False,False,
+24,2010,Race 2 - Varna to Istanbul,Varna,Istanbul,,,43.0917,28.175,41.425,29.1417,False,False,
+25,2010,Race 3 - Istanbul to Lavrion,Istanbul,Lavrion,,,40.8083,28.8417,38.1667,24.8,False,False,
+26,2010,Race 1 - Antwerp to Aalborg,Antwerp,Aalborg,2010-07-14 17:00:00,2010-07-19 06:00:00,51.6917,3.2667,56.95,10.625,False,False,2010-07-16 12:00:00
+27,2010,Race 2 - Kristiansand to Hartlepool,Kristiansand,Hartlepool,2010-08-01 15:00:00,2010-08-05 13:00:00,57.9125,7.9792,54.8125,-0.9708,False,False,2010-08-04 07:00:00
+29,2012,Race 1,Saint-Malo,Lisbon,2012-07-10 06:00:00,2012-07-18 20:00:00,48.8208,-2.1375,38.5208,-9.4375,False,False,2012-07-13 21:00:00
+30,2012,Race 2,Lisbon,Cadiz,2012-07-22 18:00:00,2012-07-25 18:00:00,38.5167,-9.425,36.4583,-6.4917,False,False,2012-07-24 04:00:00
+31,2012,Race 3,A Coruna,Dublin,2012-08-14 17:00:00,2012-08-20 00:00:00,43.5292,-8.5958,53.2958,-5.8458,False,False,2012-08-16 19:00:00
+34,2014,Race 1 - Varna to Novorossiysk,Varna,Novorossiysk,2014-05-03 13:00:00,2014-05-08 01:00:00,43.1292,28.1958,44.4958,37.7458,False,False,2014-05-06 13:00:00
+32,2014,Race 1,Harlingen,Fredrikstad,2014-07-07 10:00:00,2014-07-10 13:00:00,53.525,4.9667,58.9167,10.6667,False,False,2014-07-10 04:00:00
+33,2014,Race 2,Bergen,Esbjerg,2014-07-28 10:00:00,2014-08-01 15:00:00,60.4,4.5917,55.3417,8.0833,False,False,2014-07-30 14:00:00
+35,2015,Race 1,Belfast,Alesund,2015-07-06 12:00:00,2015-07-15 00:00:00,55.0042,-5.5792,62.6208,5.7375,False,False,2015-07-10 07:00:00
+36,2015,Race 2,Kristiansand,Aalborg,2015-07-28 16:00:00,2015-07-30 13:00:00,57.95,8.2667,56.95,10.65,False,False,2015-07-30 12:00:00
+37,2016,Race 1,Antwerp,Lisbon,2016-07-13 10:00:00,2016-07-21 05:00:00,51.7417,3.4417,38.5167,-9.4333,False,False,2016-07-19 21:00:00
+38,2016,Race 2,Lisbon,Cadiz,2016-07-25 18:00:00,2016-07-28 05:00:00,38.5167,-9.425,36.4583,-6.4917,False,False,2016-07-27 01:00:00
+39,2016,Race 3,Cadiz,A Coruna,2016-07-31 18:00:00,2016-08-02 16:00:00,36.4583,-6.5,43.5333,-8.5583,False,False,2016-08-01 19:00:00
+40,2017,Race 1,Halmstad,Kotka,2017-07-04 16:00:00,2017-07-10 13:00:00,56.5875,12.4375,60.2708,26.8042,False,False,2017-07-08 16:00:00
+41,2017,Race 2,Turku,Klaipeda,2017-07-24 11:00:00,2017-07-27 07:00:00,59.7667,21.9333,55.7083,20.7667,False,False,2017-07-26 01:00:00
+42,2017,Race 3,Klaipeda,Szczecin,2017-08-01 14:00:00,2017-08-03 10:00:00,55.2875,20.6042,54.2208,14.1542,False,False,2017-08-03 09:00:00
+45,2018,Race,Yeosu,Vladivostok,,,34.5375,127.9958,42.8208,132.0125,False,False,
+47,2018,Race 1 - Sunderland to Esbjerg,Sunderland,Esbjerg,2018-07-14 18:00:00,2018-07-17 15:00:00,54.9083,-1.0667,55.35,8.1,False,False,2018-07-16 22:00:00
+48,2018,Race 2 - Stavanger to Harlingen,Stavanger,Harlingen,2018-07-30 16:00:00,2018-08-01 06:00:00,58.925,5.2,53.4917,4.925,False,False,2018-08-01 06:00:00
+43,2018,Race 1,Liverpool,Dublin,2018-05-28 18:00:00,2018-05-30 21:00:00,53.5333,-3.4,53.35,-5.7833,False,False,2018-05-30 05:00:00
+44,2018,Race 2,Dublin,Bordeaux,2018-06-06 12:00:00,2018-06-12 21:00:00,53.2875,-5.8542,45.5708,-1.3875,False,False,2018-06-11 14:00:00
+49,2019,Race 1,Aalborg,Bergen,2019-07-07 10:00:00,2019-07-10 08:00:00,56.95,10.6583,60.4,4.5917,False,False,2019-07-09 15:00:00
+50,2019,Race 2,Fredrikstad,Aarhus,2019-07-25 04:00:00,2019-07-30 08:00:00,58.9083,10.65,56.1333,11.125,False,False,2019-07-29 08:00:00
+52,2022,Race 1 - Esbjerg to Harlingen,Esbjerg,Harlingen,,,55.35,8.1167,53.5583,5.0833,False,False,
+53,2022,Race 2 - Antwerp to Aalborg,Antwerp,Aalborg,2022-07-28 08:00:00,2022-08-01 12:00:00,51.6917,3.2667,56.95,10.625,False,False,2022-07-31 22:00:00
+67,2023,Race 1,Den Helder,Hartlepool,,,52.975,4.425,54.8083,-0.9583,False,False,
+54,2023,Race 2 - Hartlepool to Fredrikstad,Hartlepool,Fredrikstad,2023-07-09 15:00:00,2023-07-14 02:00:00,54.8125,-0.9708,58.9292,10.6792,False,False,2023-07-11 21:00:00
+55,2023,Race 3 - Lerwick to Arendal (Endurance),Lerwick,Arendal,2023-07-30 08:00:00,2023-08-01 02:00:00,59.9708,-0.8792,58.2708,8.9708,False,False,2023-08-01 02:00:00
+59,2024,Race 1 - Klaipeda to Helsinki,Klaipeda,Helsinki,2024-06-30 13:00:00,2024-07-03 14:00:00,55.7083,20.7667,59.9833,24.95,False,False,2024-07-01 19:00:00
+60,2024,Race 2 - Tallinn to Turku,Tallinn,Turku,2024-07-14 14:00:00,2024-07-17 10:00:00,59.6167,24.1417,60.2667,22.0917,False,True,2024-07-15 23:00:00
+61,2024,Race 3 - Mariehamn to Szczecin,Mariehamn,Szczecin,2024-07-28 03:00:00,2024-08-01 09:00:00,59.9375,19.8208,54.2208,14.1208,False,False,2024-07-29 23:00:00
+62,2025,Race 1 - Le Havre to Dunkirk,Le Havre,Dunkirk,2025-07-07 12:00:00,2025-07-08 20:00:00,49.6083,-0.1667,51.2167,2.2083,False,False,2025-07-08 02:00:00
+63,2025,Race 2 - Dunkirk to Aberdeen,Dunkirk,Aberdeen,2025-07-14 11:00:00,2025-07-18 22:00:00,51.225,2.35,57.025,-1.8167,False,False,2025-07-16 09:00:00
+64,2025,Race 3,Aberdeen,Kristiansand,2025-07-22 18:00:00,2025-07-25 00:00:00,57.1458,-1.7708,57.9125,7.9958,False,False,2025-07-23 22:00:00
+65,2025,Race 4,Kristiansand,Esbjerg,,,57.9417,8.2083,55.35,8.1,False,False,
