@@ -147,7 +147,7 @@ What the checks showed:
 - The document courses from STI drafts agree with STI's distances within 4%: race 5 (793 against 793), 6 (602 against 590), 9 (320 against 324), 10 (215 against 218), 16 (2605 against 2600), 19 (2341 against 2350).
 - A fixed distance from the coast is not a usable rule for all years. On the verified legs the start mark is 10 to 69 nm from the port (middle half), and the finish mark 20 to 65 nm.
 - The same port in two different years has marks a median of 6 nm apart (13 port pairs). The exceptions are ports at the end of a long river or channel (Antwerp start 244 nm, Dublin finish 98 nm). This is the base of the `analog` marks.
-- Race 11, with an estimated finish, gives 611 nm. STI wrote "some 600" and a crew blog "approx 650". Race 20, from STI reports and a crew account, also agrees (426 against 420).
+- Race 11, with an estimated finish, gives 616 nm. STI wrote "some 600" and a crew blog "approx 650". Race 20, from STI reports and a crew account, also agrees (426 against 420).
 - Crew accounts are a good source for old races. The account of the yacht Orion gave the start line, both waypoints and the course option of race 20.
 - The routing model of PR #17 is not a replacement for missing marks. On 35 YB legs its error was 18% (median), and between 0.22 and 1.92 times the real course.
 
