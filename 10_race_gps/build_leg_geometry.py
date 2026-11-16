@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 DS = "__data_store"
 OUT = f"{DS}/__race_courses/leg_geometry.csv"
 DB_KINDS = ("db_leg", "db_series_part")
-QUALITY = ["yb_setup", "high", "high_draft", "medium", "low", "port"]  # best to worst
+QUALITY = ["yb_setup", "high", "high_draft", "medium", "analog", "rule", "low", "port"]  # best to worst
 
 
 def nm(a, b):
