@@ -111,6 +111,15 @@ Then for each ship: a 2-byte ship ID, a 2-byte point count, and the points.
 A point is either full (time offset, lat, lon as 32-bit integers) or a delta from the previous point (16-bit values).
 Lat and lon are stored in units of 1/100,000 degree.
 
+## How to read the Wayback Machine when it blocks scripts
+
+The Wayback Machine answered scripts (curl, Python) with HTTP 429 for hours. A real browser still worked for a while (here: `chrome-devtools-axi open <url>` and `eval "document.body.innerText"`). Useful archived STI addresses:
+
+- `sailtraininginternational.org/page.asp?partid=25` is the "Latest News" page. A copy from a race day shows that day's race report (example: 28 July 2005, the race 4 start).
+- `sailtraininginternational.org/page.asp?partid=35` is the news archive. News items have sequential `partid` numbers.
+- `tallshipsraces.com/Mapping/MapForm.aspx?RSID=<n>` is the old fleet map (2008 to early 2010). Each ship area holds one position report (`Lat: 44.32N` means 44°32'N). Only one report time is archived for each `RSID`.
+- `tallship.typepad.com/my_weblog/2008/07/` and `/08/` are a magazine blog that copied STI's 2008 race updates.
+
 ## How the YB race IDs were found
 
 - The STI tracking page and the Wayback Machine list of archived `yb.tl` links gave most IDs.
@@ -148,6 +157,7 @@ What the checks showed:
 - A fixed distance from the coast is not a usable rule for all years. On the verified legs the start mark is 10 to 69 nm from the port (middle half), and the finish mark 20 to 65 nm.
 - The same port in two different years has marks a median of 6 nm apart (13 port pairs). The exceptions are ports at the end of a long river or channel (Antwerp start 244 nm, Dublin finish 98 nm). This is the base of the `analog` marks.
 - Race 11, with an estimated finish, gives 616 nm. STI wrote "some 600" and a crew blog "approx 650". Race 20, from STI reports and a crew account, also agrees (426 against 420).
+- A found waypoint can change a distance a lot. Race 14 (2008 Bergen → Den Helder) went by a waypoint "ten miles off Aberdeen", so its course is 622 nm and not the 467 nm of a direct line. Legs whose waypoints are not known (race 21, and the later waypoints of race 14) can be too short.
 - Crew accounts are a good source for old races. The account of the yacht Orion gave the start line, both waypoints and the course option of race 20.
 - The routing model of PR #17 is not a replacement for missing marks. On 35 YB legs its error was 18% (median), and between 0.22 and 1.92 times the real course.
 
@@ -165,16 +175,16 @@ Course distance:
 | Status | Legs | race_id |
 |---|---|---|
 | Verified with GPS (`course_verified = 1`) | 36 rows, 35 legs | all `gps_tracks` legs except 28 |
-| Complete course from documents | 21 | 1 to 3, 5 to 10, 12, 15 to 20, 22 to 25, and 28 (Race 1) |
-| Course with one estimated mark (`analog` or `rule`) | 5 | 4 (start), 11 (finish), 13 (finish), 14 (finish), 21 (finish) |
+| Complete course from documents | 23 | 1 to 10, 12, 13, 15 to 20, 22 to 25, and 28 (Race 1) |
+| Course with one estimated mark (`analog` or `rule`) | 3 | 11 (finish), 14 (finish), 21 (finish) |
 
 Quality of the document marks (column `confidence` in `document_marks.csv`):
 
 - `high`: coordinates quoted from an STI document, a notice to mariners or news text.
 - `high_draft`: quoted from a draft course (2006, 2007 Mediterranean, 2009 Atlantic, 2010). The final course can be different.
 - `medium`: estimated from a description, for example "15 miles off Ostend", or the position of a named lighthouse.
-- `analog`: no source for this race. The mark is copied from a verified YB race at the same port in a different year (races 4 and 21).
-- `rule`: no source for this race. The mark follows the STI pattern in the 2006 to 2010 draft courses: start "in area 5 miles off" the port entrance, finish line 3 to 10 miles from a lighthouse near the port (races 11, 13, 14).
+- `analog`: no source for this race. The mark is copied from a verified YB race at the same port in a different year (race 21).
+- `rule`: no source for this race. The mark follows the STI pattern in the 2006 to 2010 draft courses: start "in area 5 miles off" the port entrance, finish line 3 to 10 miles from a lighthouse near the port (races 11 and 14).
 - `low`: a guess. No source gives the position.
 - `none`: the mark is mentioned, but no position is known.
 
