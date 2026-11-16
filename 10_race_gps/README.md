@@ -147,7 +147,8 @@ What the checks showed:
 - The document courses from STI drafts agree with STI's distances within 4%: race 5 (793 against 793), 6 (602 against 590), 9 (320 against 324), 10 (215 against 218), 16 (2605 against 2600), 19 (2341 against 2350).
 - A fixed distance from the coast is not a usable rule for all years. On the verified legs the start mark is 10 to 69 nm from the port (middle half), and the finish mark 20 to 65 nm.
 - The same port in two different years has marks a median of 6 nm apart (13 port pairs). The exceptions are ports at the end of a long river or channel (Antwerp start 244 nm, Dublin finish 98 nm). This is the base of the `analog` marks.
-- Two courses with an estimated mark agree with STI's distance: race 11 (592 against 600) and race 20 (403 against 420).
+- Race 11, with an estimated finish, agrees with STI's distance (592 against 600). Race 20, from STI reports and a crew account, also agrees (426 against 420).
+- Crew accounts are a good source for old races. The account of the yacht Orion gave the start line, both waypoints and the course option of race 20.
 - The routing model of PR #17 is not a replacement for missing marks. On 35 YB legs its error was 18% (median), and between 0.22 and 1.92 times the real course.
 
 ## Coverage
@@ -164,16 +165,16 @@ Course distance:
 | Status | Legs | race_id |
 |---|---|---|
 | Verified with GPS (`course_verified = 1`) | 36 rows, 35 legs | all `gps_tracks` legs except 28 |
-| Complete course from documents | 20 | 1 to 3, 5 to 10, 12, 15 to 19, 22 to 25, and 28 (Race 1) |
-| Course with one or two estimated marks (`analog` or `rule`) | 6 | 4 (start), 11 (finish), 13 (finish), 14 (start and finish), 20 (start), 21 (finish) |
+| Complete course from documents | 21 | 1 to 3, 5 to 10, 12, 15 to 20, 22 to 25, and 28 (Race 1) |
+| Course with one estimated mark (`analog` or `rule`) | 5 | 4 (start), 11 (finish), 13 (finish), 14 (finish), 21 (finish) |
 
 Quality of the document marks (column `confidence` in `document_marks.csv`):
 
 - `high`: coordinates quoted from an STI document, a notice to mariners or news text.
 - `high_draft`: quoted from a draft course (2006, 2007 Mediterranean, 2009 Atlantic, 2010). The final course can be different.
 - `medium`: estimated from a description, for example "15 miles off Ostend", or the position of a named lighthouse.
-- `analog`: no source for this race. The mark is copied from a verified YB race at the same port in a different year (races 4, 14, 21).
-- `rule`: no source for this race. The mark follows the STI pattern in the 2006 to 2010 draft courses: start "in area 5 miles off" the port entrance, finish line 3 to 10 miles from a lighthouse near the port (races 11, 13, 14, 20).
+- `analog`: no source for this race. The mark is copied from a verified YB race at the same port in a different year (races 4 and 21).
+- `rule`: no source for this race. The mark follows the STI pattern in the 2006 to 2010 draft courses: start "in area 5 miles off" the port entrance, finish line 3 to 10 miles from a lighthouse near the port (races 11, 13, 14).
 - `low`: a guess. No source gives the position.
 - `none`: the mark is mentioned, but no position is known.
 
