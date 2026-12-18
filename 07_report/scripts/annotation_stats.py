@@ -76,6 +76,9 @@ def main() -> None:
         "n-tree": len(tree),
         "n-tree-accepted": sum(s.get("rig_tree_suggestion") == s["rig"] for s in tree),
         "n-loa-prefilled": len(loa_pairs),
+        # where the pre-filled lengths came from: STI's hull length or Wikipedia's length overall
+        "n-loa-sti": sum(scraped.get(s["vessel_id"], {}).get("loa_m_source") == "sti_hull_length" for s in done),
+        "n-loa-wiki": sum(scraped.get(s["vessel_id"], {}).get("loa_m_source") == "wikipedia" for s in done),
         "n-loa-changed": len(ratios),
         "n-loa-longer": sum(r > 1 for r in ratios),
         "loa-median-increase": round(100 * (statistics.median(ratios) - 1)),

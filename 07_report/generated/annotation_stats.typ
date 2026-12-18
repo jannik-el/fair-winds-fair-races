@@ -29,6 +29,8 @@
   n-tree: 41,
   n-tree-accepted: 36,
   n-loa-prefilled: 94,
+  n-loa-sti: 57,
+  n-loa-wiki: 33,
   n-loa-changed: 53,
   n-loa-longer: 51,
   loa-median-increase: 23,

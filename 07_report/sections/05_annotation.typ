@@ -61,7 +61,7 @@ The #ann.n-values values of the latest annotations come from #ann.n-domains diff
 
 Of the #ann.n-saves saves, #ann.n-skips were skips, and the annotators skipped #ann.n-skipped-vessels vessels without ever completing them, mostly class C and D yachts for which they could verify no sail area or LOA. The annotators revised #ann.n-revised vessels by saving them again.
 
-=== Changes to the Scraped Data
+=== Changes to the Scraped Data <sec-annotation-changes>
 
 The annotation changed the scraped data considerably. Of the #ann.n-loa-prefilled vessels with a pre-filled length, #ann.n-loa-changed got a different LOA, #ann.n-loa-longer of them a longer one. The median change was an increase of #ann.loa-median-increase%, and the largest #ann.loa-max-increase%. The pre-filled length was mostly STI's "hull length", which leaves out the bowsprit and, for some vessels, may be closer to the waterline length. The annotators' rule of taking the larger length gives the full length of the vessel, including the bowsprit, which is the LOA we use throughout.
 
@@ -81,8 +81,18 @@ The fits also show how far apart the ships lie. Across the annotated fleet, sail
 
 === Annotation Quality <sec-annotation-quality>
 
-*TODO (plan).* How we ensured and checked the quality of the annotations. One person annotated each vessel, so there is no inter-annotator agreement. To cover:
-- the source URL required for every value, and the revisions;
-- conflicting sources and how the annotators resolved them;
-- possibly a second annotation of a sample of vessels to measure agreement;
-- the data points we changed after the annotation, in three correction pull requests: \#8 removed a placeholder sail area for Moosk (999 m², source "not.available"), \#16 dropped Maybe's unsourced 680 m² sail area after checking the source.
+One person annotated each vessel, so we cannot measure agreement between annotators. Instead, every annotation went through a review before it reached the dataset, and we corrected the values that did not hold up.
+
+*Review of every annotation.* Each annotator committed their annotations on their own branch and opened a pull request, and one of us (J. Elsäßer) reviewed every pull request before merging it. The review used a notebook that reads the raw annotation files and lists, for each vessel: the skipped vessels with the annotator's reason; every field that changed between saved versions; values without a source URL, and the websites the values come from; values far from the scraped ones; physical plausibility checks, such as a beam wider than half the LOA, a draught deeper than the beam, or a sail area far from what the length predicts, which catch unit mix-ups such as feet for metres or square feet for m²; rig types that contradict STI's class rules; and a contact sheet of the photos, to check that each shows the right ship.
+
+*Corrections.* The review led to the following changes:
+
+- *Placeholder values.* Where they found no value, some annotators entered a placeholder such as 999 or 999,999, with a dummy source URL, instead of leaving the field empty. We set all 25 of these values, on 17 vessels, to missing, so that they do not enter the analysis as measurements. We edited them in place, so the placeholders do not remain in the annotation history.
+- *Unsourced values.* One annotation gave the gaff ketch Maybe a sail area of 680 m², and its own note doubted it. The figure goes back to a single specification copied by two websites, and it would give Maybe about twice the sail area for its displacement of comparable classic gaff ketches in our data. We removed it by appending a new annotation, so the original value stays on record.
+- *Unresolved rigs.* Two vessels were saved with the rig "unsure". We assigned their rigs from their photos and sources (Aglaia a ketch, Williwaw a yawl).
+- *Wrong photo.* One vessel named Discovery had a photo of a different ship of the same name, a polar research vessel instead of a class C yacht; the annotator replaced it.
+- *Skipped vessels.* We re-researched the vessels that one annotator had skipped and annotated five of them from sources found in a second search: a national-language Wikipedia, the designer's specification sheet, the owner's website and the builder's specifications.
+
+Merging the branches also needed care. Branches changed the same annotation files in parallel, so after each merge we checked that every annotator's file was complete and rebuilt the database from the annotation files, so that it always holds the latest annotation of each vessel.
+
+*Our LOA and STI's.* STI's racing rules define the LOA as the length from the stem to the stern post, without the bowsprit or any other extension at the bow or stern @sti-rules-2025[class notes]. This is the length of the hull, and STI's vessel pages list it as "length of hull". Most other sources, including Wikipedia, give the length overall including the bowsprit, which on a traditional ship can add several metres. The values pre-filled from scraping mixed the two: #ann.n-loa-sti of them came from STI's hull length and #ann.n-loa-wiki from Wikipedia. We asked the annotators to take the larger length, i.e. the full length including the bowsprit, so our LOA is consistently the length overall and is often longer than STI's (@sec-annotation-changes). This matters when reading our LOA against STI's class limits of 24 m and 40 m, which refer to the hull length.
