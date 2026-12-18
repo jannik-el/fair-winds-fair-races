@@ -47,12 +47,7 @@ The slope differs between classes (@fig-tcf-eval-groups). Both Class C and D, th
     95% intervals clustered by event. Dashed: exact correction; solid: all classes and years.],
 ) <fig-tcf-eval-groups>
 
-The slope does not rest on a few outlying finishes (@fig-tcf-eval-slope-robust). Fitted by least absolute deviations it is #tx.b-lad (#tx.b-lad-lo to #tx.b-lad-hi). Trimming the #tx.n-trim outlying finishes (#tx.pct-trim% of #tx.n-rob) gives #tx.b-trim, dropping the #tx.n-wide legs with the widest spread #tx.b-spread, and the median of the per-leg slopes is #tx.b-median (#tx.b-median-lo to #tx.b-median-hi). Every variant lies close to the least-squares #te.b and far from $-1$.
-
-#figure(
-  image("../generated/tcf_eval_slope_robust.svg", width: 100%),
-  caption: [Calibration slope under the robust variants of @sec-tcf-further, with 95% intervals (event bootstrap for the median-based fits, clustered by event otherwise; none for the censored fit). Dashed: exact correction.],
-) <fig-tcf-eval-slope-robust>
+The slope does not rest on a few outlying finishes (@fig-tcf-eval-slope-robust in the appendix). Fitted by least absolute deviations it is #tx.b-lad (#tx.b-lad-lo to #tx.b-lad-hi). Trimming the #tx.n-trim outlying finishes (#tx.pct-trim% of #tx.n-rob) gives #tx.b-trim, dropping the #tx.n-wide legs with the widest spread #tx.b-spread, and the median of the per-leg slopes is #tx.b-median (#tx.b-median-lo to #tx.b-median-hi). Every variant lies close to the least-squares #te.b and far from $-1$.
 
 === Advantaged and Disadvantaged Vessels
 
@@ -81,7 +76,7 @@ Ships differ in how they fare on corrected time, by more than chance explains. O
 
 === Prize Share
 
-The over-correction also shows in who wins (@fig-tcf-eval-prizes). Over the #tx.n-prize-legs legs, class D ships won #tx.wins-D leg in the whole fleet, against #tx.wins-exp-D expected from their share of the entries, and took #tx.pod-D times their share of the podiums (p #tx.pod-D-p). Class C won less than its share as well (#tx.win-C times, p #tx.win-C-p), while classes A and B won more, class B #tx.wins-B legs against #tx.wins-exp-B expected (p #tx.win-B-p). By rig, square-riggers took #tx.rig-pod-square times their share of the podiums in the fleet, and Bermudan rigs #tx.rig-pod-bermuda. Within a class, where STI awards the prizes, the rig families are close to their share, except the square-riggers, which all race in class A and take #tx.crig-pod-square times their share of its podiums (p #tx.crig-pod-square-p). On the clean finishes, the rescaled TCF raises the podium share of class D from #tx.clean-pod-D-official to #tx.clean-pod-D-recal times its share of the entries and lowers that of class B from #tx.clean-pod-B-official to #tx.clean-pod-B-recal, while class A stays at #tx.clean-pod-A-recal, which is the square-rig advantage the rescaling does not remove.
+The over-correction also shows in who wins (@fig-tcf-eval-prizes). Over the #tx.n-prize-legs legs, class D ships won #tx.wins-D leg in the whole fleet, against #tx.wins-exp-D expected from their share of the entries, and took #tx.pod-D times their share of the podiums (p #tx.pod-D-p). Class C won less than its share as well (#tx.win-C times, p #tx.win-C-p), while class B won more, #tx.wins-B legs against #tx.wins-exp-B expected (p #tx.win-B-p). Class A's #tx.wins-A wins against #tx.wins-exp-A expected (p #tx.win-A-p) lie within chance. By rig, square-riggers took #tx.rig-pod-square times their share of the podiums in the fleet, and Bermudan rigs #tx.rig-pod-bermuda. Within a class, where STI awards the prizes, the rig families are close to their share, except the square-riggers, which all race in class A and take #tx.crig-pod-square times their share of its podiums (p #tx.crig-pod-square-p). On the clean finishes, the rescaled TCF raises the podium share of class D from #tx.clean-pod-D-official to #tx.clean-pod-D-recal times its share of the entries and lowers that of class B from #tx.clean-pod-B-official to #tx.clean-pod-B-recal, while class A falls only from #tx.clean-pod-A-official to #tx.clean-pod-A-recal, which is the square-rig advantage the rescaling does not remove.
 
 #figure(
   image("../generated/tcf_eval_prizes.svg", width: 100%),

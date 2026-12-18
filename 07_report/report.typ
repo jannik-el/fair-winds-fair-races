@@ -18,7 +18,7 @@
 #set math.equation(numbering: "(1)")
 
 // numbers for the abstract
-#import "sections/tcf_common.typ": te
+#import "sections/tcf_common.typ": te, tx
 #import "sections/tp_common.typ": tp
 #import "generated/data_overview.typ": data-overview as dov
 #import "generated/annotation_stats.typ": annotation-stats as ann
@@ -40,7 +40,7 @@
   #block(width: 85%)[
     #set par(justify: true)
     #set align(left)
-    *Abstract.* The Tall Ships Races put ships from #ann.loa-min m yachts to #ann.loa-max m square-riggers in one fleet and rank them on corrected time, the elapsed time multiplied by a secret time correction factor (TCF) that should level the playing field between them. We evaluate whether it does. We scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. The TCF orders the ships by speed well (concordance $C = #te.c-elapsed$), but over-corrects: on corrected time the lower-rated ship finishes ahead in two of every three pairs ($C = #te.c-corrected$), as the TCF scale is about twice as wide as the differences in speed. Rescaling the TCF makes the results close to fair ($C = #te.c-recal$). A model that predicts elapsed time from the annotated characteristics ranks the ships nearly as well as the TCF and over-corrects much less, and shows that the TCF does not fully capture the rig, so we conclude the field is not yet level.
+    *Abstract.* The Tall Ships Races put ships from #ann.loa-min m yachts to #ann.loa-max m square-riggers in one fleet and rank them on corrected time, the elapsed time multiplied by a secret time correction factor (TCF) that should level the playing field between them. We evaluate whether it does. We scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. The TCF orders the ships by speed well (concordance $C = #te.c-elapsed$), but over-corrects: on corrected time the lower-rated ship finishes ahead in two of every three pairs ($C = #te.c-corrected$), as the TCF scale is about twice as wide as the differences in speed. This shows in who wins: over #tx.n-prize-legs legs, the class D yachts won #tx.wins-D leg against #tx.wins-exp-D expected from their share of the entries. The over-correction holds under robust fits. Rescaling the TCF makes the results close to fair ($C = #te.c-recal$). A model that predicts elapsed time from the annotated characteristics ranks the ships nearly as well as the TCF and over-corrects much less, and shows that the TCF does not fully capture the rig, so we conclude the field is not yet level.
   ]
   #v(0.4em)
 ]

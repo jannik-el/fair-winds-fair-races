@@ -8,7 +8,7 @@ Our work has five stages (@fig-pipeline). The first three build the dataset, the
 + *Collect and clean the results* (@sec-collection). We scrape the result PDFs of #dov.n-events events from #dov.first-year to #dov.last-year and extract one row per ship and leg, reading scanned pages with OCR and checking doubtful rows by hand. We merge the vessel spellings into #dov.n-vessels vessels, define the legs, keep the _clean_ finishes whose elapsed time is a sailed time, and read the TCF of every ship from them.
 + *Annotate the vessels* (@sec-annotation). For the #n-selected vessels with five or more entries, annotators collect length, sail area, displacement, rig type and more, each value with its source. We fill in missing sail areas and displacements from the length.
 + *Add leg distances and weather* (@sec-legs). We find the course distance of every leg from GPS tracks or from course marks in documents, and the wind and waves on each leg from the ERA5 reanalysis.
-+ *Evaluate the TCF* (@sec-tcf-eval). We test whether the TCF orders the ships by speed, whether its scale matches the differences in speed, and whether it favours a class or rig type.
++ *Evaluate the TCF* (@sec-tcf-eval). We test whether the TCF orders the ships by speed, whether its scale matches the differences in speed, whether this holds under robust fits, whether it favours a class, rig type or single ship, and whether each group wins its share of the prizes.
 + *Predict elapsed times* (@sec-time-prediction). We predict a ship's elapsed time on a leg from its characteristics and compare the predictions with the TCF.
 
 #let stage(title, body) = box(width: 100%, inset: 5pt, radius: 3pt, stroke: 0.6pt + luma(120))[

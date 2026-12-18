@@ -42,7 +42,7 @@ from tcf_eval import (  # noqa: E402
 )
 
 RNG = np.random.default_rng(20261218)
-N_BOOT = 500
+N_BOOT = 2000  # as in tcf_eval.py
 MIN_LEG = 3          # clean finishes for a leg to enter the ship effects
 SHIP_MIN_EVENTS = 3  # ship-events for a ship to be shown and tested
 TRIM_K = 3.0         # robust SDs for an outlying finish
@@ -243,7 +243,7 @@ def fig_ships(eff, names, cls, fam):
     net, raw = eff["net"]["ships"], eff["raw"]["ships"]
     s = net[net.E >= SHIP_MIN_EVENTS].sort_values("shrunk")
     y = np.arange(len(s))
-    fig, ax = plt.subplots(figsize=(3.3, 3.6))
+    fig, ax = plt.subplots(figsize=(3.3, 2.6))
     ax.axvline(0, color=AXIS, lw=0.6, zorder=1)
     colors = [CLASS_COLOR.get(cls.get(v), INK_2) for v in s.index]
     ax.scatter(100 * raw.loc[s.index, "shrunk"], y, s=7, facecolor="none", edgecolor=colors,
@@ -256,18 +256,18 @@ def fig_ships(eff, names, cls, fam):
     arrow = dict(arrowstyle="-", color=INK_2, lw=0.4, shrinkA=0, shrinkB=2)
     for k, idx in enumerate(s.index[::-1][:3]):
         ax.annotate(names[idx], (100 * s.shrunk[idx], y[s.index.get_loc(idx)]),
-                    xytext=(-28, -4 - 8 * k), textcoords="offset points", ha="right",
+                    xytext=(-62, -2 - 10 * k), textcoords="offset points", ha="right",
                     va="center", fontsize=5.5, color=INK, arrowprops=arrow)
     for k, idx in enumerate(s.index[:3]):
         ax.annotate(names[idx], (100 * s.shrunk[idx], y[s.index.get_loc(idx)]),
-                    xytext=(28, 4 + 8 * k), textcoords="offset points", ha="left",
+                    xytext=(55, 2 + 10 * k), textcoords="offset points", ha="left",
                     va="center", fontsize=5.5, color=INK, arrowprops=arrow)
     for c, col in CLASS_COLOR.items():
         ax.scatter([], [], s=8, color=col, label=f"class {c}")
     ax.scatter([], [], s=7, facecolor="none", edgecolor=INK_2, linewidth=0.5,
                label="as published")
-    ax.legend(loc="lower right", frameon=False, fontsize=5.5, handletextpad=0.2,
-              borderaxespad=0.1, labelspacing=0.3)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, frameon=False, fontsize=5.5,
+              handletextpad=0.1, columnspacing=0.8, borderaxespad=0.1)
     ax.set_yticks([])
     ax.set_ylabel(f"ships with ≥ {SHIP_MIN_EVENTS} events, ordered", color=INK_2, fontsize=7)
     ax.set_xlabel("advantage on corrected time, % (> 0 = favoured)", color=INK_2, fontsize=7)

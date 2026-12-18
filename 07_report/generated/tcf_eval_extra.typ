@@ -74,7 +74,7 @@
   clean-pod-D-recal: "0.90",
   b-lad: "−0.45",
   b-lad-lo: "−0.54",
-  b-lad-hi: "−0.35",
+  b-lad-hi: "−0.36",
   b-trim: "−0.47",
   b-trim-lo: "−0.57",
   b-trim-hi: "−0.37",
@@ -89,5 +89,5 @@
   b-median: "−0.45",
   b-median-lo: "−0.52",
   b-median-hi: "−0.35",
-  n-boot: 500,
+  n-boot: 2000,
 )

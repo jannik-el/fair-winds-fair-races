@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -231,8 +231,8 @@ L 209.144216 34.32
 " clip-path="url(#p00df511cf0)" style="fill: none; stroke: #2a78d6; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_23">
-    <path d="M 190.345073 67.92 
-L 222.208562 67.92 
+    <path d="M 190.342316 67.92 
+L 221.154202 67.92 
 " clip-path="url(#p00df511cf0)" style="fill: none; stroke: #2a78d6; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_24">
@@ -246,8 +246,8 @@ L 218.018405 101.52
 " clip-path="url(#p00df511cf0)" style="fill: none; stroke: #2a78d6; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_26">
-    <path d="M 193.568478 118.32 
-L 223.200342 118.32 
+    <path d="M 193.525631 118.32 
+L 222.985311 118.32 
 " clip-path="url(#p00df511cf0)" style="fill: none; stroke: #2a78d6; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
@@ -304,11 +304,11 @@ z
    </g>
    <g id="PathCollection_3">
     <g clip-path="url(#p00df511cf0)">
-     <use xlink:href="#m65adc51630" x="194.238764" y="51.12" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 0.6"/>
+     <use xlink:href="#m65adc51630" x="194.238755" y="51.12" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 0.6"/>
     </g>
    </g>
    <g id="text_17">
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="197.238764" y="52.678594" transform="rotate(-0 197.238764 52.678594)">−0.52</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="197.238755" y="52.678594" transform="rotate(-0 197.238755 52.678594)">−0.52</text>
    </g>
    <g id="PathCollection_4">
     <g clip-path="url(#p00df511cf0)">
@@ -316,7 +316,7 @@ z
     </g>
    </g>
    <g id="text_18">
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="225.208562" y="69.478594" transform="rotate(-0 225.208562 69.478594)">−0.45</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="224.154202" y="69.478594" transform="rotate(-0 224.154202 69.478594)">−0.45</text>
    </g>
    <g id="PathCollection_5">
     <g clip-path="url(#p00df511cf0)">
@@ -340,7 +340,7 @@ z
     </g>
    </g>
    <g id="text_21">
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="226.200342" y="119.878594" transform="rotate(-0 226.200342 119.878594)">−0.45</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="225.985311" y="119.878594" transform="rotate(-0 225.985311 119.878594)">−0.45</text>
    </g>
    <g id="text_22">
     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="113.81875" y="5.998594" transform="rotate(-0 113.81875 5.998594)">exact</text>
