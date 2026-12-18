@@ -30,6 +30,7 @@ plots:
 	cd .. && uv run python 07_report/scripts/vessel_events.py
 	cd .. && uv run python 07_report/scripts/tcf_method.py
 	cd .. && uv run python 07_report/scripts/tcf_eval.py
+	cd .. && uv run python 07_report/scripts/tcf_eval_extra.py
 	cd .. && uv run python 07_report/scripts/time_prediction.py
 	cd .. && uv run --project 05_annotation python 05_annotation/plot_rig_tree.py
 

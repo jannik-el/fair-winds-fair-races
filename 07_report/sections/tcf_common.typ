@@ -1,6 +1,8 @@
 // Shared by tcf_methods.typ and tcf_results.typ: the generated numbers and the reference helpers.
 // Numbers and figures: 07_report/scripts/tcf_eval.py (exploration in 11_tcf_eval/).
 #import "../generated/tcf_eval.typ": tcf-eval as te
+// Further checks (ship effects, prize share, robust slopes): 07_report/scripts/tcf_eval_extra.py.
+#import "../generated/tcf_eval_extra.typ": tcf-eval-extra as tx
 
 // References into the rest of the report. They resolve once these sections sit in the full report
 // (report-writing branch); in a report without those targets they fall back to plain text, so the
