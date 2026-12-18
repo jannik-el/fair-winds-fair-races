@@ -12,7 +12,7 @@ For the legs since July 2010 we take the course from YB Tracking, the satellite 
 
 === Weather <sec-weather>
 
-STI uses the same TCF in all conditions, so in order to check whether light or heavy weather favours some ships, we need to know the wind and waves the fleet sailed each leg in. The results do not record the weather, so we took it from the ERA5 reanalysis, which gives hourly estimates of the wind (on a 0.25° grid) and the waves (on a 0.5° grid), accessed through the Open-Meteo API.
+STI uses the same TCF in all conditions. The results do not record the weather, so we took it from the ERA5 reanalysis, which gives hourly estimates of the wind (on a 0.25° grid) and the waves (on a 0.5° grid), accessed through the Open-Meteo API.
 
 The scraped results hold no start times, so we first reconstructed from the finishes when the fleet sailed each leg. A ship's start is its finish time minus its elapsed time, the leg starts with the median start of its earliest class, and it ends with its last finish. For where to take the weather, we use two points per leg, one at the start and one at the finish, each 10 nm off the coast on the shortest route over water between the ports, since STI sets the start and finish lines off the port and not in it.
 
