@@ -8,7 +8,7 @@
 
 The results name the ships but say nothing about them. The second stage collects the physical characteristics of the vessels, which the TCF evaluation and the time prediction both need.
 
-== Methodology
+== Annotation Methodology
 
 === Why We Annotated by Hand
 
@@ -36,7 +36,7 @@ We split the pool evenly between the #ann.n-annotators annotators, so one person
 
 For many vessels no public source gives the sail area or the displacement. Both follow from the size of a ship: the longer the ship, the more sail it carries. We therefore estimate them from the LOA, which we have for every annotated vessel, with a power law fitted across all annotated vessels regardless of rig or class. We do not use the gross tonnage to fill in values, since we know it for less than half of the annotated vessels (@tab-annotation).
 
-== Findings
+== Annotation Findings
 
 === Coverage
 

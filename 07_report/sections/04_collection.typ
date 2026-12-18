@@ -9,7 +9,7 @@
 
 The first stage turns STI's result PDFs into one table with a row per ship and leg, and reads the TCF of every ship from it. Everything later builds on this table.
 
-== Methodology
+== Data Collection Methodology
 
 === Collecting and Extracting the Results
 
@@ -27,7 +27,7 @@ The results score #dov.n-races legs, but two of them are not separate legs: the 
 
 Since STI applies the TCF as corrected time $=$ TCF $times$ elapsed time @sti-rules-2025[rule 20.2], the factor corrected / elapsed of every clean finish (see above) is the ship's TCF. A ship sails all legs of an event on one rating certificate @sti-rules-2025[rule 2], so we take one TCF per ship and event: the printed TCF where there is one, and otherwise the ship's lowest clean factor in that event, since penalties can only add time.
 
-== Findings
+== Data Collection Findings
 
 === The Dataset
 

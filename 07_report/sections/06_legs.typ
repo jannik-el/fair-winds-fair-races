@@ -2,7 +2,7 @@
 
 The results give only times. To compare legs with each other and to model how long a leg takes we need the length of each leg, and to check whether the weather favours some ships we need the conditions each leg was sailed in. The third stage adds both to every leg.
 
-== Methodology
+== Leg Distance and Weather Methodology
 
 === Course Distances <sec-leg-distances>
 
@@ -16,7 +16,7 @@ STI uses the same TCF in all conditions, so in order to check whether light or h
 
 The scraped results hold no start times, so we first reconstructed from the finishes when the fleet sailed each leg. A ship's start is its finish time minus its elapsed time, the leg starts with the median start of its earliest class, and it ends with its last finish. For where to take the weather, we use two points per leg, one at the start and one at the finish, each 10 nm off the coast on the shortest route over water between the ports, since STI sets the start and finish lines off the port and not in it.
 
-== Findings
+== Leg Distance and Weather Findings
 
 === Course Distances
 
