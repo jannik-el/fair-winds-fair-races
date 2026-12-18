@@ -1,11 +1,28 @@
 // Discussion section, with the limitations of every stage. Included from report.typ.
+#import "tcf_common.typ": te, tx
+#import "tp_common.typ": tp
 
-*TODO (plan).* A short discussion along these lines:
-- *Main finding.* The TCF orders the ships by speed well, but its scale is about twice as wide as the differences in speed, so it over-corrects and favours the ships with a low TCF. Rescaling it with the fitted slope removes most of the bias, but changes many winners.
-- *Who gains.* The over-correction explains the advantage of the gaff rigs; the square-riggers keep a small advantage beyond their TCF. The prize shares make this concrete: class D won 1 of 60 legs against about 11 expected, class B more than its share, and the most favoured single ships are large square-riggers (Christian Radich, Mir, Statsraad Lehmkuhl). Discuss whether this is a choice by STI, e.g. to keep the large sail training ships competitive.
-- *Change over time.* The legs since 2022 are closer to fair, which suggests a change in the rule of rating that we cannot confirm.
-- *Level playing field.* Restate the purpose of the TCF and what our results say about it: the TCF levels the direction of the differences but overshoots their size. Discuss whether a slight tilt towards the large sail training ships may be intended (see also Ethics).
-- *Ethics.* The results are public but scattered over PDFs; we name individual vessels, and the ship effects label some of them as favoured or disfavoured, although an advantage includes the crew and is not proof that a ship is mis-rated; the rating formula is secret, so we can only evaluate its outcomes. The races are sail training events, so fairness of the results is only one of STI's goals.
+== The Scale, Not the Order
+
+The TCF does most of its job. It ranks the ships by speed far better than chance ($C("elapsed") = #te.c-elapsed$), and better than our model built from public characteristics. What it gets wrong is the size of the correction: a ship rated 10% faster is only about #te.speedup% faster on the water, so the correction overshoots and the ship with the lower TCF finishes ahead in two of every three pairs. Because the order is right and only the scale is wrong, the fix is small. Raising every TCF to the power #te.b-neg keeps the order of the ratings and brings $C("corrected")$ from #te.c-official to #te.c-recal, close to fair. The fix is not small for the results, however: it would change the class winner in #te.pct-class-winner% of the class results. Since STI keeps the rule secret, we cannot say why the scale is too wide. One possible reason is that a rule built on measurements rates what a hull and sail plan can do, while a large training ship sailed by trainees, with cautious sail handling, may rarely reach that potential. Our tests rule out the weather as an explanation, but not the length of the leg, on which the over-correction grows slightly.
+
+== Who Gains
+
+The over-correction favours the ships with a low TCF, which are the traditional ships of classes A and B. For the gaff and topsail rigs this explains their whole advantage on corrected time, while the square-riggers keep about #te.rig-square-tcf% beyond it, and the three most favoured single ships are large square-riggers. The prize shares show what this means on the water: over #tx.n-prize-legs legs the class D yachts won #tx.wins-D leg in the whole fleet, against #tx.wins-exp-D expected from their share of the entries. Since STI awards its prizes within each class, where the over-correction is weaker ($C("corrected") = #te.c-e$ against #te.c-f between classes), the class results are fairer than the overall ranking, but still tilted.
+
+Whether this tilt is a flaw depends on what STI wants from the rule. The races exist for sail training, and the large square-riggers carry the largest crews, in some cases more than 80 trainees @sti-rules-2025[rule A.2.1], so a rule that keeps them competitive may serve STI's purpose even if it is not neutral between ships. We found no statement from STI that the rule is meant to do this, and a deliberate tilt would sit uneasily with STI's description of the TCF as a measure of speed. If it is intended, publishing it would let the yacht crews know what they compete against.
+
+== Change Over Time
+
+The legs since 2022 are closer to fair. Within leg and class the slope is #te.b-era4 (#te.b-era4-lo to #te.b-era4-hi) for 2022–25, against between #te.b-era1 and #te.b-era2 in the earlier periods, and the median slope of the single legs moved from #te.b-median-early to #te.b-median-late. This suggests that STI changed the rule of rating after the break in 2020–21, but rests on only #te.n-legs-late legs, and STI does not publish changes to the rule, so we cannot confirm it.
+
+== What Public Data Can Show
+
+With only the class, length, displacement and rig, our model ranks the ships nearly as well as the TCF ($C = #tp.c-best$ against #tp.c-tcf) and over-corrects much less ($C("corrected") = #tp.model-corr$). Adding the rig type to the TCF improves its ranking further, in #tp.tcf-rig-better% of the splits, which points to the rig as the part of the rule most worth revisiting. More generally, a secret rule can still be audited from its outcomes: the results STI publishes were enough to measure the scale of the correction, and the same tests could check any future change to the rule.
+
+== Ethics
+
+The results are public, but scattered over PDFs, and we collected them only to evaluate the rule. We name individual vessels, and the ship effects label some of them as favoured or disfavoured. An advantage includes the crew, so it is not proof that a ship is mis-rated, and we report it as a pattern in the results, not as a judgement on any ship or crew. The rating formula is secret, so we can only evaluate its outcomes, not its reasoning. Finally, the races are sail training events, and fair results are only one of STI's goals.
 
 == Limitations
 
