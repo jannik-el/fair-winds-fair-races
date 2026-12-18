@@ -1,9 +1,9 @@
-// Stage 4: evaluating the TCF, approach. Included from report.typ.
+// Stage 4: evaluating the TCF, methodology. Included from report.typ.
 #import "tcf_common.typ": te, xref, xcite
 
 The fourth stage answers our first research question: does the TCF level the playing field?
 
-== Approach
+== Methodology
 
 A rule of rating levels the playing field if it does two things. It has to know which ships are fast, so that the TCF follows their speed, and after the correction it should leave no trace of that knowledge: a ship's physical characteristics should then carry no information about where it finishes. We measure the first with $C("elapsed")$ and the second with $C("corrected")$.
 

@@ -9,7 +9,7 @@
 
 The first stage turns STI's result PDFs into one table with a row per ship and leg, and reads the TCF of every ship from it. Everything later builds on this table.
 
-== Approach
+== Methodology
 
 === Collecting and Extracting the Results
 

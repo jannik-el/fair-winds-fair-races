@@ -78,12 +78,12 @@
 #include "sections/06_legs.typ"
 
 = Evaluating the TCF <sec-tcf-eval>
-#include "sections/07_tcf_eval_approach.typ"
+#include "sections/07_tcf_eval_methodology.typ"
 
 #include "sections/08_tcf_eval_findings.typ"
 
 = Predicting Elapsed Time <sec-time-prediction>
-#include "sections/09_prediction_approach.typ"
+#include "sections/09_prediction_methodology.typ"
 
 #include "sections/10_prediction_findings.typ"
 

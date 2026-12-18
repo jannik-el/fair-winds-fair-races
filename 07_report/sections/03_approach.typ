@@ -3,7 +3,7 @@
 #import "../generated/data_overview.typ": data-overview as dov
 #import "../generated/annotation_table.typ": n-annotated, n-selected
 
-Our work has five stages (@fig-pipeline). The first three build the dataset, the last two answer the research questions. Each of the following sections covers one stage: first what we did and why we chose to do it that way (_Approach_), then what came out of it (_Findings_).
+Our work has five stages (@fig-pipeline). The first three build the dataset, the last two answer the research questions. Each of the following sections covers one stage: first what we did and why we chose to do it that way (_Methodology_), then what came out of it (_Findings_).
 
 + *Collect and clean the results* (@sec-collection). We scrape the result PDFs of #dov.n-events events from #dov.first-year to #dov.last-year and extract one row per ship and leg, reading scanned pages with OCR and checking doubtful rows by hand. We merge the vessel spellings into #dov.n-vessels vessels, define the legs, keep the _clean_ finishes whose elapsed time is a sailed time, and read the TCF of every ship from them.
 + *Annotate the vessels* (@sec-annotation). For the #n-selected vessels with five or more entries, annotators collect length, sail area, displacement, rig type and more, each value with its source. We fill in missing sail areas and displacements from the length.

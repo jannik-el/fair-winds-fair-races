@@ -1,9 +1,9 @@
-// Stage 5: predicting elapsed time, approach. Included from report.typ.
+// Stage 5: predicting elapsed time, methodology. Included from report.typ.
 #import "tp_common.typ": tp, xref
 
 The fifth stage answers our second research question: how well can we predict a ship's elapsed time from its characteristics, and what do they add to the TCF?
 
-== Approach
+== Methodology
 
 The TCF is STI's estimate of how fast a ship is, so a natural question is how much of that speed we can predict ourselves, from the ship characteristics we collected in the annotation. In order to answer this, we built a model that predicts a ship's elapsed time on a leg, and then compared its predictions with the TCF on exactly the same ships and legs. The TCF is not a feature of this model, since we derive it from the same elapsed times. It serves as the benchmark, and only in a separate test, described below, do we add it to the model to see what the ship characteristics add beyond it.
 

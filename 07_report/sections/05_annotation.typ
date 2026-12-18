@@ -8,7 +8,7 @@
 
 The results name the ships but say nothing about them. The second stage collects the physical characteristics of the vessels, which the TCF evaluation and the time prediction both need.
 
-== Approach
+== Methodology
 
 === Why We Annotated by Hand
 
@@ -83,7 +83,7 @@ The fits also show how far apart the ships lie. Across the annotated fleet, sail
 
 One person annotated each vessel, so we cannot measure agreement between annotators. Instead, every annotation went through a review before it reached the dataset, and we corrected the values that did not hold up.
 
-*Review of every annotation.* Each annotator committed their annotations on their own branch and opened a pull request, and one of us (J. Elsäßer) reviewed every pull request before merging it. The review used a notebook that reads the raw annotation files and lists, for each vessel: the skipped vessels with the annotator's reason; every field that changed between saved versions; values without a source URL, and the websites the values come from; values far from the scraped ones; physical plausibility checks, such as a beam wider than half the LOA, a draught deeper than the beam, or a sail area far from what the length predicts, which catch unit mix-ups such as feet for metres or square feet for m²; rig types that contradict STI's class rules; and a contact sheet of the photos, to check that each shows the right ship.
+*Review of every annotation.* Each annotator committed their annotations on their own branch and opened a pull request, and one author with domain knowledge (J. Elsäßer) reviewed every pull request before merging it. The review used a notebook that reads the raw annotation files and lists, for each vessel: the skipped vessels with the annotator's reason; every field that changed between saved versions; values without a source URL, and the websites the values come from; values far from the scraped ones; physical plausibility checks, such as a beam wider than half the LOA, a draught deeper than the beam, or a sail area far from what the length predicts, which catch unit mix-ups such as feet for metres or square feet for m²; rig types that contradict STI's class rules; and a contact sheet of the photos, to check that each shows the right ship.
 
 *Corrections.* The review led to the following changes:
 

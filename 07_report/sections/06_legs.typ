@@ -2,7 +2,7 @@
 
 The results give only times. To compare legs with each other and to model how long a leg takes we need the length of each leg, and to check whether the weather favours some ships we need the conditions each leg was sailed in. The third stage adds both to every leg.
 
-== Approach
+== Methodology
 
 === Course Distances <sec-leg-distances>
 
