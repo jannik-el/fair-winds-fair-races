@@ -1,7 +1,7 @@
-// Time prediction, results. Included from the Results section of report.typ.
+// Stage 5: predicting elapsed time, findings. Included from report.typ.
 #import "tp_common.typ": tp, xref
 
-== Time Prediction Results <sec-time-prediction-results>
+== Findings <sec-time-prediction-results>
 
 === Ship Features
 
@@ -23,5 +23,3 @@ When we add the ship features to the TCF, the class adds nothing ($C = #tp.c-tcf
 === Legs Not Seen in Training
 
 #tp.u-finishes finishes on #tp.u-legs legs have both a course distance and weather (#tp.u-verified of them with a GPS-checked course). Without a leg baseline, the ship features alone predict the elapsed time on an unseen leg with a median error of #tp.u-err-vessel%. Adding the course distance lowers this to #tp.u-err-dist% (#tp.u-err-dist-lo–#tp.u-err-dist-hi), better in every split (@fig-time-prediction b). The fitted exponent of the distance is $gamma = #tp.gamma$ (#tp.gamma-lo to #tp.gamma-hi), so the elapsed time grows almost exactly in proportion to the course distance, which also suggests that the course distances are sound. The start wind adds little: one standard deviation more wind (#tp.wind-sd kn) makes a leg about #tp.wind-pct% faster (#tp.wind-pct-lo% to #tp.wind-pct-hi%), and the error only falls to #tp.u-err-wind%, better than with the distance alone in #tp.u-wind-better% of the splits. For comparison, the model with a baseline per leg reaches #tp.u-err-seen% on the same finishes, so knowing the times of the other ships on a leg is still worth more than anything we know about the leg itself.
-
-We will however concede that these results have some limitations. We fit the model only on the ships that finished before the time limit, which are mostly the faster ones, and on the annotated vessels, so the scores are for this part of the fleet. Furthermore, we split the vessels into folds at random, not by time, so the model can learn from later events than the one it predicts, while STI has to set the TCF in advance. The comparison of the TCF with TCF and rig type is therefore a test of what the TCF leaves out, not as a claim that we could rate the ships better.
