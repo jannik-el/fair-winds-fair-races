@@ -11,7 +11,7 @@ In this report we collect the results of #dov.n-events events from #dov.first-ye
 
 STI organises the Tall Ships Races as yearly events. Throughout this report, a race or _event_ is one edition of the Tall Ships Races or one smaller STI regatta, a _leg_ is one individual race between two ports within an event, and an _entry_ is one ship racing in one leg, the unit of most of our data. The results score each entry as finished, or as retired, did not start or disqualified.
 
-*Classes.* Every entry races in one of four classes, defined by rig and size @sti-rules-2025[rules B.1–B.4]:
+*Classes.* Every entry races in one of four classes, defined by rig and size @sti-rules-2025[rules B.1–B.4]#footnote[All the STI rules we cite in this report are taken from the 2025 Racing Rules and Special Regulations @sti-rules-2025. We assume that the same rules applied, with only minor changes, to the earlier events in our data from #dov.first-year onwards.]:
 
 / Class A: square-rigged vessels (ship, barque, barquentine, brig or brigantine) over 24 m, and every other vessel over 40 m.
 / Class B: traditional-rigged vessels, whose sail plan is mostly gaff sails.
