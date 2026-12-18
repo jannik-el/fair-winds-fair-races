@@ -1,11 +1,14 @@
 // Methods section. Included from report.typ.
 #import "../generated/tcf_method.typ": tcf-method as tm
+#import "../generated/annotation_stats.typ": annotation-stats as ann
 #import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
 
  == Missing Ship Characteristics
 
  For many of the ship characteristics, no public source gives a value. Therefore, we sought to establish an estimation method for each characteristic from the others, since many characteristics follow from the physical dimensions of the ship. In other words, the longer the ship, the more sail area.
  Using the LOA (which we have for all annotated vessels), we use a power-law fit to estimate a vessel's sail area and displacement, regardless of the vessel's rig type or class. The gross tonnage follows the displacement closely, which supports the fits, but we know it for less than half of the annotated vessels (@tab-annotation), so we do not use it to fill in values. We plot the power-law fits in @fig-scaling-fits. The fits are close: sail area grows with LOA#super[#fit-sail-area.b] (95% CI of the exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$), displacement with LOA#super[#fit-displacement.b] (#fit-displacement.b-lo–#fit-displacement.b-hi, $R^2 = #fit-displacement.r2$), and gross tonnage with displacement#super[#fit-gt.b] ($R^2 = #fit-gt.r2$). The 95% prediction band holds #fit-sail-area.covered of #fit-sail-area.n vessels for sail area and #fit-displacement.covered of #fit-displacement.n for displacement.
+
+The fits also show how far apart the ships lie. Across the annotated fleet, sail area spans a factor of #ann.sail-ratio and displacement a factor of #ann.disp-ratio, while the TCF spans only #tm.lowest-tcf to #tm.highest-tcf (@sec-tcf). The rule of rating has to map these physical differences onto a narrow scale.
 
 
 == Computing TCF and Performance Metrics <sec-tcf>
@@ -29,7 +32,7 @@ Since STI applies the TCF as corrected time $=$ TCF $times$ elapsed time @sti-ru
     prediction band, the dashed line the slope of geometrically similar ships.],
 ) <fig-scaling-fits>
 
-The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors.
+The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. The order is not that of the classes: class B, not class A, has the lowest factors. Size alone does not make a ship fast: the long square-riggers of class A are rated faster than the smaller gaff-rigged ships of class B, so the rating has to weigh rig and hull together, not length alone.
 
 #figure(
   image("../generated/tcf_class.svg", width: 100%),

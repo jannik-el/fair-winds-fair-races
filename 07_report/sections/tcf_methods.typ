@@ -3,7 +3,7 @@
 
 == Evaluating the TCF <sec-tcf-eval>
 
-In a perfect world, the rule of rating has two jobs. It has to know which ships are fast in any condition, and after the correction it should leave no trace of that knowledge in the results.
+A rule of rating levels the playing field if it does two things. It has to know which ships are fast, so that the TCF follows their speed, and after the correction it should leave no trace of that knowledge: a ship's physical characteristics should then carry no information about where it finishes. We measure the first with $C("elapsed")$ and the second with $C("corrected")$.
 
 To evaluate if the TCF is successful in both, we measured how well the TCF ranks ships, using the concordance index (Harrell's C), the standard measure of ranking quality for survival data @harrell-1982.
 We compute C against a time $T$, either the elapsed or the corrected time, over the pairs of ships $i, j$ in one leg. A pair is comparable when we know that ship $i$'s time is shorter than ship $j$'s,

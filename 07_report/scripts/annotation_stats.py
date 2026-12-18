@@ -52,7 +52,17 @@ def main() -> None:
     tree = [s for s in done if s.get("rig_tree_answers")]
     skipped_vessels = [v for v, s in by_vessel.items() if all(x["status"] != "done" for x in s)]
 
+    # spread of the physical characteristics the TCF has to even out (introduction, methods)
+    spread = {}
+    for f, key in (("loa_m", "loa"), ("sail_area_m2", "sail"), ("displacement_t", "disp")):
+        have = sorted((s for s in done if s.get(f) is not None), key=lambda s: s[f])
+        lo, hi = have[0], have[-1]
+        spread |= {f"{key}-min": f'"{lo[f]:,.0f}"', f"{key}-min-name": f'"{lo["vessel_name"]}"',
+                   f"{key}-max": f'"{hi[f]:,.0f}"', f"{key}-max-name": f'"{hi["vessel_name"]}"',
+                   f"{key}-ratio": f'"{hi[f] / lo[f]:,.0f}"'}
+
     stats = {
+        **spread,
         "n-saves": len(saves),
         "n-skips": sum(s["status"] != "done" for s in saves),
         "n-skipped-vessels": len(skipped_vessels),
