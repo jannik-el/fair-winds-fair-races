@@ -16,6 +16,7 @@ tables:
 	cd .. && uv run python 07_report/scripts/annotation_table.py
 	cd .. && uv run python 07_report/scripts/annotation_stats.py
 	cd .. && uv run python 07_report/scripts/vessel_examples.py
+	cd .. && uv run python 07_report/scripts/fleet_extremes.py
 	cd .. && uv run python 07_report/scripts/cover_image.py
 	cd .. && uv run python 07_report/scripts/data_overview.py
 

@@ -62,40 +62,43 @@
 = Introduction
 #include "sections/01_introduction.typ"
 
+= Background
+#include "sections/02_background.typ"
+
 = Data
-#include "sections/02_data.typ"
+#include "sections/03_data.typ"
 
-#include "sections/03_leg_distances.typ"
+#include "sections/04_leg_distances.typ"
 
-#include "sections/04_weather.typ"
+#include "sections/05_weather.typ"
 
 = Annotation
-#include "sections/05_annotation.typ"
+#include "sections/06_annotation.typ"
 
-#include "sections/06_annotation_quality.typ"
+#include "sections/07_annotation_quality.typ"
 
 = Methods
-#include "sections/07_methods.typ"
+#include "sections/08_methods.typ"
 
-#include "sections/08_tcf_methods.typ"
+#include "sections/09_tcf_methods.typ"
 
-#include "sections/09_time_prediction_methods.typ"
+#include "sections/10_time_prediction_methods.typ"
 
 = Results
-#include "sections/10_results.typ"
+#include "sections/11_results.typ"
 
-#include "sections/11_tcf_results.typ"
+#include "sections/12_tcf_results.typ"
 
-#include "sections/12_time_prediction_results.typ"
+#include "sections/13_time_prediction_results.typ"
 
 
 = Discussion
-#include "sections/13_discussion.typ"
+#include "sections/14_discussion.typ"
 
 = Conclusion
-#include "sections/14_conclusion.typ"
+#include "sections/15_conclusion.typ"
 
 #bibliography("refs.bib", title: "References", style: "ieee")
 
 = Appendix
-#include "sections/15_appendix.typ"
+#include "sections/16_appendix.typ"
