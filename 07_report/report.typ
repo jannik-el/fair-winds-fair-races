@@ -40,7 +40,7 @@
   #block(width: 85%)[
     #set par(justify: true)
     #set align(left)
-    *Abstract.* The Tall Ships Races put ships from #ann.loa-min m yachts to #ann.loa-max m square-riggers in one fleet and rank them on corrected time, the elapsed time multiplied by a secret time correction factor (TCF) that should level the playing field between them. We test whether it does. We scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. The TCF orders the ships by speed well (concordance $C = #te.c-elapsed$), but over-corrects: on corrected time the lower-rated ship finishes ahead in two of every three pairs ($C = #te.c-corrected$), as the TCF scale is about twice as wide as the differences in speed. Rescaling the TCF makes the results close to fair ($C = #te.c-recal$). A model that predicts elapsed time from the annotated characteristics ranks the ships nearly as well as the TCF and over-corrects much less, and shows that the TCF does not fully capture the rig, so the field is not yet level.
+    *Abstract.* The Tall Ships Races put ships from #ann.loa-min m yachts to #ann.loa-max m square-riggers in one fleet and rank them on corrected time, the elapsed time multiplied by a secret time correction factor (TCF) that should level the playing field between them. We evaluate whether it does. We scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. The TCF orders the ships by speed well (concordance $C = #te.c-elapsed$), but over-corrects: on corrected time the lower-rated ship finishes ahead in two of every three pairs ($C = #te.c-corrected$), as the TCF scale is about twice as wide as the differences in speed. Rescaling the TCF makes the results close to fair ($C = #te.c-recal$). A model that predicts elapsed time from the annotated characteristics ranks the ships nearly as well as the TCF and over-corrects much less, and shows that the TCF does not fully capture the rig, so we conclude the field is not yet level.
   ]
   #v(0.4em)
 ]
@@ -60,42 +60,42 @@
 ]
 
 = Introduction
-#include "sections/introduction.typ"
+#include "sections/01_introduction.typ"
 
 = Data
-#include "sections/data.typ"
+#include "sections/02_data.typ"
 
-#include "sections/leg_distances.typ"
+#include "sections/03_leg_distances.typ"
 
-#include "sections/weather.typ"
+#include "sections/04_weather.typ"
 
 = Annotation
-#include "sections/annotation.typ"
+#include "sections/05_annotation.typ"
 
-#include "sections/annotation_quality.typ"
+#include "sections/06_annotation_quality.typ"
 
 = Methods
-#include "sections/methods.typ"
+#include "sections/07_methods.typ"
 
-#include "sections/tcf_methods.typ"
+#include "sections/08_tcf_methods.typ"
 
-#include "sections/time_prediction_methods.typ"
+#include "sections/09_time_prediction_methods.typ"
 
 = Results
-#include "sections/results.typ"
+#include "sections/10_results.typ"
 
-#include "sections/tcf_results.typ"
+#include "sections/11_tcf_results.typ"
 
-#include "sections/time_prediction_results.typ"
+#include "sections/12_time_prediction_results.typ"
 
 
 = Discussion
-#include "sections/discussion.typ"
+#include "sections/13_discussion.typ"
 
 = Conclusion
-#include "sections/conclusion.typ"
+#include "sections/14_conclusion.typ"
 
 #bibliography("refs.bib", title: "References", style: "ieee")
 
 = Appendix
-#include "sections/appendix.typ"
+#include "sections/15_appendix.typ"
