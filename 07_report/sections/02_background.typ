@@ -40,7 +40,7 @@ Every leg has a _time limit_. STI scores a ship that is still at sea when the li
 
 *Ship attributes.* For each vessel we collected the _LOA_ (length overall, including the bowsprit), the sail area, beam (the width of the hull of the vessel at it's widest point), draught (the depth of the vessel from waterline to lowest point), the _displacement_ (the mass of the ship, in tonnes), the _gross tonnage_ (GT, a measure of the enclosed volume, not a weight) and the _rig type_ (@tab-annotation). The rig describes how the masts and sails are arranged (@fig-rig-tree): square sails hang across the ship from horizontal yards, fore-and-aft sails run along it, either four-sided with a spar at the top (gaff) or triangular (Bermudan). The rig types range from the full-rigged ship, square-rigged on every mast, to the single-masted sloop.
 
-== Evaluating Handicaps <sec-evaluating-handicaps>
+== Related Work <sec-evaluating-handicaps>
 
 STI emphasize that its rule of rating is not a handicap @sti-rule-of-rating. A handicap derives a boat's "number" (correction coefficient) from the results of actual racing. For example, the Portsmouth Yardstick of the Royal Yachting Association (RYA), sets the number of each boat type from the race results that clubs submit to a national database @rya-py-2025. A rule of rating on the other hand, uses only the vessel's measurements, so a ship that keeps winning does not get a worse TCF for it. Both kinds of system aim at the same outcome, after the correction, no type of boat should keep finishing ahead.
 

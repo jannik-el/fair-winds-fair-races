@@ -29,7 +29,7 @@ We rank the same held-out pairs by the TCF, and compare the size of both correct
 
 === Legs Not Seen in Training <sec-tp-unseen>
 
-The leg baseline needs the times of other ships on the same leg. To predict a leg the fleet has not sailed yet, we replace it by the course distance (#xref(<sec-leg-distances>, [Data section])) and the weather (#xref(<sec-weather>, [Data section])),
+The leg baseline is estimated from the times of other ships on the same leg. To predict a leg the fleet has not sailed yet, we replace it by the course distance (#xref(<sec-leg-distances>, [Data section])) and the weather (#xref(<sec-weather>, [Data section])),
 
 $ log T_(i r) = a + gamma log d_r + delta w_r + bold(x)_i^top bold(beta) + epsilon_(i r) , $ <eq-time-prediction-legs>
 

@@ -2,7 +2,7 @@
 
 == Leg Distances and Weather <sec-legs>
 
-The results give only times. To compare legs with each other and to model how long a leg takes we need the length of each leg, and to check whether the weather favours some ships we need the conditions each leg was sailed in. The third stage adds both to every leg.
+To compare legs with each other and to model how long a leg takes, we gathered the course distance of every leg, and to check whether the weather favours some ships, the wind and waves each leg was sailed in.
 
 === Course Distances <sec-leg-distances>
 
@@ -12,6 +12,6 @@ For the legs since July 2010 we take the course from YB Tracking, the satellite 
 
 === Weather <sec-weather>
 
-STI uses the same TCF in all conditions. The results do not record the weather, so we took it from the ERA5 reanalysis, which gives hourly estimates of the wind (on a 0.25° grid) and the waves (on a 0.5° grid), accessed through the Open-Meteo API.
+STI uses the same TCF in all conditions. The results do not record the weather, so we gather it from the ERA5 reanalysis @hersbach-2020, which gives hourly estimates of the wind (on a 0.25° grid) and the waves (on a 0.5° grid), accessed through the Open-Meteo API @open-meteo.
 
-The scraped results hold no start times, so we first reconstructed from the finishes when the fleet sailed each leg. A ship's start is its finish time minus its elapsed time, the leg starts with the median start of its earliest class, and it ends with its last finish. For where to take the weather, we use two points per leg, one at the start and one at the finish, each 10 nm off the coast on the shortest route over water between the ports, since STI sets the start and finish lines off the port and not in it.
+The scraped results also do not always include start times, so we first reconstructed from the finishes when the fleet sailed each leg. A ship's start is its finish time minus its elapsed time, the leg starts with the median start of its earliest class, and it ends with its last finish. For where to take the weather, we use two points per leg, one at the start and one at the finish, each 10 nm off the coast on the shortest route over water between the ports, since STI sets the start and finish lines off the port and not in it.
