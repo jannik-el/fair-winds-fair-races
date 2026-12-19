@@ -34,7 +34,7 @@
   #v(-0.2em)
   #text(9pt)[MSc Data Science · IT University of Copenhagen]
   #v(0.2em)
-  #text(9pt, style: "italic")[Draft 1.0. November 2026]
+  #text(9pt, style: "italic")[Draft 2.0. December 2026]
 
   #v(0.4em)
   #block(width: 85%)[
