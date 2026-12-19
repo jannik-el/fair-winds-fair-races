@@ -65,35 +65,37 @@
 = Background
 #include "sections/02_background.typ"
 
-= Our Approach
-#include "sections/03_approach.typ"
+= Methodology <sec-methodology>
+#include "sections/03_methodology.typ"
 
-= Collecting and Cleaning the Results <sec-collection>
-#include "sections/04_collection.typ"
+#include "sections/04_collection_methodology.typ"
 
-= Annotating the Vessels <sec-annotation>
-#include "sections/05_annotation.typ"
+#include "sections/05_annotation_methodology.typ"
 
-= Leg Distances and Weather <sec-legs>
-#include "sections/06_legs.typ"
+#include "sections/06_legs_methodology.typ"
 
-= Evaluating the TCF <sec-tcf-eval>
 #include "sections/07_tcf_eval_methodology.typ"
 
-#include "sections/08_tcf_eval_findings.typ"
+#include "sections/08_prediction_methodology.typ"
 
-= Predicting Elapsed Time <sec-time-prediction>
-#include "sections/09_prediction_methodology.typ"
+= Results <sec-results>
+#include "sections/09_collection_results.typ"
 
-#include "sections/10_prediction_findings.typ"
+#include "sections/10_annotation_results.typ"
+
+#include "sections/11_legs_results.typ"
+
+#include "sections/12_tcf_eval_results.typ"
+
+#include "sections/13_prediction_results.typ"
 
 = Discussion
-#include "sections/11_discussion.typ"
+#include "sections/14_discussion.typ"
 
 = Conclusion
-#include "sections/12_conclusion.typ"
+#include "sections/15_conclusion.typ"
 
 #bibliography("refs.bib", title: "References", style: "ieee")
 
 = Appendix
-#include "sections/13_appendix.typ"
+#include "sections/16_appendix.typ"

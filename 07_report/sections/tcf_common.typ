@@ -1,4 +1,4 @@
-// Shared by 07_tcf_eval_methodology.typ, 08_tcf_eval_findings.typ and 13_appendix.typ: the generated numbers and the reference helpers.
+// Shared by 07_tcf_eval_methodology.typ, 12_tcf_eval_results.typ and 16_appendix.typ: the generated numbers and the reference helpers.
 // Numbers and figures: 07_report/scripts/tcf_eval.py (exploration in 11_tcf_eval/).
 #import "../generated/tcf_eval.typ": tcf-eval as te
 // Further checks (ship effects, prize share, robust slopes): 07_report/scripts/tcf_eval_extra.py.

@@ -1,7 +1,7 @@
-// Stage 4: evaluating the TCF, findings. Included from report.typ.
+// Stage 4: evaluating the TCF, results. Included from report.typ.
 #import "tcf_common.typ": te, tx, xref, xcite
 
-== TCF Evaluation Findings <sec-tcf-eval-results>
+== TCF Evaluation <sec-tcf-eval-results>
 
 Against elapsed time the TCF reaches $C("elapsed") = #te.c-elapsed$ (95% CI #te.c-elapsed-lo–#te.c-elapsed-hi): it orders the ships by speed considerably better than chance. Against corrected time, however, $C("corrected") = #te.c-corrected$ (#te.c-corrected-lo–#te.c-corrected-hi), far below the fair 0.5. In about two of every three pairs, the ship with the lower TCF finishes ahead on corrected time. The bias does not come from a few legs: #te.n-legs-below of the #te.n-legs-c legs lie below 0.5, holding #te.pct-pairs-below% of all comparable pairs (@fig-tcf-eval-scatter).
 

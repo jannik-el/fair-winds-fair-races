@@ -3,7 +3,7 @@
 
 The fourth stage answers our first research question: does the TCF level the playing field?
 
-== TCF Evaluation Methodology
+== TCF Evaluation <sec-tcf-eval>
 
 A rule of rating levels the playing field if it knows which ships are fast and, after the correction, leaves no trace of that knowledge. We test both with the concordance index, measure the size of the correction with a calibration slope, and then ask which ships and groups gain. @sec-app-tcf in the appendix gives the details.
 

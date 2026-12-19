@@ -1,7 +1,7 @@
-// Stage 5: predicting elapsed time, findings. Included from report.typ.
+// Stage 5: predicting elapsed time, results. Included from report.typ.
 #import "tp_common.typ": tp, xref
 
-== Time Prediction Findings <sec-time-prediction-results>
+== Time Prediction <sec-time-prediction-results>
 
 === Ship Features
 
