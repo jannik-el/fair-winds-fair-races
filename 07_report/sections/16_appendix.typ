@@ -92,6 +92,21 @@ $ C(T) = (n_"concordant" (T) + 1/2 thin n_"tied" (T)) / (n_"comparable" (T)) . $
 ) <fig-tcf-method>
 
 #figure(
+  image("../generated/tcf_eval_ships.svg", width: 100%),
+  caption: [Advantage of each ship with at least #tx.ship-min-events events, i.e. how far ahead of its leg's average it typically finishes on corrected time. Each row is one ship, sorted by its advantage. The filled dot is the advantage net of the calibration slope, shrunk towards zero, with its 95% interval as a grey bar. The hollow dot is the same ship on the official corrected time, so the distance between the two shows how much of the advantage comes from the scale of the TCF. Colour gives the class. Positive means the ship finishes ahead of the fleet.],
+) <fig-tcf-eval-ships-all>
+
+#figure(
+  image("../generated/tcf_eval_ships_rig.svg", width: 100%),
+  caption: [Advantage of every ship with at least #tx.ship-min-events events, once the over-correction is removed, by rig family (number of ships in brackets). Box: middle half of the ships, with the median; whiskers: the rest except outliers; dots: single ships. Square-riggers lie furthest to the right.],
+) <fig-tcf-eval-ships-rig>
+
+#figure(
+  image("../generated/tcf_eval_prizes.svg", width: 100%),
+  caption: [How often each group wins, compared with a fair share. For every group we divide its wins (blue) and podiums (top three, black) over all legs by the number it would get if every entry had the same chance, i.e. by its share of the entries. A value of 1 (dashed) is a fair share, 2 is twice and 0.5 half of it. The grey band is the 95% range a random order within each leg would give, so a dot outside its band is more than chance. (a) and (b) use the ranking of the whole fleet, (c) the ranking within each class, on which STI awards the prizes. Within the classes the rig families are close to fair, except the square-riggers (c).],
+) <fig-tcf-eval-prizes-all>
+
+#figure(
   image("../generated/tcf_eval_robustness.svg", width: 100%),
   caption: [Pooled $C("corrected")$ with 95% event-bootstrap intervals. The main method censors
     stopped finishes; the alternatives drop them instead, add retirements as censored, or

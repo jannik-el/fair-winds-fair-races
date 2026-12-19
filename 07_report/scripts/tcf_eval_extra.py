@@ -15,11 +15,18 @@
 Writes 07_report/generated/tcf_eval_ships.svg, tcf_eval_prizes.svg, tcf_eval_slope_robust.svg and
 tcf_eval_extra.typ.
 
-    uv run python 07_report/scripts/tcf_eval_extra.py
+    uv run python 07_report/scripts/tcf_eval_extra.py           # reuses the cached bootstrap
+    uv run python 07_report/scripts/tcf_eval_extra.py --fresh   # recomputes it (about 8 min)
+
+The event bootstrap of the robust slopes is cached in 07_report/.cache/robust_slopes.json and
+recomputed whenever its inputs or code change.
 """
 
 from __future__ import annotations
 
+import hashlib
+import inspect
+import json
 import logging
 import sqlite3
 import sys
@@ -238,7 +245,38 @@ def robust_slopes(clean: pd.DataFrame, b: float):
     return out, n_trim, len(d), len(wide)
 
 
+
+CACHE = Path(__file__).resolve().parents[1] / ".cache" / "robust_slopes.json"
+
+
+def cached_robust_slopes(clean: pd.DataFrame, b: float):
+    """robust_slopes, cached on disk: the event bootstrap takes minutes, the figures seconds.
+
+    The key covers everything the result depends on: the finishes it uses, the slope b, the
+    settings, the state of the random generator when the bootstrap starts, and the source of
+    the functions involved. Any change there recomputes; --fresh forces it."""
+    data = clean[["event_slug", "race_id", "ly", "lx"]].to_csv(index=False).encode()
+    code = "".join(inspect.getsource(f) for f in
+                   (robust_slopes, lad_fe, event_boot, trimmed, per_leg_slopes, T.fe_ols))
+    key = hashlib.sha256(b"|".join([
+        data, repr(round(b, 12)).encode(), repr((N_BOOT, TRIM_K, SPREAD_Q)).encode(),
+        json.dumps(RNG.bit_generator.state, default=str).encode(), code.encode(),
+    ])).hexdigest()
+    if "--fresh" not in sys.argv and CACHE.exists():
+        stored = json.loads(CACHE.read_text(encoding="utf-8"))
+        if stored.get("key") == key:
+            print("robust slopes: cached (run with --fresh to recompute)")
+            return ({k: tuple(v) for k, v in stored["out"].items()}, *stored["counts"])
+    out, *counts = robust_slopes(clean, b)
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps({"key": key, "out": {k: [float(x) for x in v] for k, v in out.items()},
+                                 "counts": [int(c) for c in counts]}), encoding="utf-8")
+    return (out, *counts)
+
 # -------------------------------------------------------------------- figures
+HIGHLIGHT = [16]  # Alexander von Humboldt II, also shown on the title page
+
+
 def fig_ships(eff, names, cls, fam):
     net, raw = eff["net"]["ships"], eff["raw"]["ships"]
     s = net[net.E >= SHIP_MIN_EVENTS].sort_values("shrunk")
@@ -262,12 +300,29 @@ def fig_ships(eff, names, cls, fam):
         ax.annotate(names[idx], (100 * s.shrunk[idx], y[s.index.get_loc(idx)]),
                     xytext=(55, 2 + 10 * k), textcoords="offset points", ha="left",
                     va="center", fontsize=5.5, color=INK, arrowprops=arrow)
-    for c, col in CLASS_COLOR.items():
-        ax.scatter([], [], s=8, color=col, label=f"class {c}")
-    ax.scatter([], [], s=7, facecolor="none", edgecolor=INK_2, linewidth=0.5,
-               label="as published")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, frameon=False, fontsize=5.5,
-              handletextpad=0.1, columnspacing=0.8, borderaxespad=0.1)
+    # also name a ship the report discusses, on the side of zero with room for a label
+    for idx in HIGHLIGHT:
+        if idx in s.index:
+            x0, y0 = 100 * s.shrunk[idx], y[s.index.get_loc(idx)]
+            left = x0 > 0
+            ax.annotate(names[idx].replace(" Von ", " von "), (x0, y0),
+                        xytext=(-22 if left else 22, 0), textcoords="offset points",
+                        ha="right" if left else "left", va="center", fontsize=5.5, color=INK,
+                        arrowprops=arrow)
+    # legend in two rows: the class colours, then what each mark means. matplotlib fills a
+    # legend column by column, so the handles are interleaved to read row by row.
+    from matplotlib.lines import Line2D
+    dot = dict(marker="o", linestyle="none", markersize=3)
+    classes = [Line2D([], [], color=col, label=f"class {c}", **dot) for c, col in CLASS_COLOR.items()]
+    marks = [Line2D([], [], color=INK_2, label="net of the slope", **dot),
+             Line2D([], [], markerfacecolor="none", markeredgecolor=INK_2, markeredgewidth=0.5,
+                    label="official corrected time", **dot),
+             Line2D([], [], color=GRID, lw=2.5, label="95% interval (net)"),
+             Line2D([], [], linestyle="none", label="")]
+    handles = [h for pair in zip(classes, marks) for h in pair]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4,
+              frameon=False, fontsize=5.5, handletextpad=0.3, columnspacing=1.0,
+              borderaxespad=0.1, handlelength=1.4)
     ax.set_yticks([])
     ax.set_ylabel(f"ships with ≥ {SHIP_MIN_EVENTS} events, ordered", color=INK_2, fontsize=7)
     ax.set_xlabel("advantage on corrected time, % (> 0 = favoured)", color=INK_2, fontsize=7)
@@ -277,39 +332,166 @@ def fig_ships(eff, names, cls, fam):
     save(fig, "tcf_eval_ships.svg")
 
 
+def fig_ships_top(eff, names, cls, k: int = 10):
+    """The k most favoured and k most disfavoured ships (net of the slope), and the highlighted
+    ships between them: an arrow from the advantage on the official corrected time (hollow) to
+    the advantage once the over-correction is removed (filled, coloured by class). The arrow's
+    length is the part of the advantage the scale of the TCF explains."""
+    from matplotlib.lines import Line2D
+    net, raw = eff["net"]["ships"], eff["raw"]["ships"]
+    s = net[net.E >= SHIP_MIN_EVENTS].sort_values("shrunk")
+    top, bottom = s.iloc[::-1][:k], s.iloc[:k][::-1]
+    mid = s.loc[[i for i in HIGHLIGHT if i in s.index and i not in top.index
+                 and i not in bottom.index]]
+    rows = list(top.index) + [None] + list(mid.index) + ([None] if len(mid) else []) + \
+        list(bottom.index)
+    fig, ax = plt.subplots(figsize=(3.3, 3.7))
+    y = np.arange(len(rows))[::-1]
+    labels = []
+    for yy, idx in zip(y, rows):
+        if idx is None:
+            labels.append("")
+            continue
+        a, b = 100 * raw.shrunk[idx], 100 * net.shrunk[idx]
+        col = CLASS_COLOR.get(cls.get(idx), INK_2)
+        if abs(a - b) > 0.4:
+            ax.annotate("", (b, yy), xytext=(a, yy), zorder=2,
+                        arrowprops=dict(arrowstyle="-|>", color=INK_2, lw=0.6, mutation_scale=5,
+                                        shrinkA=2, shrinkB=2.5))
+        ax.plot(a, yy, "o", ms=3.2, markerfacecolor="white", markeredgecolor=col,
+                markeredgewidth=0.7, zorder=3)
+        ax.plot(b, yy, "o", ms=3.4, color=col, zorder=4)
+        labels.append(names[idx].replace(" Von ", " von "))
+    ax.set_yticks(y, labels, fontsize=6)
+    ax.axvline(0, color=INK_2, lw=0.6, zorder=1)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
+    handles = [Line2D([], [], marker="o", ls="none", ms=3.2, markerfacecolor="white",
+                      markeredgecolor=INK_2, label="official corrected time"),
+               Line2D([], [], marker="o", ls="none", ms=3.4, color=INK_2,
+                      label="over-correction removed")]
+    handles += [Line2D([], [], marker="o", ls="none", ms=3.4, color=col, label=f"class {c}")
+                for c, col in CLASS_COLOR.items()]
+    # two rows, the markers then the classes; matplotlib fills legend columns first
+    blank = Line2D([], [], ls="none", label="")
+    m1, m2, ca, cb, cc, cd = handles
+    handles = [m1, ca, m2, cb, blank, cc, blank, cd]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4,
+              frameon=False, fontsize=5.8, handletextpad=0.3, columnspacing=0.9,
+              borderaxespad=0.1)
+    ax.set_xlabel("advantage on corrected time, %  (> 0 = favoured)", color=INK_2, fontsize=7)
+    style(ax)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)  # after style(), which sets tick lengths
+    save(fig, "tcf_eval_ships_top.svg")
+
+
+def fig_ships_rig(eff, fam):
+    """Advantage net of the slope of every shown ship, as box plots by rig family, with the
+    ships as dots on top."""
+    net = eff["net"]["ships"]
+    s = net[net.E >= SHIP_MIN_EVENTS]
+    groups = ["square", "gaff", "bermuda"]
+    data = [100 * s.shrunk[[fam.get(v) == g for v in s.index]] for g in groups]
+    fig, ax = plt.subplots(figsize=(3.3, 1.7))
+    y = np.arange(len(groups))[::-1]
+    ax.boxplot(data, positions=y, vert=False, widths=0.5, showfliers=False, patch_artist=True,
+               boxprops=dict(facecolor=GRID, edgecolor=INK_2, lw=0.6),
+               medianprops=dict(color=INK, lw=1.0), whiskerprops=dict(color=INK_2, lw=0.6),
+               capprops=dict(color=INK_2, lw=0.6))
+    rng = np.random.default_rng(0)  # jitter only, so the plot does not touch the analysis RNG
+    for yy, d in zip(y, data):
+        ax.scatter(d, yy + rng.uniform(-0.18, 0.18, len(d)), s=5, color=SERIES, alpha=0.7,
+                   lw=0, zorder=3)
+    ax.set_yticks(y, [f"{FAMILY_LABEL[g]} ({len(d)})" for g, d in zip(groups, data)], fontsize=7)
+    ax.axvline(0, color=INK_2, lw=0.6, ls="--", zorder=1)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
+    ax.set_xlabel("advantage on corrected time, over-correction removed, %", color=INK_2,
+                  fontsize=7)
+    style(ax)
+    ax.tick_params(axis="y", length=0)
+    save(fig, "tcf_eval_ships_rig.svg")
+
+
 def fig_prizes(res):
+    """Observed / expected wins and podiums per group, in the style of the time-prediction figure:
+    a dot per value, the range a random order gives as a grey band behind it, and one lettered
+    panel per ranking."""
+    from matplotlib.lines import Line2D
     panels = (
-        ("fleet, by class", res["fleet_class_win"], res["fleet_class_pod"], ["A", "B", "C", "D"]),
-        ("fleet, by rig", res["fleet_rig_win"], res["fleet_rig_pod"],
+        ("(a) whole fleet, by class", res["fleet_class_win"], res["fleet_class_pod"],
+         ["A", "B", "C", "D"]),
+        ("(b) whole fleet, by rig", res["fleet_rig_win"], res["fleet_rig_pod"],
          ["square", "gaff", "bermuda", "unknown"]),
-        ("within class, by rig", res["class_rig_win"], res["class_rig_pod"],
-         ["square", "gaff", "bermuda", "unknown"]),
+        ("(c) within the class, by rig (as STI awards prizes)", res["class_rig_win"],
+         res["class_rig_pod"], ["square", "gaff", "bermuda", "unknown"]),
     )
-    fig, axes = plt.subplots(3, 1, figsize=(3.3, 3.4), sharex=True)
+    fig, axes = plt.subplots(3, 1, figsize=(3.3, 4.0), sharex=True)
     for ax, (title, win, pod, order) in zip(axes, panels):
         order = [g for g in order if g in win.index]
         y = np.arange(len(order))[::-1]
-        ax.axvline(1, color=AXIS, lw=0.6, ls="--", zorder=1)
-        for off, t, color, name in ((0.16, win, SERIES, "wins"), (-0.16, pod, INK, "podiums")):
+        ax.axvline(1, color=INK_2, lw=0.7, ls="--", zorder=2)  # fair share, above the bands
+        for off, t, color in ((0.18, win, SERIES), (-0.18, pod, INK)):
             t = t.loc[order]
-            ax.barh(y + off, t.hi - t.lo, left=t.lo, height=0.22, color=GRID, zorder=1)
-            ax.scatter(t.ratio, y + off, s=12, color=color, zorder=3, label=name,
-                       edgecolor="white", linewidth=0.5)
+            ax.barh(y + off, t.hi - t.lo, left=t.lo, height=0.26, color=GRID, zorder=1)
+            ax.plot(t.ratio, y + off, "o", color=color, ms=3.2, zorder=3)
         labels = [f"class {g}" if len(g) == 1 else FAMILY_LABEL[g] for g in order]
-        ax.set_yticks(y, labels)
+        ax.set_yticks(y, labels, fontsize=7)
         ax.set_title(title, loc="left", fontsize=7, color=INK)
         ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
         style(ax)
-    axes[0].legend(loc="upper right", frameon=False, fontsize=6, handletextpad=0.2,
-                   borderaxespad=0.1)
+    handles = [Line2D([], [], marker="o", ls="none", ms=3.2, color=SERIES, label="wins"),
+               Line2D([], [], marker="o", ls="none", ms=3.2, color=INK, label="podiums (top three)"),
+               Line2D([], [], color=GRID, lw=3, label="95% range by chance")]
+    axes[0].legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.22), ncol=3,
+                   frameon=False, fontsize=6, handletextpad=0.3, columnspacing=1.0,
+                   borderaxespad=0.1, handlelength=1.4)
     axes[-1].set_xscale("log")
     axes[-1].xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     axes[-1].set_xticks([0.1, 0.25, 0.5, 1, 2, 4], ["0.1", "0.25", "0.5", "1", "2", "4"])
-    axes[-1].set_xlim(0.06, 5)
-    axes[-1].set_xlabel("observed / expected places (1 = share of the entries)", color=INK_2,
-                        fontsize=7)
-    fig.subplots_adjust(hspace=0.45)
+    axes[-1].set_xlim(0.06, 6)
+    axes[-1].set_xlabel("places won / places expected from the share of entries  (1 = fair)",
+                        color=INK_2, fontsize=7)
+    fig.subplots_adjust(hspace=0.5)
     save(fig, "tcf_eval_prizes.svg")
+
+
+def fig_prizes_counts(res, n_legs):
+    """Legs won and podiums taken per class in the whole fleet, against the number a fair share
+    of the entries would give, with the range a random order gives around it."""
+    classes = ["A", "B", "C", "D"]
+    fig, axes = plt.subplots(2, 1, figsize=(3.3, 3.0), sharex=False)
+    for ax, (title, t) in zip(axes, (("(a) legs won", res["fleet_class_win"]),
+                                     ("(b) podiums (top three)", res["fleet_class_pod"]))):
+        t = t.loc[[c for c in classes if c in t.index]]
+        y = np.arange(len(t))[::-1]
+        h = 0.36
+        ax.barh(y + h / 2, t.obs, height=h, color=SERIES, zorder=2, label="won")
+        ax.barh(y - h / 2, t.exp, height=h, color=GRID, zorder=2, label="expected if fair")
+        # the range a random order gives, as a bracket on the expected bar
+        ax.errorbar(t.exp, y - h / 2, xerr=[t.exp - t.lo * t.exp, t.hi * t.exp - t.exp],
+                    fmt="none", ecolor=INK_2, elinewidth=0.6, capsize=1.8, zorder=3)
+        ax.set_xlim(0, 1.15 * max(t.obs.max(), (t.hi * t.exp).max()))
+        for yy, v in zip(y + h / 2, t.obs):
+            ax.text(v + 0.012 * ax.get_xlim()[1], yy, f"{v:.0f}", va="center", fontsize=6,
+                    color=INK)
+        for yy, v, hi in zip(y - h / 2, t.exp, t.hi * t.exp):
+            ax.text(hi + 0.012 * ax.get_xlim()[1], yy, f"{v:.1f}", va="center", fontsize=6,
+                    color=INK_2)
+        ax.set_yticks(y, [f"class {c}" for c in t.index], fontsize=7)
+        ax.set_title(title, loc="left", fontsize=7, color=INK)
+        ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
+        style(ax)
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    handles = [Patch(color=SERIES, label="won"), Patch(color=GRID, label="expected if fair"),
+               Line2D([], [], color=INK_2, lw=0.6, marker="|", ms=4, label="range by chance")]
+    axes[0].legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.15), ncol=3,
+                   frameon=False, fontsize=6, handletextpad=0.4, columnspacing=1.0,
+                   borderaxespad=0.1, handlelength=1.2)
+    axes[-1].set_xlabel(f"number over the {n_legs} legs, ranking of the whole fleet",
+                        color=INK_2, fontsize=7)
+    fig.subplots_adjust(hspace=0.55)
+    save(fig, "tcf_eval_prizes_counts.svg")
 
 
 def fig_slope_robust(rob, b, b_class, b_tobit):
@@ -365,7 +547,7 @@ def main() -> None:
 
     eff, eff_data = ship_effects(clean, b_r.coef)
     pr, ranked = prizes(legs, fam, clean, b_loeo)
-    rob, n_trim, n_rob, n_wide = robust_slopes(clean, b_r.coef)
+    rob, n_trim, n_rob, n_wide = cached_robust_slopes(clean, b_r.coef)
 
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
     plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "seal-team", "font.family": FONT,
@@ -374,7 +556,10 @@ def main() -> None:
     cls = legs.dropna(subset=["class"]).groupby("vessel_id")["class"].agg(
         lambda s: s.value_counts().index[0])
     fig_ships(eff, names, cls, fam)
+    fig_ships_top(eff, names, cls)
+    fig_ships_rig(eff, fam)
     fig_prizes(pr)
+    fig_prizes_counts(pr, ranked.race_id.nunique())
     fig_slope_robust(rob, (b_r.coef, b_r.ci_low, b_r.ci_high),
                      (b_rc.coef, b_rc.ci_low, b_rc.ci_high), b_t)
 
@@ -407,6 +592,11 @@ def main() -> None:
         "r-half-net": f2(eff["net"]["r_half"]), "n-half": int(eff["net"]["n_half"]),
         "favoured": ship_list(top), "disfavoured": ship_list(bottom),
         "n-top10-square": int((fam_of[top10] == "square").sum()),
+        # spread among the square-riggers: how many sit at or below zero, and their range
+        "n-square": int((fam_of == "square").sum()),
+        "n-square-neg": int((shown.shrunk[fam_of == "square"] <= 0).sum()),
+        "square-max": pct0(shown.shrunk[fam_of == "square"].max()),
+        "square-min": pct0(abs(shown.shrunk[fam_of == "square"].min())),
         "max-shrunk": pct0(order.shrunk.iloc[-1]), "min-shrunk": pct0(-order.shrunk.iloc[0]),
         # 2. prize share
         "n-prize-legs": int(ranked.race_id.nunique()),
