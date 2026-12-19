@@ -5,13 +5,13 @@
 
 == Data Collection and Cleaning <sec-collection>
 
-The first stage turns STI's result PDFs into one table with a row per ship and leg, and reads the TCF of every ship from it. Everything later builds on this table.
+The first stage turns STI's result PDFs into one table with a row per ship and leg, and reads the TCF of every ship from it.
 
 === Collecting and Extracting the Results
 
-We collected all results from the result PDFs that STI publishes, scraping them from the sailonboard.com prize archive and STI's own website. In total we collected #dov.n-docs documents, covering #dov.n-events events from #dov.first-year to #dov.last-year. For 2013 only a prize list exists, so that year has no results.
+We collected all results from the result PDFs that STI publishes, web scraping them from the sailonboard.com prize archive and STI's own website. In total we collected #dov.n-docs documents, covering #dov.n-events events from #dov.first-year to #dov.last-year. For 2013 only a prize list exists, so that year has no results.
 
-The PDFs were not uniform. Most had a text layer that we could read directly, but some were scanned images, so we checked each page and processed the scanned ones using OCR (_optical character recognition_, specifically RapidOCR). A parser then extracted one row per entry. Because the OCR output was noisy (for example "Z" read for "2"), the parser flagged the rows it could not repair for review instead of guessing them. We then checked every flagged row by hand against the page.
+The PDFs downloaded were not uniform. Most had a text layer that we could read directly, but some were scanned images, so we checked each page and processed the scanned ones using OCR (_optical character recognition_, specifically RapidOCR @rapidocr). A parser then extracted one row per entry. Because the OCR output was noisy (for example "Z" read for "2"), the parser flagged the rows it could not repair for review instead of guessing them. We then checked every flagged row by hand against the page.
 
 The results often spell the same vessel differently across years, so we merged all spellings into one vessel, automatically where the names matched and by hand otherwise.
 

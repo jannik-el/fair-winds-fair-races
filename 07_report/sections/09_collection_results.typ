@@ -11,7 +11,7 @@
 
 === Entries and Vessels
 
-The merged results hold #dov.n-vessels vessels, the pool for the annotation (@sec-annotation). #dov.n-racing-vessels of them have results, and #dov.n-prize-only appears only in the 2023 prize list. Of the flagged rows, we confirmed #dov.n-checked and corrected #dov.n-corrected, so no entry is still flagged. #dov.n-entries-ocr of the #dov.n-entries entries come from OCR (@tab-vessels).
+The merged results hold #dov.n-vessels vessels, the pool for the annotation (@sec-annotation). #dov.n-racing-vessels of them have results, and #dov.n-prize-only appears only in the 2023 prize list. Of the flagged rows, we confirmed #dov.n-checked and corrected #dov.n-corrected. #dov.n-entries-ocr of the #dov.n-entries entries come from OCR (@tab-vessels).
 
 #figure(
   text(size: 8.5pt, table(
@@ -33,7 +33,7 @@ The merged results hold #dov.n-vessels vessels, the pool for the annotation (@se
 
 === Participation
 
-We have results for #competitors.n-events events, #competitors.n-main editions of The Tall Ships Races and #competitors.n-other smaller regattas (@fig-class-competitors in the appendix). The main events drew up to #competitors.main-before-max vessels before 2020 and #competitors.main-since-min to #competitors.main-since-max since 2022. The fleet has a small core of regular participants: #vessel-events.pct-one% of the #vessel-events.n vessels took part in a single event only, while #vessel-events.n-ten-plus took part in ten or more (@fig-vessel-events in the appendix). This is why the annotation concentrates on the vessels with at least five entries.
+We have results for #competitors.n-events events, #competitors.n-main editions of The Tall Ships Races and #competitors.n-other smaller regattas (@fig-class-competitors in the appendix). The main events drew up to #competitors.main-before-max vessels before 2020 and #competitors.main-since-min to #competitors.main-since-max since 2022. The fleet has a small core of regular participants: #vessel-events.pct-one% of the #vessel-events.n vessels took part in a single event only, while #vessel-events.n-ten-plus took part in ten or more (@fig-vessel-events in the appendix). This is why the vessel physical attribute annotation concentrates on the vessels with at least five entries.
 
 === Race Times
 
