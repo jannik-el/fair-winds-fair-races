@@ -1,6 +1,7 @@
 // Discussion section, with the limitations of every stage. Included from report.typ.
 #import "tcf_common.typ": te, tx
 #import "tp_common.typ": tp
+#import "../generated/time_limit_legs.typ": time-limit-legs as tl
 
 == The Scale, Not the Order
 
@@ -19,6 +20,12 @@ The legs since 2022 are closer to fair. Within leg and class the slope is #te.b-
 == What Public Data Can Show
 
 With only the class, length, displacement and rig, our model ranks the ships nearly as well as the TCF ($C = #tp.c-best$ against #tp.c-tcf) and over-corrects much less ($C("corrected") = #tp.model-corr$). Adding the rig type to the TCF improves its ranking further, in #tp.tcf-rig-better% of the splits, which points to the rig as the part of the rule most worth revisiting. More generally, a secret rule can still be audited from its outcomes: the results STI publishes were enough to measure the scale of the correction, and the same tests could check any future change to the rule.
+
+== Why So Many Ships Stop at the Time Limit
+
+A third of the finishers (#tl.n-limit of #tl.n-finishers, #tl.pct-limit%) were still at sea when the time limit fell and were scored from their distance to go @sti-rules-2025[rule 20.3]. This is a property of the legs more than of the ships. Only #tl.n-legs-limit of the #tl.n-legs legs used the time limit at all, #tl.n-legs-half scored at least half of their finishers at it, and in #tl.n-legs-whole legs no ship crossed the line in time, so all #tl.n-whole-finishers of their finishers were scored at sea. Light wind is one cause: on the legs below the median leg-mean wind of #tl.wind-median kn, #tl.pct-light% of the finishers stopped at the limit, against #tl.pct-windy% on the windier legs (Spearman $rho = #tl.rho-wind$, $p #tl.p-wind$, #tl.n-legs-wind legs). The other is how tight the limit is. Dividing the course distance by the time limit gives the average speed a ship needs to finish in time, a median of #tl.req-median kn (#tl.req-lo to #tl.req-hi kn) over the #tl.n-legs-req legs that used the limit, close to the #tl.clean-kn-median kn that the ships finishing in time actually sailed. The higher this speed, the more ships stop ($rho = #tl.rho-req$, $p #tl.p-req$), while the course distance alone makes no difference ($rho = #tl.rho-dist$, $p #tl.p-dist$).
+
+The limits are tight because the fleet has to reach the next host port in time for its festival, and the Race Committee can bring a limit forward during a race @sti-rules-2025[rule 20.1], so a leg with light wind ends with much of the fleet at sea. We cannot see from the results how each limit was set. The share has fallen from #tl.pct-era1% in 2004–19 to #tl.pct-era2% since 2022, when only #tl.legs-limit-era2 of #tl.legs-era2 legs used the limit. For our analysis this matters in two ways. Censoring keeps the stopped ships in the concordance as the slower ship of each pair (@sec-tcf-censoring), but the calibration slope uses only the clean finishes, which on the legs with many stopped ships are the faster part of the fleet. And on the legs scored entirely at sea, the official results rank the ships by STI's distance-to-go formula, not by any finish.
 
 == Ethics
 

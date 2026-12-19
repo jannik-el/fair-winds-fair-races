@@ -13,7 +13,7 @@ The races are run "for the benefit of young people" @sti-rules-2025[rule A.1]#fo
   fleet-photos,
   placement: top,
   scope: "parent",
-  caption: [The size range of the fleet. Left, the shortest annotated vessel; right, the longest, which also raced in class A against the vessel in the middle, #fe.pair-ratio times shorter. Below each photo: class, rig, length overall, sail area and displacement where known.],
+  caption: [The size range of the fleet. Left, the shortest annotated vessel; right, the longest, which also raced in class A against the vessel in the middle, #fe.pair-ratio times shorter. Below each photo: class, rig, length overall, sail area and displacement where known. Photos: #fe.shortest and #fe.pair-small from their #link("https://sailtraininginternational.org/vessel/zryw/")[STI] #link("https://sailtraininginternational.org/vessel/loa/")[vessel pages]\; #fe.longest by Żeglarz (2007), public domain, via #link("https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%83%D0%B7%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD_Radich.JPG")[Wikimedia Commons].],
 ) <fig-fleet-extremes>
 
 Even within one class the ships differ widely (@fig-fleet-extremes). In class #fe.pair-class, the #fe.pair-big-rig #fe.pair-big raced in #fe.pair-legs legs against the #fe.pair-small-rig #fe.pair-small, which at #fe.pair-small-loa m is #fe.pair-ratio times shorter. In the #fe.pair-year leg from #fe.pair-leg, #fe.pair-big took #fe.pair-big-hours hours and #fe.pair-small #fe.pair-small-hours hours. With TCFs of #fe.pair-big-tcf and #fe.pair-small-tcf, #fe.pair-ahead also finished ahead on corrected time.

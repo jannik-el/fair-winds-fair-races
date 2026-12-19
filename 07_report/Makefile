@@ -19,6 +19,7 @@ tables:
 	cd .. && uv run python 07_report/scripts/fleet_extremes.py
 	cd .. && uv run python 07_report/scripts/cover_image.py
 	cd .. && uv run python 07_report/scripts/data_overview.py
+	cd .. && uv run python 07_report/scripts/time_limit_legs.py
 
 # figures (each script also writes its .typ numbers next to the svg)
 plots:

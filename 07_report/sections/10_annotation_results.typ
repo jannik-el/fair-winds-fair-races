@@ -8,7 +8,7 @@
 
 === Coverage
 
-We annotated #n-annotated of the #n-selected selected vessels. The annotators skipped #ann.n-skipped-vessels vessels, mostly class C and D yachts for which they could verify no sail area or LOA, and did not reach the remaining #(n-selected - n-annotated - ann.n-skipped-vessels). LOA, rig and image are complete, since the app required them; @tab-annotation shows the coverage of the other characteristics, and @fig-vessel-examples in the appendix three annotated vessels. The most common rigs are #ann.rig-1 (#ann.rig-1-n), #ann.rig-2 (#ann.rig-2-n) and #ann.rig-3 (#ann.rig-3-n). The #ann.n-values values come from #ann.n-domains websites, #ann.pct-wikipedia% of them from Wikipedia in several languages.
+We annotated #n-annotated of the #n-selected selected vessels. The annotators skipped the remaining #(n-selected - n-annotated), mostly class C and D yachts for which they could find no verifiable sail area or LOA. For all annotated vessels, we have the LOA, rig and an image, since the app required them; @tab-annotation shows the coverage of the other characteristics, and we show an example @fig-vessel-examples in the appendix with three annotated vessels. The most common rigs are #ann.rig-1 (#ann.rig-1-n), #ann.rig-2 (#ann.rig-2-n) and #ann.rig-3 (#ann.rig-3-n). The #ann.n-values values come from #ann.n-domains websites, #ann.pct-wikipedia% of them from Wikipedia in several languages.
 
 #figure(
   text(size: 8.5pt, annotation-table),
