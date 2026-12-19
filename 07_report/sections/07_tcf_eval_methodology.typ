@@ -21,14 +21,7 @@ The concordance shows whether the TCF over-corrects, the calibration slope by ho
 
 $ log("elapsed"_(i r)) = alpha_r + b log("TCF"_i) + epsilon_(i r) , $ <eq-slope>
 
-where $alpha_r$ absorbs the length and weather of the leg and $b$ is the calibration slope. An exact TCF gives $b = -1$. A slope between $-1$ and 0 means the TCF spreads the ships further apart than their speeds differ (over-correction), a slope below $-1$ not far enough (@fig-tcf-eval-slope-explainer). We fit $b$ by least squares on the clean finishes, with standard errors clustered by event, and in two variants: with a fixed effect per leg and class, and as a censored (Tobit) regression that keeps the stopped ships. We also fit it per class, per period and per leg. If $b$ differs from $-1$, the TCF with the right scale is $"TCF"^(-b)$, so we rescale every TCF this way, with $b$ fitted on the other events only, and count how often the winners change.
-
-#figure(
-  image("../generated/tcf_eval_slope_explainer.svg", width: 100%),
-  placement: top,
-  scope: "parent",
-  caption: [The calibration slope. Each grey dot is a clean finish, with log TCF and log time relative to the average of its leg. (a) Log elapsed time: an exact TCF ($b = -1$, dashed) would put the ships on the line where a 10% higher TCF means 10% less time. Our fitted slope ($b = #te.b$) is flatter, so high-TCF ships are not as much faster as their TCF assumes: over-correction. A steeper slope ($b = -1.5$, illustrative) would be under-correction. (b) The same on log corrected time, which adds log TCF to log elapsed, so each slope becomes $b + 1$.],
-) <fig-tcf-eval-slope-explainer>
+where $alpha_r$ absorbs the length and weather of the leg and $b$ is the calibration slope. An exact TCF gives $b = -1$. A slope between $-1$ and 0 means the TCF spreads the ships further apart than their speeds differ (over-correction), a slope below $-1$ not far enough. We fit $b$ by least squares on the clean finishes, with standard errors clustered by event, and in two variants: with a fixed effect per leg and class, and as a censored (Tobit) regression that keeps the stopped ships. We also fit it per class, per period and per leg. If $b$ differs from $-1$, the TCF with the right scale is $"TCF"^(-b)$, so we rescale every TCF this way, with $b$ fitted on the other events only, and count how often the winners change.
 
 Single finishes, such as a ship that caught a wind shift, can pull a least-squares slope, which is why handicap systems guard against them (@sec-evaluating-handicaps). We therefore also fit the slope by least absolute deviations, after trimming outlying finishes, without the legs with the widest spread, and as the median of the per-leg slopes.
 

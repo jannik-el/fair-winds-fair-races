@@ -2,7 +2,7 @@
 
 #import "../generated/annotation_stats.typ": annotation-stats as ann
 #import "../generated/annotation_table.typ": annotation-table, n-annotated, n-selected
-#import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement, fit-gt
+#import "../generated/scaling_fits.typ": fit-sail-area, fit-displacement
 
 == Vessel Annotations <sec-annotation-results>
 
@@ -20,16 +20,15 @@ We annotated #n-annotated of the #n-selected selected vessels. The annotators sk
 
 === Length Overall <sec-annotation-loa>
 
-STI's rules define the LOA as the length from the stem to the stern post, without the bowsprit @sti-rules-2025[class notes], which is the length of the hull, and STI's vessel pages list it as "length of hull". Most other sources, including Wikipedia, give the length including the bowsprit, which on a traditional ship can add several metres. The pre-filled lengths mixed the two: #ann.n-loa-sti came from STI and #ann.n-loa-wiki from Wikipedia. Taking the larger value made our LOA consistently the full length. Of the #ann.n-loa-prefilled pre-filled lengths, #ann.n-loa-changed changed and #ann.n-loa-longer of them got longer, by a median of #ann.loa-median-increase% and up to #ann.loa-max-increase%. STI's class limits of 24 m and 40 m refer to the hull length, so they cannot be read directly against our LOA.
+STI's rules define the LOA as the length from the stem to the stern post, without the bowsprit @sti-rules-2025[class notes], which is the length of the hull, and STI's vessel pages list it as "length of hull". Most other sources, including Wikipedia, give the length including the bowsprit, which on a traditional ship can add several metres. The pre-filled lengths mixed the two: #ann.n-loa-sti came from STI and #ann.n-loa-wiki from Wikipedia. Taking the larger value made our LOA consistently the full length. STI's class limits of 24 m and 40 m refer to the hull length, so they cannot be read directly against our LOA.
 
 === Fitted Relations
 
-The power-law fits are close (@fig-scaling-fits): sail area grows with LOA#super[#fit-sail-area.b] (95% CI of the exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$), displacement with LOA#super[#fit-displacement.b] (#fit-displacement.b-lo–#fit-displacement.b-hi, $R^2 = #fit-displacement.r2$). The gross tonnage grows with displacement#super[#fit-gt.b] ($R^2 = #fit-gt.r2$), which supports the displacements. The 95% prediction band holds #fit-sail-area.covered of #fit-sail-area.n vessels for sail area and #fit-displacement.covered of #fit-displacement.n for displacement.
+The power laws describe the relations closely (@fig-scaling-fits): sail area grows with LOA#super[#fit-sail-area.b] (95% CI of the exponent #fit-sail-area.b-lo–#fit-sail-area.b-hi, $R^2 = #fit-sail-area.r2$), displacement with LOA#super[#fit-displacement.b] (#fit-displacement.b-lo–#fit-displacement.b-hi, $R^2 = #fit-displacement.r2$). The 95% prediction band holds #fit-sail-area.covered of #fit-sail-area.n vessels for sail area and #fit-displacement.covered of #fit-displacement.n for displacement.
 
 #figure(
   image("../generated/scaling_fits.svg", width: 100%),
   placement: top,
-  scope: "parent",
   caption: [Power-law fits used to fill in missing values, on log–log axes. The band is the 95%
     prediction band, the dashed line the slope of geometrically similar ships.],
 ) <fig-scaling-fits>

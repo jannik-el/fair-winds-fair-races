@@ -3,4 +3,3 @@
 
 #let fit-sail-area = (a: 1.737, b: "1.59", b-lo: "1.51", b-hi: "1.66", r2: "0.93", n: 119, spread: "1.7", covered: 114, outlier: "Anne Margaretha", ratio: 2.2)
 #let fit-displacement = (a: 0.01109, b: "2.70", b-lo: "2.57", b-hi: "2.82", r2: "0.96", n: 83, spread: "2.0", covered: 80, outlier: "Ingo", ratio: 2.1)
-#let fit-gt = (a: 1.024, b: "0.94", b-lo: "0.89", b-hi: "1.00", r2: "0.97", n: 42, spread: "1.5", covered: 41, outlier: "Georg Stage", ratio: 1.8)

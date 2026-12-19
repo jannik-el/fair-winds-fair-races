@@ -1,17 +1,16 @@
 """Write the power-law plots used to estimate missing dimensions (Missing Variables).
 
-Three fits on log-log axes, as in 06_annotation_review/annotation_review.ipynb:
+Two fits on log-log axes, as in 06_annotation_review/annotation_review.ipynb:
 
     sail area      against LOA            (guide: LOA², geometric similarity)
     displacement   against LOA            (guide: LOA³, a weight scales with volume)
-    gross tonnage  against displacement   (guide: the median ratio, exponent 1)
 
 Everything comes from tallships.db: the annotated vessels and the values
 build_database.py copied onto `vessel` from their latest annotation. Points are
 coloured like the leaves of the rig tree (05_annotation/plot_rig_tree.py).
 
 Writes, under 07_report/generated/:
-    scaling_fits.svg   the three plots side by side, with one shared legend
+    scaling_fits.svg   the two plots stacked, one column wide, with one shared legend
     scaling_fits.typ   the fitted numbers, for the text
 
     uv run python 07_report/scripts/scaling_fits.py
@@ -74,7 +73,7 @@ def load() -> list[dict]:
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     rows = con.execute("""
-        SELECT v.name, v.rig, v.loa_m, v.sail_area_m2, v.displacement_t, v.gt
+        SELECT v.name, v.rig, v.loa_m, v.sail_area_m2, v.displacement_t
         FROM vessel v
         WHERE EXISTS (SELECT 1 FROM vessel_annotation a WHERE a.vessel_id = v.vessel_id AND a.is_current = 1)
     """).fetchall()
@@ -224,19 +223,26 @@ def main() -> None:
 
     vessels = load()
     OUT.mkdir(parents=True, exist_ok=True)
-    # full text width of the report (A4 less 2 × 1.6 cm margins is about 7 in)
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.35), layout="constrained")
+    # one column of the report (about 3.3 in), the two plots stacked
+    fig, axes = plt.subplots(2, 1, figsize=(3.3, 5.6), layout="constrained", sharex=True)
     fits = {
         "sail-area": panel(axes[0], vessels, "loa_m", "sail_area_m2", "LOA (m)", "sail area (m²)",
                            2, "(a)", also={"Europa": (0.52, 0.97)}),
         "displacement": panel(axes[1], vessels, "loa_m", "displacement_t", "LOA (m)", "displacement (t)",
                               3, "(b)"),
-        "gt": panel(axes[2], vessels, "displacement_t", "gt", "displacement (t)", "gross tonnage",
-                    1, "(c)"),
     }
-    # one legend for all three: the first panel has every rig family that occurs anywhere
+    # equal grid spacing: the LOA axis is shared, and every panel spans as many decades on y as
+    # the widest one (widened evenly around its own data), so with equal heights a factor of
+    # ten takes the same length on both plots
+    span = max(np.log10(ax.get_ylim()[1] / ax.get_ylim()[0]) for ax in axes)
+    for ax in axes:
+        lo, hi = ax.get_ylim()
+        pad = 10 ** ((span - np.log10(hi / lo)) / 2)
+        ax.set_ylim(lo / pad, hi * pad)
+    axes[0].tick_params(labelbottom=True)
+    # one legend for both: the first panel has every rig family that occurs anywhere
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncols=len(labels), frameon=False, fontsize=7,
+    fig.legend(handles, labels, loc="outside lower center", ncols=3, frameon=False, fontsize=7,
                handlelength=1.6, columnspacing=1.4, labelcolor=INK)
     path = OUT / "scaling_fits.svg"
     fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True,
