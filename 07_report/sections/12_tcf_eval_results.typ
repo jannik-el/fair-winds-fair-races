@@ -9,7 +9,7 @@ Against elapsed time the TCF reaches $C("elapsed") = #te.c-elapsed$ (95% CI #te.
   image("../generated/tcf_eval_scatter.svg", width: 100%),
   caption: [Concordance of the TCF per leg: with elapsed time (speed ranking, ideal 1) against
     with corrected time (fairness, ideal 0.5). Point area is the number of comparable pairs; the
-    cross is the pooled value. We censor the stopped finishes.],
+    cross is the value over all legs combined, which counts every pair of ships once. The green area marks where an ideal TCF would lie, ranking the ships well by speed and leaving no order on corrected time (bounds illustrative). We censor the stopped finishes.],
 ) <fig-tcf-eval-scatter>
 
 === Robustness
@@ -23,8 +23,7 @@ Our main finding is that the TCF scale is around twice as wide as it should be. 
 #figure(
   image("../generated/tcf_eval_slope_explainer.svg", width: 100%),
   placement: top,
-  scope: "parent",
-  caption: [The calibration slope. Each grey dot is a clean finish, with log TCF and log time relative to the average of its leg. (a) Log elapsed time: an exact TCF ($b = -1$, dashed) would put the ships on the line where a 10% higher TCF means 10% less time. Our fitted slope ($b = #te.b$) is flatter, so high-TCF ships are not as much faster as their TCF assumes: over-correction. A steeper slope ($b = -1.5$, illustrative) would be under-correction. (b) The same on log corrected time, which adds log TCF to log elapsed, so each slope becomes $b + 1$.],
+  caption: [The calibration slope. Each grey dot is a clean finish, with log TCF and log elapsed time relative to the average of its leg. An exact TCF ($b = -1$, dashed) would put the ships on the line where a 10% higher TCF means 10% less time. The estimated slope ($b = #te.b$, least squares) is flatter, so high-TCF ships are not as much faster as their TCF assumes, which is over-correction. The thin lines are the alternative estimators of the same slope reported in the text (within classes, censored, least absolute deviations, trimmed, without the widest-spread legs and as the median of the per-leg slopes), which all lie close to it. A steeper slope ($b = -1.5$, illustrative) would be under-correction.],
 ) <fig-tcf-eval-slope-explainer>
 
 The slope differs between classes (@fig-tcf-eval-groups). The modern yachts of classes D (#te.b-D) and C (#te.b-C) are closest to exact, the square-riggers and traditional rigs of classes A (#te.b-A) and B (#te.b-B) furthest from it. Over time the slope stays between #te.b-era2 and #te.b-era1 until 2019, with overlapping intervals, and only moves clearly for 2022–25, to #te.b-era4 (#te.b-era4-lo to #te.b-era4-hi). This suggests that STI changed the rule of rating after the 2020–21 break. We have not been able to confirm this, since STI does not publish the rule.

@@ -20,6 +20,7 @@ tcf_eval_groups.svg, tcf_eval_rig.svg and tcf_eval.typ.
 from __future__ import annotations
 
 import logging
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -37,6 +38,9 @@ sys.path.insert(0, str(ROOT / "11_tcf_eval"))
 import tcf_lib as T  # noqa: E402
 
 OUT = ROOT / "07_report" / "generated"
+IDEAL = "#2e8b57"  # the sweet-spot region in the concordance scatter
+OTHER_C = "#9cc3ee"  # the alternative slope fits in the slope figure
+UNDER_LEG = 32  # Harlingen to Fredrikstad 2014, labelled in the concordance scatter
 WEATHER = ROOT / "10_race_weather" / "point_weather.csv"
 GEOMETRY = ROOT / "__data_store" / "__race_courses" / "leg_geometry.csv"
 
@@ -191,21 +195,27 @@ def conditions(clean):
 # -------------------------------------------------------------------- figures
 def fig_scatter(pr, cx, cy, race_names):
     d = pr.dropna(subset=["C_elapsed", "C_corrected"])
-    # label the largest leg on the unfair side above 0.5 (high-TCF ships favoured)
-    top = d[d.C_corrected > 0.5].nlargest(1, "pairs_elapsed").iloc[0]
-    route = race_names[top.race_id].split(" - ", 1)[-1].replace(" to ", "–")
-    ax_label = f"{route} {top.year}\n({top.pairs_elapsed:.0f} pairs)"
+    # label a leg with a near-perfect speed ranking that tilts towards the high-TCF ships
+    top = d[d.race_id == UNDER_LEG].iloc[0]
+    ports = pd.read_csv(GEOMETRY).set_index("race_id").loc[top.race_id]  # some results name no ports
+    route = f"{ports.start_port}–{ports.finish_port}"
+    ax_label = f"{route} {top.year}\n({top.C_elapsed:.2f}, {top.C_corrected:.2f})"
     fig, ax = plt.subplots(figsize=(3.3, 2.6))
     ax.axhline(0.5, color=AXIS, lw=0.6, ls="--", zorder=1)
     ax.axvline(0.5, color=AXIS, lw=0.6, ls="--", zorder=1)
     ax.scatter(d.C_elapsed, d.C_corrected, s=4 + d.pairs_elapsed / 40, color=SERIES, alpha=0.55,
                edgecolor="white", linewidth=0.5, zorder=2)
     ax.scatter([cx], [cy], marker="X", s=40, color=INK, edgecolor="white", linewidth=0.5, zorder=3)
-    ax.annotate(f"pooled ({cx:.2f}, {cy:.2f})", (cx, cy), xytext=(-6, -10),
-                textcoords="offset points", ha="right", fontsize=6, color=INK, zorder=4)
-    ax.annotate("fair", (1.0, 0.5), xytext=(0, 2), textcoords="offset points", ha="right",
-                va="bottom", fontsize=6, color=INK_2)
-    ax.annotate(ax_label, (top.C_elapsed, top.C_corrected), xytext=(-4, 18),
+    ax.annotate(f"all legs ({cx:.2f}, {cy:.2f})", (cx, cy), xytext=(0.22, 0.31), textcoords="data",
+                ha="left", va="center", fontsize=6, color=INK, zorder=4,
+                arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=1, shrinkB=4))
+    # the sweet spot of a rule of rating: it ranks the ships by speed (high C on elapsed time)
+    # and leaves no order after the correction (C on corrected time near 0.5); bounds illustrative
+    ax.add_patch(plt.Rectangle((0.8, 0.45), 0.22, 0.10, facecolor=IDEAL, alpha=0.22,
+                               edgecolor=IDEAL, linewidth=0.6, zorder=1))
+    ax.annotate("ideal TCF", (1.01, 0.45), xytext=(0, -2), textcoords="offset points", ha="right",
+                va="top", fontsize=6, color=IDEAL, fontweight="bold")
+    ax.annotate(ax_label, (top.C_elapsed, top.C_corrected), xytext=(-8, 20),
                 textcoords="offset points", ha="center", va="bottom", fontsize=6, color=INK,
                 arrowprops=dict(arrowstyle="-", color=INK_2, lw=0.5, shrinkA=1, shrinkB=4))
     ax.annotate("chance", (0.5, 1.0), xytext=(2, 0), textcoords="offset points", ha="left",
@@ -218,12 +228,13 @@ def fig_scatter(pr, cx, cy, race_names):
                 textcoords="offset points", va="top", **note)
     for n in (100, 1000, 2500):
         ax.scatter([], [], s=4 + n / 40, color=SERIES, alpha=0.55, label=f"{n}")
-    ax.legend(title="comparable pairs", title_fontsize=6, loc="upper left", frameon=False,
+    ax.legend(title="ship pairs in the leg", title_fontsize=6, loc="upper left", frameon=False,
               fontsize=6, labelspacing=0.9, handletextpad=0.3, borderaxespad=0.2)
     ax.set(xlim=(0, 1.02), ylim=(-0.02, 1.02))
-    ax.set_xlabel("C, TCF vs elapsed time  (higher = better speed ranking →)", color=INK_2,
+    ax.set_xlabel("C(elapsed), speed ranking  (1 = perfect)", color=INK_2,
                   fontsize=7)
-    ax.set_ylabel("C, TCF vs corrected time  (0.5 = fair)", color=INK_2, fontsize=7)
+    ax.set_ylabel("C(corrected), fairness  (0.5 = fair)", color=INK_2,
+                  fontsize=7)
     ax.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_scatter.svg")
@@ -281,43 +292,48 @@ UNDER = -1.5  # illustrative under-correction slope
 OVER_C, UNDER_C, DOTS = "#2a78d6", "#eb6834", "#c9c8c3"
 
 
-def fig_slope_explainer(clean, b):
-    """What the slope means. Within-leg log elapsed (a) and log TCF x elapsed (b) against within-leg
-    log TCF, with lines for exact correction (-1), the fitted slope (over-correction) and an
-    illustrative under-correction. In (b) exact correction is flat: the TCF no longer predicts
-    the corrected result."""
+def robust_slopes() -> list[float]:
+    """The robust slopes tcf_eval_extra.py wrote (LAD, trimmed, without the widest-spread legs,
+    median of the per-leg slopes), or none if it has not run yet."""
+    path = OUT / "tcf_eval_extra.typ"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8").replace("\u2212", "-")
+    return [float(v) for k in ("b-lad", "b-trim", "b-spread", "b-median")
+            for v in re.findall(rf'\b{k}: "([-\d.]+)"', text)]
+
+
+def fig_slope_explainer(clean, b, others):
+    """What the slope means. Within-leg log elapsed against within-leg log TCF, with lines for
+    exact correction (-1), the fitted slope (over-correction), the other fits the text reports
+    (thin) and an illustrative under-correction."""
     x = clean.lx - clean.groupby("race_id").lx.transform("mean")
     y = clean.ly - clean.groupby("race_id").ly.transform("mean")
     m = "\u2212"  # typographic minus; mathtext maps "-" to the wrong glyph in this font
     lines = (
         (-1.0, INK, "--", f"exact correction, b = {m}1"),
-        (b, OVER_C, "-", f"our data, b = {m}{abs(b):.2f} (over-correction)"),
-        (UNDER, UNDER_C, "-", f"b = {m}{abs(UNDER):.1f} (under-correction, illustrative)"),
+        (b, OVER_C, "-", f"estimated slope (least squares), b = {m}{abs(b):.2f}"),
+        (UNDER, UNDER_C, "-", f"under-correction (illustrative), b = {m}{abs(UNDER):.1f}"),
     )
     xs = np.array([-0.55, 0.55])
-    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.3), sharex=True)
-    for ax, panel, ydata, offset in ((axes[0], "a", y, 0.0), (axes[1], "b", y + x, 1.0)):
-        ax.scatter(x, ydata, s=2.5, color=DOTS, alpha=0.6, lw=0, zorder=1, rasterized=True)
-        ax.axhline(0, color=AXIS, lw=0.5, zorder=1)
-        for slope, color, ls, label in lines:
-            k = slope + offset
-            ax.plot(xs, k * xs, color=color, lw=1.3, ls=ls, zorder=3, label=label)
-        ax.set_xlim(-0.6, 0.6)
-        ax.set_ylim(-1.0, 1.0)
-        ax.set_xlabel("log TCF, relative to the leg average", color=INK_2, fontsize=7)
-        ax.yaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
-        ax.set_title(f"({panel})", loc="left", fontsize=7, color=INK)
-        style(ax)
-    axes[0].set_ylabel("log elapsed time, rel. to leg", color=INK_2, fontsize=7)
-    axes[1].set_ylabel("log corrected time, rel. to leg", color=INK_2, fontsize=7)
-    # where each line leaves the slow ships in (b)
-    axes[1].annotate("low-TCF ships favoured", (-0.55, (b + 1) * -0.55), xytext=(0, -9),
-                     textcoords="offset points", fontsize=6, color=OVER_C)
-    axes[1].annotate("high-TCF ships favoured", (-0.55, (UNDER + 1) * -0.55), xytext=(0, 5),
-                     textcoords="offset points", fontsize=6, color=UNDER_C)
-    axes[0].legend(loc="upper right", frameon=False, fontsize=6, handlelength=2.2,
-                   borderaxespad=0.2, labelcolor=INK)
-    fig.subplots_adjust(wspace=0.25)
+    fig, ax = plt.subplots(figsize=(3.3, 2.6))
+    ax.scatter(x, y, s=2.5, color=DOTS, alpha=0.6, lw=0, zorder=1, rasterized=True)
+    ax.axhline(0, color=AXIS, lw=0.5, zorder=1)
+    lo, hi = min(others), max(others)
+    for k, (slope, color, ls, label) in enumerate(lines):
+        ax.plot(xs, slope * xs, color=color, lw=1.3, ls=ls, zorder=3, label=label)
+        if k == 1:  # the other fits of the text, thin, listed right after ours in the legend
+            for i, other in enumerate(others):
+                ax.plot(xs, other * xs, color=OTHER_C, lw=0.7, zorder=2,
+                        label=f"alternative estimators, b = {m}{abs(hi):.2f} to {m}{abs(lo):.2f}" if i == 0 else None)
+    ax.set_xlim(-0.6, 0.6)
+    ax.set_ylim(-1.0, 1.0)
+    ax.set_xlabel("log TCF, relative to the leg average", color=INK_2, fontsize=7)
+    ax.set_ylabel("log elapsed time, rel. to leg", color=INK_2, fontsize=7)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
+    style(ax)
+    ax.legend(loc="lower left", frameon=False, fontsize=6, handlelength=2.2,
+              borderaxespad=0.2, labelcolor=INK)
     save(fig, "tcf_eval_slope_explainer.svg")
 
 
@@ -398,7 +414,7 @@ def main() -> None:
     fig_scatter(pr, res["B"]["elapsed"][0], res["B"]["corrected"][0], race_names)
     fig_robustness(res)
     fig_slopes(per, b_r.coef)
-    fig_slope_explainer(clean, b_r.coef)
+    fig_slope_explainer(clean, b_r.coef, [b_rc.coef, b_t, *robust_slopes()])
     fig_groups(gs, b_rc.coef)
     fig_rig(m1, m2)
 

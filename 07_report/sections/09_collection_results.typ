@@ -37,13 +37,13 @@ We have results for #competitors.n-events events, #competitors.n-main editions o
 
 === Race Times
 
-About a third of the finishers (#elapsed.n-time-limit) were still at sea at the time limit, the large ships more often: #time-limit.limit.A% and #time-limit.limit.B% of the finishers in classes A and B, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D. A typical leg takes #elapsed.median-days days (@fig-elapsed in the appendix). Since the length of the leg dominates the elapsed time, we compare ships only within a leg, as the TCF does.
+About a third of the finishers (#elapsed.n-time-limit) were still at sea when the time limit fell. This happened more often to the large ships, with #time-limit.limit.A% and #time-limit.limit.B% in classes A and B, against #time-limit.limit.C% and #time-limit.limit.D% in classes C and D. A typical leg takes #elapsed.median-days days (@fig-elapsed in the appendix). Because the length of a leg largely decides the elapsed time, we compare each ship only with others on the same leg, as the TCF does.
 
-This leaves out #tm.n-limit-flagged flagged and #tm.n-limit-unflagged unflagged finishes at the time limit, the #tm.n-rescored Garibaldi finishes and #(tm.n-finished - tm.n-limit-flagged - tm.n-limit-unflagged - tm.n-rescored - tm.n-clean) finishes with a missing or implausible time, so #tm.n-clean clean finishes remain. The results print the TCF for only #tm.n-printed finishes, so we compute nearly all TCFs ourselves.
+Of the #tm.n-finished finishes, #tm.n-clean are clean. Most of the others ended at the time limit, #(tm.n-limit-flagged + tm.n-limit-unflagged) in all, of which the results flag #tm.n-limit-flagged. The rest are the #tm.n-rescored finishes of the Garibaldi regatta and #(tm.n-finished - tm.n-limit-flagged - tm.n-limit-unflagged - tm.n-rescored - tm.n-clean) with a missing or implausible time. The results print the TCF for only #tm.n-printed finishes, so we compute nearly all TCFs ourselves.
 
 === The TCFs
 
-This gives #tm.n-events TCFs, one per ship and event (a _ship-event_), #tm.n-events-printed printed and #tm.n-events-computed computed (@fig-tcf-method in the appendix). Where both exist, the computed factor matches the printed one within #tm.tol-pct% for #tm.n-both-agree of #tm.n-both finishes, and #tm.n-events-one of the #tm.n-events-multi ships with several clean finishes in an event have the same factor on every leg.
+In total we gathered #tm.n-events TCFs, one per ship and event (a _ship-event_), #tm.n-events-printed printed and #tm.n-events-computed computed (@fig-tcf-method in the appendix). Where both exist, the computed factor matches the printed one within #tm.tol-pct% for #tm.n-both-agree of #tm.n-both finishes, and #tm.n-events-one of the #tm.n-events-multi ships with several clean finishes in an event have the same factor on every leg.
 
 The TCFs differ clearly by class (@fig-tcf-class), with medians of #tm.class-median.A for class A, #tm.class-median.B for B, #tm.class-median.C for C and #tm.class-median.D for D. Class B, not class A, has the lowest factors, so size alone does not make a ship fast in the eyes of the rating.
 

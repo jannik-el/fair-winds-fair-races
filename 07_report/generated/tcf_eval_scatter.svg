@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="223.810391pt" height="170.024547pt" viewBox="0 0 223.810391 170.024547" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="236.194806pt" height="170.024547pt" viewBox="0 0 236.194806 170.024547" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 170.024547 
-L 223.810391 170.024547 
-L 223.810391 0 
+L 236.194806 170.024547 
+L 236.194806 0 
 L 0 0 
 L 0 170.024547 
 z
@@ -47,6 +47,14 @@ L 212.417578 73.512
     <path d="M 118.542284 145.584 
 L 118.542284 1.44 
 " clip-path="url(#pc991d39e56)" style="fill: none; stroke-dasharray: 2.22,0.96; stroke-dashoffset: 0; stroke: #8a8984; stroke-width: 0.6"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 172.701108 80.442 
+L 212.417578 80.442 
+L 212.417578 66.582 
+L 172.701108 66.582 
+z
+" clip-path="url(#pc991d39e56)" style="fill: #2e8b57; opacity: 0.22; stroke: #2e8b57; stroke-width: 0.6; stroke-linejoin: miter"/>
    </g>
    <g id="PathCollection_1"/>
    <g id="PathCollection_2"/>
@@ -148,7 +156,7 @@ L 208.80699 1.44
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="120.347578" y="166.902906" transform="rotate(-0 120.347578 166.902906)">C, TCF vs elapsed time  (higher = better speed ranking →)</text>
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="120.347578" y="166.902906" transform="rotate(-0 120.347578 166.902906)">C(elapsed), speed ranking  (1 = perfect)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -248,7 +256,7 @@ L 212.417578 4.212
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="6.758906" y="73.512" transform="rotate(-90 6.758906 73.512)">C, TCF vs corrected time  (0.5 = fair)</text>
+     <text style="font-size: 7px; font-family: 'New Computer Modern'; text-anchor: middle; fill: #52514e" x="6.758906" y="73.512" transform="rotate(-90 6.758906 73.512)">C(corrected), fairness  (0.5 = fair)</text>
     </g>
    </g>
    <g id="PathCollection_4">
@@ -825,12 +833,12 @@ C 164.148302 81.776151 164.566286 81.949285 165.002059 81.949285
 z
 " clip-path="url(#pc991d39e56)" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #ffffff; stroke-opacity: 0.55; stroke-width: 0.5"/>
    </g>
-   <g id="patch_3">
+   <g id="patch_4">
     <path d="M 28.277578 145.584 
 L 28.277578 1.44 
 " style="fill: none; stroke: #8a8984; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_4">
+   <g id="patch_5">
     <path d="M 28.277578 145.584 
 L 212.417578 145.584 
 " style="fill: none; stroke: #8a8984; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
@@ -857,16 +865,16 @@ z
     </g>
    </g>
    <g id="text_15">
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: end; fill: #52514e" x="208.80699" y="70.070594" transform="rotate(-0 208.80699 70.070594)">fair</text>
+    <text style="font-weight: 700; font-size: 6px; font-family: 'New Computer Modern'; text-anchor: end; fill: #2e8b57" x="210.612284" y="87.001062" transform="rotate(-0 210.612284 87.001062)">ideal TCF</text>
    </g>
-   <g id="patch_5">
-    <path d="M 167.238441 42.467004 
-Q 168.116534 47.99935 168.994626 53.531696 
+   <g id="patch_6">
+    <path d="M 196.397348 42.614076 
+Q 198.338214 49.21336 200.279079 55.812644 
 " style="fill: none; stroke: #52514e; stroke-width: 0.5; stroke-linecap: round"/>
    </g>
    <g id="text_16">
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(137.998161 30.235289)">Tallinn–Turku 2024</text>
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(147.319254 37.436929)">(1184 pairs)</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(152.061681 30.408836)">Harlingen–Fredrikstad 2014</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; fill: #0b0b0b" transform="translate(175.801056 37.610008)">(0.96, 0.60)</text>
    </g>
    <g id="text_17">
     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #52514e" x="120.542284" y="8.771062" transform="rotate(-0 120.542284 8.771062)">chance</text>
@@ -879,12 +887,17 @@ Q 168.116534 47.99935 168.994626 53.531696
     <text style="font-size: 5.5px; font-family: 'New Computer Modern'; fill: #52514e" transform="translate(31.888166 82.192156)">↓ low-TCF ships favoured</text>
     <text style="font-size: 5.5px; font-family: 'New Computer Modern'; fill: #52514e" transform="translate(31.888166 88.726414)">   (over-correction)</text>
    </g>
+   <g id="patch_7">
+    <path d="M 129.322152 99.839235 
+Q 140.770888 99.836827 152.219624 99.834419 
+" style="fill: none; stroke: #52514e; stroke-width: 0.5; stroke-linecap: round"/>
+   </g>
    <g id="text_20">
-    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: end; fill: #0b0b0b" x="150.222495" y="109.833577" transform="rotate(-0 150.222495 109.833577)">pooled (0.71, 0.31)</text>
+    <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start; fill: #0b0b0b" x="67.994049" y="101.404828" transform="rotate(-0 67.994049 101.404828)">all legs (0.71, 0.31)</text>
    </g>
    <g id="legend_1">
     <g id="text_21">
-     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="31.877578" y="9.599062" transform="rotate(-0 31.877578 9.599062)">comparable pairs</text>
+     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="31.877578" y="9.599062" transform="rotate(-0 31.877578 9.599062)">ship pairs in the leg</text>
     </g>
     <g id="PathCollection_6">
      <defs>
@@ -901,11 +914,11 @@ z
 " style="stroke: #2a78d6; stroke-opacity: 0.55"/>
      </defs>
      <g>
-      <use xlink:href="#md35e06dc62" x="49.474453" y="19.424531" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
+      <use xlink:href="#md35e06dc62" x="52.972734" y="19.424531" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
      </g>
     </g>
     <g id="text_22">
-     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="57.274453" y="20.999531" transform="rotate(-0 57.274453 20.999531)">100</text>
+     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="60.772734" y="20.999531" transform="rotate(-0 60.772734 20.999531)">100</text>
     </g>
     <g id="PathCollection_7">
      <defs>
@@ -922,11 +935,11 @@ z
 " style="stroke: #2a78d6; stroke-opacity: 0.55"/>
      </defs>
      <g>
-      <use xlink:href="#m52137e4005" x="49.474453" y="30.825" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
+      <use xlink:href="#m52137e4005" x="52.972734" y="30.825" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
      </g>
     </g>
     <g id="text_23">
-     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="57.274453" y="32.4" transform="rotate(-0 57.274453 32.4)">1000</text>
+     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="60.772734" y="32.4" transform="rotate(-0 60.772734 32.4)">1000</text>
     </g>
     <g id="PathCollection_8">
      <defs>
@@ -943,11 +956,11 @@ z
 " style="stroke: #2a78d6; stroke-opacity: 0.55"/>
      </defs>
      <g>
-      <use xlink:href="#m614b29976d" x="49.474453" y="42.225469" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
+      <use xlink:href="#m614b29976d" x="52.972734" y="42.225469" style="fill: #2a78d6; fill-opacity: 0.55; stroke: #2a78d6; stroke-opacity: 0.55"/>
      </g>
     </g>
     <g id="text_24">
-     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="57.274453" y="43.800469" transform="rotate(-0 57.274453 43.800469)">2500</text>
+     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="60.772734" y="43.800469" transform="rotate(-0 60.772734 43.800469)">2500</text>
     </g>
    </g>
   </g>
