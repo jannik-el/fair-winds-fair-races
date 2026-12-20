@@ -15,7 +15,7 @@ About a third of the finishes stopped at the time limit (@sec-race-times). Dropp
 
 === Calibration Slope <sec-tcf-slope>
 
-The concordance shows whether the TCF over-corrects, however not by how much. We use a calibration slope to find this. An exact TCF would give every ship in a leg the same corrected time apart from noise, so the elapsed time would be inversely proportional to the TCF. Within each leg $r$ we therefore fit
+The concordance shows whether the TCF over-corrects, but not by how much. We use a calibration slope to find this. An exact TCF would give every ship in a leg the same corrected time apart from noise, so the elapsed time would be inversely proportional to the TCF. Within each leg $r$ we therefore fit
 
 $ log("elapsed"_(i r)) = alpha_r + b log("TCF"_i) + epsilon_(i r) , $ <eq-slope>
 
