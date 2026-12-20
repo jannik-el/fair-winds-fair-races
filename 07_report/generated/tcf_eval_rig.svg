@@ -308,19 +308,19 @@ z
    <g id="legend_1">
     <g id="PathCollection_3">
      <g>
-      <use xlink:href="#m65adc51630" x="189.5825" y="7.424062" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m65adc51630" x="61.285625" y="69.583125" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="196.7825" y="8.999062" transform="rotate(-0 196.7825 8.999062)">without TCF</text>
+     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="68.485625" y="71.158125" transform="rotate(-0 68.485625 71.158125)">without TCF</text>
     </g>
     <g id="PathCollection_4">
      <g>
-      <use xlink:href="#m975fc8e2ae" x="189.5825" y="16.424531" style="fill: #0b0b0b; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m975fc8e2ae" x="61.285625" y="78.583594" style="fill: #0b0b0b; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="196.7825" y="17.999531" transform="rotate(-0 196.7825 17.999531)">with log TCF</text>
+     <text style="font-size: 6px; font-family: 'New Computer Modern'; text-anchor: start" x="68.485625" y="80.158594" transform="rotate(-0 68.485625 80.158594)">with log TCF</text>
     </g>
    </g>
   </g>

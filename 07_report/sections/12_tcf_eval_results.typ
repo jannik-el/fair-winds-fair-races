@@ -1,7 +1,7 @@
 // Stage 4: evaluating the TCF, results. Included from report.typ.
 #import "tcf_common.typ": te, tx, xref, xcite
 
-== TCF Evaluation <sec-tcf-eval-results>
+== The TCF Over-Corrects: Slower-Rated Ships Win on Corrected Time <sec-tcf-eval-results>
 
 Against elapsed time the TCF reaches $C("elapsed") = #te.c-elapsed$ (95% CI #te.c-elapsed-lo–#te.c-elapsed-hi): it orders the ships by speed considerably better than chance. Against corrected time, however, $C("corrected") = #te.c-corrected$ (#te.c-corrected-lo–#te.c-corrected-hi), far below the fair 0.5. In about two of every three pairs, the ship with the lower TCF finishes ahead on corrected time. The bias does not come from a few legs: #te.n-legs-below of the #te.n-legs-c legs lie below 0.5, holding #te.pct-pairs-below% of all comparable pairs (@fig-tcf-eval-scatter).
 
@@ -12,11 +12,11 @@ Against elapsed time the TCF reaches $C("elapsed") = #te.c-elapsed$ (95% CI #te.
     cross is the value over all legs combined, which counts every pair of ships once. The green area marks where an ideal TCF would lie, ranking the ships well by speed and leaving no order on corrected time (bounds illustrative). We censor the stopped finishes.],
 ) <fig-tcf-eval-scatter>
 
-=== Robustness
+=== The Bias Holds Under Every Assumption
 
 Our choices on the incomplete finishes do not drive this (@fig-tcf-eval-robustness in the appendix). Dropping the stopped ships instead of censoring them gives $C("corrected") = #te.c-a$ (#te.c-a-lo–#te.c-a-hi). Counting the retired ships as slower than every finisher, the most favourable assumption for the TCF, gives #te.c-c (#te.c-c-lo–#te.c-c-hi). Within classes, where STI awards the prizes, the over-correction is weaker but still clear, #te.c-e (#te.c-e-lo–#te.c-e-hi) against #te.c-f between classes. The text-layer rows alone give #te.c-d, so the OCR does not drive the result, and leaving out one event at a time keeps $C("corrected")$ between #te.loo-lo and #te.loo-hi. In every variant the 95% interval lies below 0.5.
 
-=== Calibration Slope
+=== The TCF Corrects About Twice as Much as Needed
 
 Our main finding is that the TCF corrects about twice as much as the differences in speed justify. The calibration slope is $b = #te.b$ (95% CI #te.b-lo to #te.b-hi), much flatter than the exact $-1$ (@fig-tcf-eval-slope-explainer). In practice, a ship rated 10% faster is only about #te.speedup% faster on the water, while the correction assumes 9.1%. The other fits agree. Within classes the slope is #te.b-class (#te.b-class-lo to #te.b-class-hi), and the censored regression, which keeps #te.n-tobit-censored of the stopped ships, gives #te.b-tobit.
 
@@ -40,7 +40,7 @@ The over-correction holds across legs, classes and years. Of the #te.n-legs-slop
     95% intervals clustered by event. Dashed: exact correction; solid: all classes and years.],
 ) <fig-tcf-eval-groups>
 
-=== Advantaged and Disadvantaged Vessels
+=== Square-Riggers Are Favoured Beyond Their TCF
 
 We know the rig type for #te.pct-rig% of the clean finishes, which gives #te.n-rig finishes for the regression. Compared with Bermudan rigs on the same leg, square-riggers need about #te.rig-square% less corrected time, and gaff and topsail rigs about #te.rig-gaff% less (@fig-tcf-eval-rig).
 
@@ -53,7 +53,7 @@ Adding log TCF to the model separates the two possible causes. The gaff coeffici
     about 10% less corrected time. 95% intervals clustered by event.],
 ) <fig-tcf-eval-rig>
 
-=== Ship Effects
+=== Some Ships Consistently Beat Their Rating
 
 The sections above compare groups of ships, but STI sets the rating of each ship separately, so a single ship can also be rated too generously or too harshly. Such a ship would finish ahead of, or behind, the fleet on corrected time again and again, across many legs and years. We therefore follow each ship over all its events (@sec-tcf-ships). For every leg we take how far ahead of the leg's average the ship finishes on corrected time, and average this over its events. We call this the ship's _advantage_. An advantage of +10% means that the ship typically finishes 10% ahead of the average corrected time of its leg, and −10% that it finishes 10% behind. A ship with few events has a noisy average, so we shrink each advantage towards zero, more strongly the fewer events the ship has.
 
@@ -70,7 +70,7 @@ After removing the slope, the most favoured ships are #tx.favoured, and the most
   caption: [The ten most favoured (top) and ten most disfavoured (bottom) of the #tx.n-ships ships with at least #tx.ship-min-events events, and _Alexander von Humboldt II_ (middle). A ship's advantage is how far ahead of its leg's average it typically finishes on corrected time. The hollow dot is the advantage on the official corrected time, the filled dot the same once we remove the over-correction (net of the calibration slope), coloured by class. The arrow between them is the part of the advantage that comes from the scale of the TCF. Most of the favoured ships are large class A square-riggers, and they stay favoured after the over-correction is removed. @fig-tcf-eval-ships-all in the appendix shows all ships, @fig-tcf-eval-ships-rig the advantages by rig.],
 ) <fig-tcf-eval-ships>
 
-=== Prize Share
+=== Class D Wins Too Rarely
 
 The over-correction also shows in who wins (@fig-tcf-eval-prizes). We compare the wins and podiums (top-three places) of each group with what its share of the entries would give. In the ranking of the whole fleet over #tx.n-prize-legs legs, class D won #tx.wins-D leg against #tx.wins-exp-D expected, and took #tx.pod-D times its share of the podiums (p #tx.pod-D-p). Class C also won less than its share, #tx.win-C times its expected wins (p #tx.win-C-p). Class B won more, #tx.wins-B legs against #tx.wins-exp-B expected (p #tx.win-B-p). Class A won #tx.wins-A legs against #tx.wins-exp-A expected, which is within chance (p #tx.win-A-p). By rig, square-riggers took #tx.rig-pod-square times their share of the podiums in the whole fleet, and Bermudan rigs #tx.rig-pod-bermuda times theirs (@fig-tcf-eval-prizes-all in the appendix).
 
@@ -83,6 +83,6 @@ The rescaled TCF would move the podiums towards a fair share. On the clean finis
   caption: [Legs won (a) and podiums taken (b) by each class in the ranking of the whole fleet, against the number it would get if every entry had the same chance, i.e. from its share of the entries. The bracket on the grey bar is the 95% range a random order within each leg gives, so a blue bar outside it is more than chance. Class D wins far fewer legs and podiums than its share, class B more.],
 ) <fig-tcf-eval-prizes>
 
-=== Effect of Conditions
+=== The TCF Is Not Biased by Weather
 
 The weather does not change the over-correction. One standard deviation more leg-mean wind (#te.cond-wind-sd kn) changes the slope by #te.cond-wind (#te.cond-wind-lo to #te.cond-wind-hi), and one standard deviation more wave height by #te.cond-wave (#te.cond-wave-lo to #te.cond-wave-hi), over #te.cond-n-legs legs. Both intervals include zero. The length of the leg may matter a little. One standard deviation more log course distance raises the slope by #te.cond-dist (#te.cond-dist-lo to #te.cond-dist-hi), so the TCF over-corrects somewhat more on longer legs, possibly because more slow ships stop at the time limit there. This evidence is weak, since the interval only just excludes zero and it is one of three conditions we tested.

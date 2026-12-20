@@ -1,7 +1,7 @@
 // Stage 5: predicting elapsed time, results. Included from report.typ.
 #import "tp_common.typ": tp, xref
 
-== Time Prediction <sec-time-prediction-results>
+== Ship Features Predict Speed Less Well Than the TCF, but Correct More Fairly <sec-time-prediction-results>
 
 === Ship Features
 

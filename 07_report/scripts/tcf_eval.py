@@ -282,7 +282,7 @@ def fig_slopes(per, b):
     ax.annotate(f"pooled {b:.2f}", (x0, b), xytext=(0, 2), textcoords="offset points",
                 va="bottom", fontsize=6, color=INK)
     ax.set_xlabel("year", color=INK_2, fontsize=7)
-    ax.set_ylabel("slope $b$ per leg", color=INK_2, fontsize=7)
+    ax.set_ylabel("slope \U0001D44F per leg", color=INK_2, fontsize=7)
     ax.yaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_slopes.svg")
@@ -357,7 +357,7 @@ def fig_groups(gs, b_rc):
                 annotation_clip=False)
     ax.annotate("pooled", (b_rc, 8.6), ha="center", va="bottom", fontsize=6, color=INK,
                 annotation_clip=False)
-    ax.set_xlabel("slope $b$ within leg and class", color=INK_2, fontsize=7)
+    ax.set_xlabel("slope \U0001D44F within leg and class", color=INK_2, fontsize=7)  # math italic b: plain text keeps the figure font, mathtext would not
     ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_groups.svg")
@@ -378,7 +378,7 @@ def fig_rig(m1, m2):
                    label=name)
     ax.set_yticks(y, labels)
     ax.set_xlabel("effect on log corrected time (< 0 = favoured)", color=INK_2, fontsize=7)
-    ax.legend(loc="upper right", frameon=False, fontsize=6, handletextpad=0.2, borderaxespad=0.1)
+    ax.legend(loc="lower left", frameon=False, fontsize=6, handletextpad=0.2, borderaxespad=0.1)
     ax.xaxis.grid(True, color=GRID, linewidth=0.5, zorder=0)
     style(ax)
     save(fig, "tcf_eval_rig.svg")
