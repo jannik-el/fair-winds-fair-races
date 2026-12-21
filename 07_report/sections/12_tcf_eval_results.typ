@@ -67,7 +67,7 @@ After removing the slope, the most favoured ships are #tx.favoured, and the most
 
 #figure(
   image("../generated/tcf_eval_ships_top.svg", width: 100%),
-  caption: [The ten most favoured (top) and ten most disfavoured (bottom) of the #tx.n-ships ships with at least #tx.ship-min-events events, and _Alexander von Humboldt II_ (middle). A ship's advantage is how far ahead of its leg's average it typically finishes on corrected time. The hollow dot is the advantage on the official corrected time, the filled dot the same once we remove the over-correction (net of the calibration slope), coloured by class. The arrow between them is the part of the advantage that comes from the scale of the TCF. Most of the favoured ships are large class A square-riggers, and they stay favoured after the over-correction is removed. @fig-tcf-eval-ships-all in the appendix shows all ships, @fig-tcf-eval-ships-rig the advantages by rig.],
+  caption: [The ten most favoured (top) and ten most disfavoured (bottom) of the #tx.n-ships ships with at least #tx.ship-min-events events, and _Alexander von Humboldt II_ (middle). A ship's advantage is how far ahead of its leg's average it typically finishes on corrected time. The hollow dot is the advantage on the official corrected time, the filled dot the same once we remove the over-correction (net of the calibration slope), coloured by class. The arrow between them is the part of the advantage that comes from the scale of the TCF. Most of the favoured ships are large class A square-riggers, and they stay favoured after the over-correction is removed. @fig-tcf-eval-ships-all in the appendix shows all ships.],
 ) <fig-tcf-eval-ships>
 
 === Class D Wins Too Rarely

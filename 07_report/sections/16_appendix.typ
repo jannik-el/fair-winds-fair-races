@@ -23,7 +23,6 @@ C is then the share of comparable pairs that the TCF puts in the right order, wi
 
 $ C(T) = (n_"concordant" (T) + 1/2 thin n_"tied" (T)) / (n_"comparable" (T)) . $ <eq-concordance>
 
-
 *Censoring.* A stopped ship enters the concordance only when it has a TCF, i.e. a printed rating or a clean finish in another leg of the same event. We never compare two censored ships, and we do not use a stopped ship's official corrected time, which STI computes from the distance still to go @sti-rules-2025[rule 20.3].
 
 *Robust slopes.* Least squares lets single finishes pull the slope, for example a ship that caught a wind shift or took a penalty. Nordenstrøm removes such finishes before rating boats @nordenstrom-2002, and the RYA has moved the Portsmouth Yardstick to medians for the same reason @rya-py-2025. We therefore also fit @eq-slope by least absolute deviations (a median regression with a fixed effect per leg, by iteratively reweighted least squares), after removing in two rounds the finishes more than #tx.trim-k robust standard deviations (1.4826 times the median absolute deviation of the leg) from their leg's fit, without the 10% of legs with the widest spread of residuals, and as the median of the per-leg slopes. The intervals come from the event bootstrap (#tx.n-boot resamples) for the median-based fits, and from standard errors clustered by event otherwise.
@@ -41,7 +40,6 @@ $ C(T) = (n_"concordant" (T) + 1/2 thin n_"tied" (T)) / (n_"comparable" (T)) . $
   kind: image,
   caption: [Three annotated vessels, one each from classes A, B and C. "–" means the annotators found no value.],
 ) <fig-vessel-examples>
-
 
 #figure(
   image("../../__assets/annotation-app.png", width: 100%),
@@ -97,16 +95,6 @@ $ C(T) = (n_"concordant" (T) + 1/2 thin n_"tied" (T)) / (n_"comparable" (T)) . $
 ) <fig-tcf-eval-ships-all>
 
 #figure(
-  image("../generated/tcf_eval_ships_rig.svg", width: 100%),
-  caption: [Advantage of every ship with at least #tx.ship-min-events events, once the over-correction is removed, by rig family (number of ships in brackets). Box: middle half of the ships, with the median; whiskers: the rest except outliers; dots: single ships. Square-riggers lie furthest to the right.],
-) <fig-tcf-eval-ships-rig>
-
-#figure(
-  image("../generated/tcf_eval_prizes.svg", width: 100%),
-  caption: [How often each group wins, compared with a fair share. For every group we divide its wins (blue) and podiums (top three, black) over all legs by the number it would get if every entry had the same chance, i.e. by its share of the entries. A value of 1 (dashed) is a fair share, 2 is twice and 0.5 half of it. The grey band is the 95% range a random order within each leg would give, so a dot outside its band is more than chance. (a) and (b) use the ranking of the whole fleet, (c) the ranking within each class, on which STI awards the prizes. Within the classes the rig families are close to fair, except the square-riggers (c).],
-) <fig-tcf-eval-prizes-all>
-
-#figure(
   image("../generated/tcf_eval_robustness.svg", width: 100%),
   caption: [Pooled $C("corrected")$ with 95% event-bootstrap intervals. The main method censors
     stopped finishes; the alternatives drop them instead, add retirements as censored, or
@@ -114,7 +102,16 @@ $ C(T) = (n_"concordant" (T) + 1/2 thin n_"tied" (T)) / (n_"comparable" (T)) . $
 ) <fig-tcf-eval-robustness>
 
 #figure(
+  image("../generated/tcf_eval_prizes.svg", width: 100%),
+  caption: [How often each group wins, compared with a fair share. For every group we divide its wins (blue) and podiums (top three, black) over all legs by the number it would get if every entry had the same chance, i.e. by its share of the entries. A value of 1 (dashed) is a fair share, 2 is twice and 0.5 half of it. The grey band is the 95% range a random order within each leg would give, so a dot outside its band is more than chance. (a) and (b) use the ranking of the whole fleet, (c) the ranking within each class, on which STI awards the prizes. Within the classes the rig families are close to fair, except the square-riggers (c).],
+) <fig-tcf-eval-prizes-all>
+
+#figure(
   image("../generated/tcf_eval_slopes.svg", width: 100%),
   caption: [Calibration slope $b$ of each leg with at least eight clean finishers, by year (point
     area: finishers). $-1$ is exact correction; the solid line is the pooled slope.],
 ) <fig-tcf-eval-slopes>
+
+== Use of Generative AI <sec-app-genai>
+
+We used Claude Code (Anthropic) with the Claude Opus models for two things. First, to write code: the scrapers, the PDF parsing, the analysis and figure scripts, and the review apps. We specified each script, reviewed the code, and checked its outputs against the source documents. Second, to edit the report text: shortening, rephrasing, consistent terms and typos. The research questions, methods, annotations and interpretation are our own, and we checked every number against the outputs of our code.
