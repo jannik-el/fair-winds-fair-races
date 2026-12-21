@@ -32,15 +32,13 @@
   #v(0.2em)
   #text(9pt)[Adam Rosenørn · Cosmin Spânu · Jannik Elsäßer · João Pedro Maia · Martin Andreassen]
   #v(-0.2em)
-  #text(9pt)[MSc Data Science · IT University of Copenhagen]
-  #v(0.2em)
-  #text(9pt, style: "italic")[Draft 2.0. December 2026]
+  #text(9pt)[MSc Data Science · IT University of Copenhagen · 21st December 2026]
 
   #v(0.4em)
   #block(width: 85%)[
     #set par(justify: true)
     #set align(left)
-    *Abstract.* The Tall Ships Races put starkly different sailing vessels head to head in one race, from #ann.loa-min m yachts to #ann.loa-max m square-riggers. In order to level the playing field, they rank them on corrected time, the elapsed race time multiplied by a secret time correction factor (TCF). Our work evaluated if it does so succesfully, and fairly. We data scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. As a novel contribution, we evaluate the race results using the concordance index from survival analysis, which treats the third of the finishes stopped at the time limit as censored rather than dropping them. We conclude the TCF does its main job well. It ranks the ships by speed far better than chance ($C = #te.c-elapsed$), and a model we built from the vessels' characteristics could not rank them better. However, we also find that the TCF over-corrects, since its scale is about twice as wide as the differences in vessel speeds. As a result, on corrected time the lower-rated TCF ships finish ahead in two of every three pairs ($C = #te.c-corrected$, where 0.5 is fair). This greatly impact results. Over #tx.n-prize-legs legs, the class D yachts won #tx.wins-D, where their share of the entries would give about #tx.wins-exp-D. A single rescaling of the TCF, which keeps the order of the ratings, brings the results close to fair ($C = #te.c-recal$), but would reshuffle the results within the classes: the class winner would change in #te.pct-class-winner% of the #te.n-class-groups class results, and the class podium in #te.pct-class-podium%. We therefore recommend that STI rescale the TCF, and consider taking the rig type into account, which improves the ranking further. The TCF is a sound rating whose scale, once corrected, could make the races even fairer for every crew.
+    *Abstract.* The Tall Ships Races put starkly different sailing vessels head to head in one race, from #ann.loa-min m yachts to #ann.loa-max m square-riggers. In order to level the playing field, they rank them on corrected time, the elapsed race time multiplied by a secret time correction factor (TCF). Our work evaluated if it does so succesfully, and fairly. We data scraped the results of #dov.n-events events from #dov.first-year to #dov.last-year (#dov.n-entries entries) and annotated the characteristics of #n-annotated vessels. As a novel contribution, we evaluate the race results using the concordance index from survival analysis, which treats the third of the finishes stopped at the time limit as censored rather than dropping them. We conclude the TCF does its main job well. It ranks the ships by speed far better than chance ($C = #te.c-elapsed$), and a model we built from the vessels' characteristics could not rank them better. However, we also find that the TCF over-corrects, since its scale is about twice as wide as the differences in vessel speeds. As a result, on corrected time the lower-rated TCF ships finish ahead in two of every three pairs ($C = #te.c-corrected$, where 0.5 is fair). This greatly impacts results. Over #tx.n-prize-legs legs, the class D yachts won #tx.wins-D, where their share of the entries would give about #tx.wins-exp-D. A single rescaling of the TCF, which keeps the order of the ratings, brings the results close to fair ($C = #te.c-recal$), but would reshuffle the results within the classes: the class winner would change in #te.pct-class-winner% of the #te.n-class-groups class results, and the class podium in #te.pct-class-podium%. We therefore recommend that STI rescale the TCF, and consider taking the rig type into account, which improves the ranking further. The TCF is a sound rating whose scale, once corrected, could make the races even fairer for every crew.
   ]
   #v(0.4em)
 ]
@@ -56,7 +54,7 @@
 #place(bottom + left, float: true, clearance: 0.8em)[
   #line(length: 30%, stroke: 0.4pt)
   #v(-0.3em)
-  #text(7.5pt)[Report for the course _Data in the Wild_, Group *seal-team*.]
+  #text(7.5pt)[Report for the course _Data in the Wild_, group _seal-team_. \ Corresponding author: Jannik Elsäßer, #link("mailto:jannik.elsaesser@gmail.com")[jannik.elsaesser\@gmail.com].]
 ]
 
 = Introduction
