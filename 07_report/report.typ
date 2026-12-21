@@ -54,7 +54,7 @@
 #place(bottom + left, float: true, clearance: 0.8em)[
   #line(length: 30%, stroke: 0.4pt)
   #v(-0.3em)
-  #text(7.5pt)[Report for the course _Data in the Wild_, group _seal-team_. \ Corresponding author: Jannik Elsäßer, #link("mailto:jannik.elsaesser@gmail.com")[jannik.elsaesser\@gmail.com].]
+  #text(7.5pt)[Report for the course _Data in the Wild_, group _seal-team_. \ Corresponding author: Jannik Elsäßer, #link("mailto:jannik.elsaesser@gmail.com")[jannik.elsaesser\@gmail.com]. \ Code and data: #link("https://github.com/jannik-el/fair-winds-fair-races")[github.com/jannik-el/fair-winds-fair-races].]
 ]
 
 = Introduction
